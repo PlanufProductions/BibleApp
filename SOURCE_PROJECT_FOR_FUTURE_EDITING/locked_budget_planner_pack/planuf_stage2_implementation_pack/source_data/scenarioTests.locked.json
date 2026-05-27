@@ -1,0 +1,274 @@
+[
+  {
+    "id": "SCN001",
+    "name": "Single-camera simple internal video",
+    "answers": {
+      "productionFormat": "Studio video episode",
+      "mainReleaseChannel": "Other / unsure",
+      "involvesFilming": "yes",
+      "cameraSetup": "Single camera",
+      "audioSetup": "Single microphone",
+      "lightingSetup": "Basic fixed lighting",
+      "editingLevel": "Simple assembly edit"
+    },
+    "expectedMustTrigger": [
+      "AQS-FILMING",
+      "AQS-CAMERA",
+      "AQS-AUDIO",
+      "AQS-LIGHTING",
+      "AQS-MEDIA",
+      "AQS-EDIT",
+      "AQS-DELIVERABLES"
+    ],
+    "expectedSafetyReviewIncludes": [
+      "Lighting operator",
+      "Sound recordist",
+      "Captions/subtitles",
+      "Graphics"
+    ],
+    "expectedRisks": [
+      "role overload if one person assigned camera/audio/lighting"
+    ]
+  },
+  {
+    "id": "SCN002",
+    "name": "Public YouTube episode with presenters",
+    "answers": {
+      "productionFormat": "Studio video episode",
+      "mainReleaseChannel": "YouTube — free public release",
+      "marketingClipStrategy": "Growth strategy — use clips from free YouTube content to drive viewers/subscribers",
+      "hasOnCameraPeople": "yes",
+      "involvesFilming": "yes"
+    },
+    "expectedMustTrigger": [
+      "AQS-PEOPLE",
+      "AQS-FILMING",
+      "AQS-MARKETING",
+      "AQS-DELIVERABLES"
+    ],
+    "expectedBudgetIncludes": [
+      "captions",
+      "thumbnail",
+      "releaseForms",
+      "audioCleanup",
+      "socialCutdowns"
+    ],
+    "expectedRisks": [
+      "flag if no caption plan",
+      "flag if no thumbnail plan",
+      "flag if no releases"
+    ]
+  },
+  {
+    "id": "SCN003",
+    "name": "Patreon paid episode with teaser conversion clips",
+    "answers": {
+      "mainReleaseChannel": "Patreon — paid/exclusive release",
+      "marketingClipStrategy": "Monetisation strategy — use teaser clips from paid Patreon content to convert people to Patreon",
+      "requiredOutputVersions": [
+        "Patreon version",
+        "Teaser",
+        "Social clips",
+        "Thumbnail"
+      ]
+    },
+    "expectedMustTrigger": [
+      "AQS-MARKETING",
+      "AQS-DELIVERABLES"
+    ],
+    "expectedBudgetIncludes": [
+      "patreonMaster",
+      "teaserClips",
+      "patreonCTA",
+      "thumbnail"
+    ],
+    "expectedRisks": [
+      "flag if teaser lacks CTA",
+      "flag if paid content value is undefined"
+    ]
+  },
+  {
+    "id": "SCN004",
+    "name": "Multi-camera studio shoot",
+    "answers": {
+      "productionFormat": "Studio video episode",
+      "cameraSetup": "Three or more cameras",
+      "audioSetup": "Multiple microphones",
+      "lightingSetup": "Studio lighting setup",
+      "involvesFilming": "yes"
+    },
+    "expectedMustTrigger": [
+      "AQS-CAMERA",
+      "AQS-AUDIO",
+      "AQS-LIGHTING",
+      "AQS-MEDIA",
+      "AQS-EQUIPMENT-ADMIN"
+    ],
+    "expectedBudgetIncludes": [
+      "cameraOperators",
+      "mediaStorage",
+      "syncing",
+      "lightingKit",
+      "soundRecordist"
+    ],
+    "expectedRecommendations": [
+      "visionMixer",
+      "dataWrangler"
+    ],
+    "expectedRisks": [
+      "role overload checks",
+      "no data workflow risk"
+    ]
+  },
+  {
+    "id": "SCN005",
+    "name": "Scripted sketch with characters",
+    "answers": {
+      "productionFormat": "Sketch/comedy video",
+      "needsScriptOrOutline": "yes",
+      "hasOnCameraPeople": "yes",
+      "needsOriginalVisualAssets": "yes",
+      "needsMusicVoiceoverSound": "yes"
+    },
+    "expectedMustTrigger": [
+      "AQS-SCRIPT",
+      "AQS-PEOPLE",
+      "AQS-PROPS-COSTUME",
+      "AQS-PICTURE",
+      "AQS-SOUND"
+    ],
+    "expectedBudgetIncludes": [
+      "script",
+      "cast",
+      "rehearsals",
+      "props",
+      "costume",
+      "makeup",
+      "soundDesign",
+      "graphics"
+    ],
+    "expectedRisks": [
+      "flag if scripted content has no pre-production"
+    ]
+  },
+  {
+    "id": "SCN006",
+    "name": "Documentary/interview",
+    "answers": {
+      "productionFormat": "Documentary/interview",
+      "needsResearchRightsFactCheck": "yes",
+      "hasOnCameraPeople": "yes",
+      "mainReleaseChannel": "YouTube — free public release"
+    },
+    "expectedMustTrigger": [
+      "AQS-RESEARCH",
+      "AQS-PEOPLE",
+      "AQS-AUDIO",
+      "AQS-DELIVERABLES"
+    ],
+    "expectedBudgetIncludes": [
+      "research",
+      "contributorReleases",
+      "archiveClearanceIfUsed",
+      "transcript",
+      "captions"
+    ],
+    "expectedRisks": [
+      "flag if contributors have no releases",
+      "flag if archive assumed free"
+    ]
+  },
+  {
+    "id": "SCN007",
+    "name": "Live event recording",
+    "answers": {
+      "productionFormat": "Live event recording",
+      "cameraSetup": "Live-switched multicam",
+      "audioSetup": "Live mixed audio",
+      "involvesFilming": "yes"
+    },
+    "expectedMustTrigger": [
+      "AQS-LIVE-SWITCH",
+      "AQS-CAMERA",
+      "AQS-AUDIO",
+      "AQS-MEDIA",
+      "AQS-LOCATIONS"
+    ],
+    "expectedBudgetIncludes": [
+      "visionMixer",
+      "liveAudio",
+      "backupCapture",
+      "storage",
+      "crew",
+      "travel",
+      "permissions"
+    ],
+    "expectedRisks": [
+      "high risk if no backup audio/video capture"
+    ]
+  },
+  {
+    "id": "SCN008",
+    "name": "Post-only edit with no new filming",
+    "answers": {
+      "involvesFilming": "no",
+      "editingLevel": "High-polish creative edit",
+      "needsGraphicsVfxMotion": "yes",
+      "needsMusicVoiceoverSound": "yes",
+      "mainReleaseChannel": "YouTube — free public release"
+    },
+    "expectedMustTrigger": [
+      "AQS-EDIT",
+      "AQS-PICTURE",
+      "AQS-SOUND",
+      "AQS-DELIVERABLES"
+    ],
+    "expectedBudgetIncludes": [
+      "sourceFootageRights",
+      "editor",
+      "music",
+      "graphics",
+      "captions",
+      "deliverables"
+    ],
+    "expectedSafetyReviewIncludes": [
+      "filming sections skipped but reviewable"
+    ]
+  },
+  {
+    "id": "SCN009",
+    "name": "Project requiring new equipment",
+    "answers": {
+      "involvesFilming": "yes",
+      "cameraSetup": "Three or more cameras",
+      "audioSetup": "Radio/lavalier microphones",
+      "lightingSetup": "Controlled lighting setup"
+    },
+    "expectedMustTrigger": [
+      "AQS-EQUIPMENT-ADMIN"
+    ],
+    "expectedBudgetIncludes": [
+      "fullProductionRequirementValue",
+      "cameraBodies",
+      "mics",
+      "lightingKit"
+    ],
+    "expectedAdminBehaviour": [
+      "owned_by_planuf reduces production budget",
+      "purchase_required remains in production budget unless moved to company investment"
+    ]
+  },
+  {
+    "id": "SCN010",
+    "name": "Approved production after price update",
+    "answers": {
+      "productionStatus": "approved",
+      "rateCardUpdated": true
+    },
+    "expectedAdminBehaviour": [
+      "locked costs preserved",
+      "admin sees rate difference",
+      "no automatic overwrite"
+    ]
+  }
+]

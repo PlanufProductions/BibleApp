@@ -1,0 +1,448 @@
+[
+  {
+    "id": "AQS-SCRIPT",
+    "title": "Script & Structure",
+    "category": "Pre-Production",
+    "triggers": [
+      "needsScriptOrOutline in [yes, unsure]"
+    ],
+    "mustAsk": [
+      "writer",
+      "draftRounds",
+      "scriptEdit",
+      "tableRead",
+      "rehearsal"
+    ],
+    "createsBudgetLines": [
+      "writerFee",
+      "scriptEditor",
+      "revisionTime",
+      "tableRead"
+    ],
+    "safetyFallback": [
+      "storyboard",
+      "shotList",
+      "rehearsal"
+    ]
+  },
+  {
+    "id": "AQS-RESEARCH",
+    "title": "Research, Rights & Clearance",
+    "category": "Pre-Production",
+    "triggers": [
+      "needsResearchRightsFactCheck in [yes, unsure]"
+    ],
+    "mustAsk": [
+      "researchDepth",
+      "archiveMaterials",
+      "thirdPartyContent",
+      "factualChecking"
+    ],
+    "createsBudgetLines": [
+      "researcherDays",
+      "factCheck",
+      "clearance",
+      "archiveLicence"
+    ],
+    "safetyFallback": [
+      "rightsClearance",
+      "E&OIfNeeded"
+    ]
+  },
+  {
+    "id": "AQS-PEOPLE",
+    "title": "Cast, Presenters & Contributors",
+    "category": "Production",
+    "triggers": [
+      "hasOnCameraPeople in [yes, unsure]"
+    ],
+    "mustAsk": [
+      "names",
+      "roles",
+      "fees",
+      "days",
+      "travel",
+      "releases",
+      "wardrobe",
+      "makeup",
+      "nameCards"
+    ],
+    "createsBudgetLines": [
+      "castFees",
+      "contributorExpenses",
+      "releaseForms",
+      "wardrobeMakeup",
+      "lowerThirds"
+    ],
+    "safetyFallback": [
+      "usageBuyout",
+      "extras",
+      "chaperone"
+    ]
+  },
+  {
+    "id": "AQS-FILMING",
+    "title": "Filming Setup",
+    "category": "Production",
+    "triggers": [
+      "involvesFilming in [yes, unsure]"
+    ],
+    "mustAsk": [
+      "filmingSchedule",
+      "locations",
+      "crew",
+      "equipment",
+      "storage",
+      "dataBackup"
+    ],
+    "createsBudgetLines": [
+      "coreCrew",
+      "camera",
+      "audio",
+      "lighting",
+      "storage",
+      "location"
+    ],
+    "safetyFallback": [
+      "allProductionCrew",
+      "travel",
+      "catering",
+      "permissions"
+    ]
+  },
+  {
+    "id": "AQS-CAMERA",
+    "title": "Camera Requirements",
+    "category": "Production",
+    "triggers": [
+      "cameraSetup not in [No camera / audio-only, null]"
+    ],
+    "mustAsk": [
+      "cameraCount",
+      "operators",
+      "lenses",
+      "supports",
+      "media",
+      "sync"
+    ],
+    "createsBudgetLines": [
+      "cameraBody",
+      "lens",
+      "support",
+      "media",
+      "operator"
+    ],
+    "safetyFallback": [
+      "assistantCamera",
+      "extraStorage",
+      "multicamEdit"
+    ]
+  },
+  {
+    "id": "AQS-LIVE-SWITCH",
+    "title": "Live Switching / Vision Mixer",
+    "category": "Production",
+    "triggers": [
+      "cameraSetup == Live-switched multicam"
+    ],
+    "mustAsk": [
+      "feedCount",
+      "switcher",
+      "operator",
+      "ISORecording",
+      "backupCapture"
+    ],
+    "createsBudgetLines": [
+      "visionMixer",
+      "switcherHardware",
+      "monitor",
+      "cables",
+      "operator"
+    ],
+    "safetyFallback": [
+      "multicamEditAlternative"
+    ]
+  },
+  {
+    "id": "AQS-AUDIO",
+    "title": "Audio Capture",
+    "category": "Production",
+    "triggers": [
+      "audioSetup not in [null, No audio]"
+    ],
+    "mustAsk": [
+      "micCount",
+      "monitoring",
+      "recorder",
+      "sync",
+      "soundOperator"
+    ],
+    "createsBudgetLines": [
+      "soundRecordist",
+      "micKit",
+      "recorder",
+      "batteries"
+    ],
+    "safetyFallback": [
+      "audioCleanup",
+      "ADR"
+    ]
+  },
+  {
+    "id": "AQS-LIGHTING",
+    "title": "Lighting Requirements",
+    "category": "Production",
+    "triggers": [
+      "lightingSetup not in [null, No planned lighting]"
+    ],
+    "mustAsk": [
+      "lightingPlan",
+      "operator",
+      "power",
+      "stands",
+      "otherDuties"
+    ],
+    "createsBudgetLines": [
+      "lightingKit",
+      "gafferOrOperatorIfNeeded"
+    ],
+    "safetyFallback": [
+      "colourCorrection",
+      "gaffer"
+    ]
+  },
+  {
+    "id": "AQS-LOCATIONS",
+    "title": "Locations & Practical Logistics",
+    "category": "Production",
+    "triggers": [
+      "involvesFilming in [yes, unsure]"
+    ],
+    "mustAsk": [
+      "locations",
+      "permissions",
+      "power",
+      "internet",
+      "parking",
+      "welfare",
+      "greenRoom"
+    ],
+    "createsBudgetLines": [
+      "locationFees",
+      "permits",
+      "parking",
+      "welfare"
+    ],
+    "safetyFallback": [
+      "travel",
+      "accommodation",
+      "cleaning"
+    ]
+  },
+  {
+    "id": "AQS-PROPS-COSTUME",
+    "title": "Art, Props, Costume & Makeup",
+    "category": "Production",
+    "triggers": [
+      "hasOnCameraPeople in [yes, unsure] or needsOriginalVisualAssets in [yes, unsure] or needsScriptOrOutline in [yes, unsure]"
+    ],
+    "mustAsk": [
+      "props",
+      "setDressing",
+      "costume",
+      "makeup",
+      "continuity"
+    ],
+    "createsBudgetLines": [
+      "props",
+      "setDressing",
+      "costume",
+      "makeup"
+    ],
+    "safetyFallback": [
+      "heroProps",
+      "consumables",
+      "wardrobeAssistant"
+    ]
+  },
+  {
+    "id": "AQS-MEDIA",
+    "title": "Media Management & Data Workflow",
+    "category": "Post-Production",
+    "triggers": [
+      "involvesFilming in [yes, unsure] or cameraSetup in [Two cameras, Three or more cameras, Live-switched multicam]"
+    ],
+    "mustAsk": [
+      "ingest",
+      "backup",
+      "proxy",
+      "sync",
+      "archive"
+    ],
+    "createsBudgetLines": [
+      "ingestTime",
+      "drives",
+      "proxyCreation",
+      "syncing",
+      "archiveStorage"
+    ],
+    "safetyFallback": [
+      "dataWrangler",
+      "checksum"
+    ]
+  },
+  {
+    "id": "AQS-EDIT",
+    "title": "Editing & Revisions",
+    "category": "Post-Production",
+    "triggers": [
+      "editingLevel is not null"
+    ],
+    "mustAsk": [
+      "editor",
+      "days",
+      "revisions",
+      "reviewers",
+      "editComplexity"
+    ],
+    "createsBudgetLines": [
+      "editorDays",
+      "revisionDays",
+      "assistantEditorIfNeeded"
+    ],
+    "safetyFallback": [
+      "editProducer",
+      "reviewPlatform"
+    ]
+  },
+  {
+    "id": "AQS-PICTURE",
+    "title": "Picture Finishing, Colour, Graphics & VFX",
+    "category": "Post-Production",
+    "triggers": [
+      "needsColourFinish in [yes, unsure] or needsGraphicsVfxMotion in [yes, unsure] or needsOriginalVisualAssets in [yes, unsure]"
+    ],
+    "mustAsk": [
+      "colour",
+      "graphics",
+      "motionGraphics",
+      "VFX",
+      "thumbnail"
+    ],
+    "createsBudgetLines": [
+      "colourist",
+      "graphics",
+      "VFX",
+      "thumbnailDesign"
+    ],
+    "safetyFallback": [
+      "shotMatching",
+      "lowerThirds"
+    ]
+  },
+  {
+    "id": "AQS-SOUND",
+    "title": "Sound Post, Music & Voiceover",
+    "category": "Post-Production",
+    "triggers": [
+      "needsAudioPost in [yes, unsure] or needsMusicVoiceoverSound in [yes, unsure]"
+    ],
+    "mustAsk": [
+      "dialogueEdit",
+      "noiseReduction",
+      "music",
+      "voiceover",
+      "mix",
+      "loudness"
+    ],
+    "createsBudgetLines": [
+      "soundEditor",
+      "musicLicence",
+      "VO",
+      "finalMix",
+      "loudnessCheck"
+    ],
+    "safetyFallback": [
+      "Foley",
+      "ADR",
+      "stems"
+    ]
+  },
+  {
+    "id": "AQS-DELIVERABLES",
+    "title": "Deliverables, Captions & QC",
+    "category": "Deliverables",
+    "triggers": [
+      "requiredOutputVersions not empty or finalDeliverables not empty"
+    ],
+    "mustAsk": [
+      "versions",
+      "captions",
+      "QC",
+      "metadata",
+      "archive",
+      "backup"
+    ],
+    "createsBudgetLines": [
+      "exports",
+      "captions",
+      "QC",
+      "metadata",
+      "archive"
+    ],
+    "safetyFallback": [
+      "cleanVersion",
+      "audioOnly",
+      "stems"
+    ]
+  },
+  {
+    "id": "AQS-MARKETING",
+    "title": "Marketing Clips & Release Assets",
+    "category": "Marketing Outputs",
+    "triggers": [
+      "marketingClipStrategy not in [No social clip strategy required, null] or secondaryReleaseChannels contains social channel"
+    ],
+    "mustAsk": [
+      "clipCount",
+      "sourceContent",
+      "CTA",
+      "aspectRatios",
+      "captions"
+    ],
+    "createsBudgetLines": [
+      "socialCutdowns",
+      "verticalExports",
+      "captionedClips",
+      "CTAAssets"
+    ],
+    "safetyFallback": [
+      "trailer",
+      "teaser",
+      "thumbnail"
+    ]
+  },
+  {
+    "id": "AQS-EQUIPMENT-ADMIN",
+    "title": "Equipment Requirement & Admin Reconciliation",
+    "category": "Admin/Equipment",
+    "triggers": [
+      "any equipment budget line exists"
+    ],
+    "mustAsk": [
+      "requiredQuantity",
+      "purchaseCost",
+      "hireCost",
+      "adminStatus",
+      "reasonRequired"
+    ],
+    "createsBudgetLines": [
+      "fullRequirementValue",
+      "productionBudgetRequest"
+    ],
+    "safetyFallback": [
+      "companyInvestmentRequest",
+      "alternativeSupplied"
+    ]
+  }
+]
