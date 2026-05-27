@@ -1,0 +1,5049 @@
+[
+  {
+    "id": "A001",
+    "category": "Production Identity, Format & Scale",
+    "trigger": "episodeCount > 1",
+    "mustAsk": [
+      "episodeStructure",
+      "perEpisodeDeliverables",
+      "recurringAssets",
+      "recurringCastCrew",
+      "recurringLocations"
+    ],
+    "mustBudget": [
+      "episodeLevelCosts",
+      "recurringAssetCosts",
+      "deliverablesPerEpisode"
+    ],
+    "recommend": [
+      "seriesBudgetView"
+    ],
+    "safetyReview": [
+      "episodeSpecificCosts",
+      "recurringCosts",
+      "contingency"
+    ],
+    "riskFlags": [
+      "Warn if a multi-episode production contains one-off post, deliverable, location, cast, or crew costs that should multiply per episode."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "A002",
+    "category": "Production Identity, Format & Scale",
+    "trigger": "episodeCount == 1",
+    "mustAsk": [
+      "standaloneOrPilotIntent",
+      "futureReuseOfAssets"
+    ],
+    "mustBudget": [
+      "singleProductionBudget",
+      "optionalPitchOrSizzleAssets"
+    ],
+    "recommend": [
+      "futureSeriesReuseNotes"
+    ],
+    "safetyReview": [
+      "seriesLevelCosts"
+    ],
+    "riskFlags": [
+      "Flag reusable assets that are needed but costed only as disposable one-off work."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "A003",
+    "category": "Production Identity, Format & Scale",
+    "trigger": "runtimeMinutes > 20",
+    "mustAsk": [
+      "editComplexity",
+      "storageEstimate",
+      "captionLength",
+      "musicDuration",
+      "reviewTime"
+    ],
+    "mustBudget": [
+      "additionalEditDays",
+      "captionCost",
+      "storageCost",
+      "archiveCost"
+    ],
+    "recommend": [
+      "assistantEditor"
+    ],
+    "safetyReview": [
+      "longFormQC",
+      "transcript"
+    ],
+    "riskFlags": [
+      "Flag if edit days are too low for runtime and footage complexity."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "A004",
+    "category": "Production Identity, Format & Scale",
+    "trigger": "productionFormat == 'Studio video episode'",
+    "mustAsk": [
+      "studioSetup",
+      "cameraCount",
+      "audioSetup",
+      "lightingSetup",
+      "setDressing",
+      "recurringFormatAssets"
+    ],
+    "mustBudget": [
+      "studioProductionCrew",
+      "cameraAudioLightingEquipment",
+      "setDressingIfNeeded"
+    ],
+    "recommend": [
+      "standingGraphicPackage"
+    ],
+    "safetyReview": [
+      "locationAlternatives",
+      "studioHire",
+      "rehearsal"
+    ],
+    "riskFlags": [
+      "Flag if a studio episode has no defined camera, audio, lighting, or set plan."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "A005",
+    "category": "Production Identity, Format & Scale",
+    "trigger": "productionFormat == 'Sketch/comedy video'",
+    "mustAsk": [
+      "scriptOrOutline",
+      "performers",
+      "props",
+      "costume",
+      "locations",
+      "soundDesign"
+    ],
+    "mustBudget": [
+      "scriptDevelopment",
+      "cast",
+      "props",
+      "costume",
+      "edit",
+      "soundPost"
+    ],
+    "recommend": [
+      "storyboard",
+      "shotList"
+    ],
+    "safetyReview": [
+      "VFX",
+      "graphics",
+      "music"
+    ],
+    "riskFlags": [
+      "Flag if scripted/comedy narrative content has no pre-production time."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "A006",
+    "category": "Production Identity, Format & Scale",
+    "trigger": "productionFormat == 'Documentary/interview'",
+    "mustAsk": [
+      "contributors",
+      "research",
+      "locations",
+      "archiveMaterial",
+      "releaseForms"
+    ],
+    "mustBudget": [
+      "research",
+      "interviewFilming",
+      "travel",
+      "releases",
+      "editing",
+      "transcript"
+    ],
+    "recommend": [
+      "factChecking"
+    ],
+    "safetyReview": [
+      "scriptedContentCosts",
+      "archiveLicences"
+    ],
+    "riskFlags": [
+      "Flag if contributors appear but releases are not included."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "A007",
+    "category": "Production Identity, Format & Scale",
+    "trigger": "productionFormat == 'Live event recording'",
+    "mustAsk": [
+      "eventDuration",
+      "cameraCount",
+      "audioFeed",
+      "liveSwitch",
+      "crewAccess",
+      "backupCapture"
+    ],
+    "mustBudget": [
+      "cameraCrew",
+      "soundCrew",
+      "storage",
+      "liveCapture",
+      "travel"
+    ],
+    "recommend": [
+      "visionMixer",
+      "dataWrangler",
+      "backupRecording"
+    ],
+    "safetyReview": [
+      "eventPermissions",
+      "livestreamTech"
+    ],
+    "riskFlags": [
+      "High risk if no backup audio/video capture is planned."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "A008",
+    "category": "Production Identity, Format & Scale",
+    "trigger": "productionFormat == 'Trailer/teaser'",
+    "mustAsk": [
+      "sourceFootageAvailability",
+      "targetRuntime",
+      "music",
+      "graphics",
+      "releaseChannel"
+    ],
+    "mustBudget": [
+      "editor",
+      "music",
+      "graphics",
+      "captions",
+      "exports"
+    ],
+    "recommend": [
+      "voiceover",
+      "motionGraphics"
+    ],
+    "safetyReview": [
+      "fullProductionCostsIfNewFilmingNeeded"
+    ],
+    "riskFlags": [
+      "Warn if trailer requires footage that does not yet exist."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "A009",
+    "category": "Production Identity, Format & Scale",
+    "trigger": "productionFormat == 'Social campaign'",
+    "mustAsk": [
+      "clipCount",
+      "formats",
+      "aspectRatios",
+      "schedule",
+      "sourceContent",
+      "CTA"
+    ],
+    "mustBudget": [
+      "socialEdits",
+      "captions",
+      "thumbnails",
+      "platformVersions"
+    ],
+    "recommend": [
+      "batchEditRate"
+    ],
+    "safetyReview": [
+      "masterVideo",
+      "campaignGraphics"
+    ],
+    "riskFlags": [
+      "Flag if one edit is budgeted but multiple versions/posts are requested."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "A010",
+    "category": "Production Identity, Format & Scale",
+    "trigger": "mainReleaseChannel == 'YouTube — free public release'",
+    "mustAsk": [
+      "thumbnailPlan",
+      "captionPlan",
+      "metadata",
+      "publicSafeMusic",
+      "releaseForms",
+      "socialGrowthClips"
+    ],
+    "mustBudget": [
+      "youtubeMaster",
+      "captions",
+      "thumbnail",
+      "metadataCopy",
+      "publicMusicRights",
+      "releaseForms"
+    ],
+    "recommend": [
+      "trailer",
+      "socialClips"
+    ],
+    "safetyReview": [
+      "patreonVersion"
+    ],
+    "riskFlags": [
+      "Flag if YouTube release lacks thumbnail, captions, public-safe music, or releases."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "A011",
+    "category": "Production Identity, Format & Scale",
+    "trigger": "mainReleaseChannel == 'Patreon — paid/exclusive release'",
+    "mustAsk": [
+      "paidVersion",
+      "teaserStrategy",
+      "paidContentValue",
+      "patreonDescription",
+      "spoilerLimits"
+    ],
+    "mustBudget": [
+      "patreonMaster",
+      "paidVersionExport",
+      "thumbnailArtwork",
+      "teaserClips"
+    ],
+    "recommend": [
+      "freePreviewCut"
+    ],
+    "safetyReview": [
+      "youtubePublicVersion"
+    ],
+    "riskFlags": [
+      "Flag if paid content has no teaser/conversion plan or no paid-value explanation."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "A012",
+    "category": "Production Identity, Format & Scale",
+    "trigger": "mainReleaseChannel == 'Both YouTube and Patreon'",
+    "mustAsk": [
+      "differenceBetweenFreeAndPaidVersions",
+      "separateExports",
+      "separateMetadata",
+      "thumbnailDifferences",
+      "CTAPlan"
+    ],
+    "mustBudget": [
+      "youtubeMaster",
+      "patreonMaster",
+      "versioning",
+      "metadataCopy",
+      "thumbnailsIfDifferent"
+    ],
+    "recommend": [
+      "separateCTAs"
+    ],
+    "safetyReview": [
+      "singleVersionFallback"
+    ],
+    "riskFlags": [
+      "Flag if both channels use identical strategy without explanation."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "A013",
+    "category": "Production Identity, Format & Scale",
+    "trigger": "marketingClipStrategy contains 'Growth strategy'",
+    "mustAsk": [
+      "clipSource",
+      "clipCount",
+      "CTA",
+      "targetPlatforms"
+    ],
+    "mustBudget": [
+      "freeContentSocialCutdowns",
+      "captions",
+      "verticalExports"
+    ],
+    "recommend": [
+      "youtubeSubscribeCTA"
+    ],
+    "safetyReview": [
+      "patreonTeaserClips"
+    ],
+    "riskFlags": [
+      "Flag if social clips do not point viewers toward YouTube/subscriber growth."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "A014",
+    "category": "Production Identity, Format & Scale",
+    "trigger": "marketingClipStrategy contains 'Monetisation strategy'",
+    "mustAsk": [
+      "patreonClipSource",
+      "spoilerLimits",
+      "CTA",
+      "clipCount"
+    ],
+    "mustBudget": [
+      "paidContentTeaserClips",
+      "captions",
+      "verticalExports",
+      "patreonCTAGraphics"
+    ],
+    "recommend": [
+      "freePreviewVersion"
+    ],
+    "safetyReview": [
+      "youtubeGrowthClips"
+    ],
+    "riskFlags": [
+      "Flag if teaser clips reveal too much or lack Patreon CTA."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "A015",
+    "category": "Production Identity, Format & Scale",
+    "trigger": "targetDeliveryDate is soon or impossible against schedule",
+    "mustAsk": [
+      "rushRequirements",
+      "filmingToPostTimeline",
+      "approvalRounds",
+      "releaseDeadlineReason"
+    ],
+    "mustBudget": [
+      "rushEditCosts",
+      "extraCrew",
+      "expeditedDelivery"
+    ],
+    "recommend": [
+      "additionalContingency"
+    ],
+    "safetyReview": [
+      "nonRushWorkflow"
+    ],
+    "riskFlags": [
+      "Flag schedule risk if timeline is unrealistic."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "B001",
+    "category": "Development & Pre-Production",
+    "trigger": "needsScriptOrOutline == yes",
+    "mustAsk": [
+      "writer",
+      "draftRounds",
+      "scriptEdit",
+      "tableRead",
+      "scriptApproval"
+    ],
+    "mustBudget": [
+      "writerFee",
+      "scriptEditor",
+      "revisionTime",
+      "tableRead"
+    ],
+    "recommend": [
+      "scriptSupervisor",
+      "rehearsals"
+    ],
+    "safetyReview": [
+      "unscriptedPlanning"
+    ],
+    "riskFlags": [
+      "Flag if scripted content has no writer or development time allocated."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "B002",
+    "category": "Development & Pre-Production",
+    "trigger": "needsScriptOrOutline == unsure",
+    "mustAsk": [
+      "formatComplexity",
+      "dialogueNeeds",
+      "sceneCount",
+      "contributors",
+      "structureNeed"
+    ],
+    "mustBudget": [
+      "developmentTimePlaceholder"
+    ],
+    "recommend": [
+      "structuredOutline"
+    ],
+    "safetyReview": [
+      "fullScriptwriting"
+    ],
+    "riskFlags": [
+      "Flag creative structure unresolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "B003",
+    "category": "Development & Pre-Production",
+    "trigger": "needsResearchRightsFactCheck == yes",
+    "mustAsk": [
+      "researchDepth",
+      "sourceTypes",
+      "factualSensitivity",
+      "approvalMethod"
+    ],
+    "mustBudget": [
+      "researcherDays",
+      "factChecking",
+      "researchArchive"
+    ],
+    "recommend": [
+      "rightsClearance"
+    ],
+    "safetyReview": [
+      "researchNotRequired"
+    ],
+    "riskFlags": [
+      "Flag factual content with no fact-checking path."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "B004",
+    "category": "Development & Pre-Production",
+    "trigger": "archiveMaterialUsed == true",
+    "mustAsk": [
+      "archiveType",
+      "owner",
+      "licenceTerms",
+      "usageScope",
+      "duration"
+    ],
+    "mustBudget": [
+      "archiveLicence",
+      "clearanceTime",
+      "legalReview"
+    ],
+    "recommend": [
+      "alternateSourceBudget"
+    ],
+    "safetyReview": [
+      "originalFilmingAlternative"
+    ],
+    "riskFlags": [
+      "Flag if archive is assumed free."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "B005",
+    "category": "Development & Pre-Production",
+    "trigger": "rightsUnknown == true or publicOrPaidRelease == true",
+    "mustAsk": [
+      "musicRights",
+      "clipRights",
+      "logoRights",
+      "brandVisibility",
+      "thirdPartyMaterial"
+    ],
+    "mustBudget": [
+      "clearanceCosts",
+      "legalReview"
+    ],
+    "recommend": [
+      "rightsLog"
+    ],
+    "safetyReview": [
+      "EandOIfNeeded"
+    ],
+    "riskFlags": [
+      "Flag if public/paid release has unknown rights."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "B006",
+    "category": "Development & Pre-Production",
+    "trigger": "locationScoutingNeeded == true",
+    "mustAsk": [
+      "locationCount",
+      "scoutDays",
+      "travel",
+      "photos",
+      "accessConstraints"
+    ],
+    "mustBudget": [
+      "locationScout",
+      "scoutTravel",
+      "locationPhotos"
+    ],
+    "recommend": [
+      "testVisit"
+    ],
+    "safetyReview": [
+      "locationManager"
+    ],
+    "riskFlags": [
+      "Flag if location is not confirmed before shoot."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "B007",
+    "category": "Development & Pre-Production",
+    "trigger": "hasOnCameraPeople == yes and peopleNamed == false",
+    "mustAsk": [
+      "numberNeeded",
+      "typeNeeded",
+      "recruitmentMethod",
+      "fees"
+    ],
+    "mustBudget": [
+      "castingResearch",
+      "contributorBooking"
+    ],
+    "recommend": [
+      "contributorReleases"
+    ],
+    "safetyReview": [
+      "agencyFees"
+    ],
+    "riskFlags": [
+      "Flag if people are required but unnamed."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "B008",
+    "category": "Development & Pre-Production",
+    "trigger": "rehearsalsNeeded == true",
+    "mustAsk": [
+      "rehearsalDays",
+      "castPresent",
+      "crewPresent",
+      "venue"
+    ],
+    "mustBudget": [
+      "rehearsalFees",
+      "venue",
+      "travel"
+    ],
+    "recommend": [
+      "tableRead"
+    ],
+    "safetyReview": [
+      "noRehearsal"
+    ],
+    "riskFlags": [
+      "Flag if complex scripted content has no rehearsal."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "B009",
+    "category": "Development & Pre-Production",
+    "trigger": "storyboardOrShotListNeeded == true",
+    "mustAsk": [
+      "whoPrepares",
+      "complexity",
+      "sceneCount"
+    ],
+    "mustBudget": [
+      "storyboardArtist",
+      "shotListPrep",
+      "directorPrep"
+    ],
+    "recommend": [
+      "previsualisation"
+    ],
+    "safetyReview": [
+      "none"
+    ],
+    "riskFlags": [
+      "Flag if complex shoot has no shot plan."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "B010",
+    "category": "Development & Pre-Production",
+    "trigger": "testFilmingNeeded == true",
+    "mustAsk": [
+      "purpose",
+      "location",
+      "equipment",
+      "crew"
+    ],
+    "mustBudget": [
+      "testFilmingDay",
+      "equipmentUse",
+      "reviewTime"
+    ],
+    "recommend": [
+      "cameraAudioTest"
+    ],
+    "safetyReview": [
+      "none"
+    ],
+    "riskFlags": [
+      "Flag if risky setup has no test."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "B011",
+    "category": "Development & Pre-Production",
+    "trigger": "multiDayShoot == true or multiLocationShoot == true",
+    "mustAsk": [
+      "schedule",
+      "callSheets",
+      "riskAssessment",
+      "logistics"
+    ],
+    "mustBudget": [
+      "productionPlanningDays",
+      "productionManagerTime"
+    ],
+    "recommend": [
+      "productionCoordinator"
+    ],
+    "safetyReview": [
+      "none"
+    ],
+    "riskFlags": [
+      "Flag if multi-day/multi-location shoot has no planning time."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "B012",
+    "category": "Development & Pre-Production",
+    "trigger": "riskAssessmentNeeded == true or involvesFilming == yes",
+    "mustAsk": [
+      "locationHazards",
+      "stunts",
+      "publicSpace",
+      "equipmentRisks"
+    ],
+    "mustBudget": [
+      "riskAssessmentPrep",
+      "safetyOfficerIfNeeded"
+    ],
+    "recommend": [
+      "insuranceReview"
+    ],
+    "safetyReview": [
+      "safetyEquipment"
+    ],
+    "riskFlags": [
+      "Flag if hazards exist but no safety budget."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "C001",
+    "category": "Cast, Talent, Contributors & On-Camera People",
+    "trigger": "hasOnCameraPeople == yes",
+    "mustAsk": [
+      "names",
+      "roles",
+      "feeBasis",
+      "days",
+      "travel",
+      "releaseForms"
+    ],
+    "mustBudget": [
+      "castContributorFees",
+      "travel",
+      "releaseForms"
+    ],
+    "recommend": [
+      "wardrobe",
+      "makeup",
+      "nameCards"
+    ],
+    "safetyReview": [
+      "extrasBackground"
+    ],
+    "riskFlags": [
+      "Flag if people appear but release forms are missing."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "C002",
+    "category": "Cast, Talent, Contributors & On-Camera People",
+    "trigger": "presentersRequired == true",
+    "mustAsk": [
+      "presenterFee",
+      "prepDays",
+      "wardrobe",
+      "autocueOrScript"
+    ],
+    "mustBudget": [
+      "presenterFee",
+      "prepTime",
+      "travel"
+    ],
+    "recommend": [
+      "makeup",
+      "wardrobe"
+    ],
+    "safetyReview": [
+      "voiceover"
+    ],
+    "riskFlags": [
+      "Flag if presenter is also assigned incompatible technical roles."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "C003",
+    "category": "Cast, Talent, Contributors & On-Camera People",
+    "trigger": "actorsOrPerformersRequired == true",
+    "mustAsk": [
+      "castCount",
+      "rehearsal",
+      "usage",
+      "agency"
+    ],
+    "mustBudget": [
+      "castFees",
+      "rehearsal",
+      "usageBuyout"
+    ],
+    "recommend": [
+      "costume",
+      "makeup"
+    ],
+    "safetyReview": [
+      "extras"
+    ],
+    "riskFlags": [
+      "Flag if usage rights are not specified."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "C004",
+    "category": "Cast, Talent, Contributors & On-Camera People",
+    "trigger": "contributorsOrIntervieweesRequired == true",
+    "mustAsk": [
+      "consent",
+      "release",
+      "expenses",
+      "scheduling"
+    ],
+    "mustBudget": [
+      "contributorExpenses",
+      "releaseForms"
+    ],
+    "recommend": [
+      "transcript",
+      "interviewPrep"
+    ],
+    "safetyReview": [
+      "archive"
+    ],
+    "riskFlags": [
+      "Flag if contributor release is missing."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "C005",
+    "category": "Cast, Talent, Contributors & On-Camera People",
+    "trigger": "backgroundArtistsRequired == true",
+    "mustAsk": [
+      "quantity",
+      "days",
+      "wardrobe",
+      "releaseForms"
+    ],
+    "mustBudget": [
+      "extrasFees",
+      "holdingArea",
+      "catering"
+    ],
+    "recommend": [
+      "chaperoneIfMinors"
+    ],
+    "safetyReview": [
+      "crowdControl"
+    ],
+    "riskFlags": [
+      "Flag if extras are unpaid but commercial/public release."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "C006",
+    "category": "Cast, Talent, Contributors & On-Camera People",
+    "trigger": "voiceoverRequired == true",
+    "mustAsk": [
+      "voiceArtist",
+      "script",
+      "recordingMethod",
+      "usage"
+    ],
+    "mustBudget": [
+      "voiceoverArtist",
+      "studioOrRemoteRecording",
+      "voiceoverEdit"
+    ],
+    "recommend": [
+      "ADRBooth"
+    ],
+    "safetyReview": [
+      "textCards"
+    ],
+    "riskFlags": [
+      "Flag if narration selected but no script/recording budget."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "C007",
+    "category": "Cast, Talent, Contributors & On-Camera People",
+    "trigger": "minorsInvolved == true",
+    "mustAsk": [
+      "age",
+      "guardian",
+      "chaperone",
+      "licences"
+    ],
+    "mustBudget": [
+      "chaperone",
+      "permissions",
+      "safeguarding"
+    ],
+    "recommend": [
+      "legalReview"
+    ],
+    "safetyReview": [
+      "schoolParentPermits"
+    ],
+    "riskFlags": [
+      "High-priority compliance flag for minors."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "C008",
+    "category": "Cast, Talent, Contributors & On-Camera People",
+    "trigger": "animalsInvolved == true",
+    "mustAsk": [
+      "handler",
+      "welfare",
+      "insurance",
+      "locationApproval"
+    ],
+    "mustBudget": [
+      "animalHandler",
+      "additionalInsurance"
+    ],
+    "recommend": [
+      "safetyOfficer"
+    ],
+    "safetyReview": [
+      "cleaningLocationRestoration"
+    ],
+    "riskFlags": [
+      "Flag as specialist production risk."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "C009",
+    "category": "Cast, Talent, Contributors & On-Camera People",
+    "trigger": "publicOrPaidRelease == true and hasOnCameraPeople == yes",
+    "mustAsk": [
+      "territory",
+      "duration",
+      "platform",
+      "exclusivity"
+    ],
+    "mustBudget": [
+      "usageBuyoutFeesIfRequired"
+    ],
+    "recommend": [
+      "contractReview"
+    ],
+    "safetyReview": [
+      "none"
+    ],
+    "riskFlags": [
+      "Flag if usage terms are missing for public/paid release."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "D001",
+    "category": "Production Crew & On-Set Roles",
+    "trigger": "involvesFilming in [yes, unsure]",
+    "mustAsk": [
+      "director",
+      "cameraOperator",
+      "audioResponsible",
+      "lightingResponsible",
+      "dataResponsible"
+    ],
+    "mustBudget": [
+      "coreCrewOrInternalAssignments"
+    ],
+    "recommend": [
+      "producerDirectorSplit"
+    ],
+    "safetyReview": [
+      "fullCrewList"
+    ],
+    "riskFlags": [
+      "Flag if no responsible person is assigned for core roles."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "D002",
+    "category": "Production Crew & On-Set Roles",
+    "trigger": "needsScriptOrOutline == yes or cameraSetup in [Three or more cameras, Live-switched multicam]",
+    "mustAsk": [
+      "directorPrepDays",
+      "shootDays",
+      "postNotes"
+    ],
+    "mustBudget": [
+      "directorFeeOrTime"
+    ],
+    "recommend": [
+      "assistantDirectorIfComplex"
+    ],
+    "safetyReview": [
+      "creativeDirector"
+    ],
+    "riskFlags": [
+      "Flag if scripted/multicamera shoot has no director."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "D003",
+    "category": "Production Crew & On-Set Roles",
+    "trigger": "multiDayShoot == true or filmingDays > 1",
+    "mustAsk": [
+      "schedule",
+      "callSheets",
+      "crewContinuity"
+    ],
+    "mustBudget": [
+      "productionManagerOrCoordinator",
+      "callSheetPrep"
+    ],
+    "recommend": [
+      "runner"
+    ],
+    "safetyReview": [
+      "unitBaseLogistics"
+    ],
+    "riskFlags": [
+      "Flag if no schedule owner."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "D004",
+    "category": "Production Crew & On-Set Roles",
+    "trigger": "cameraSetup == Single camera",
+    "mustAsk": [
+      "operator",
+      "support",
+      "lens",
+      "storage",
+      "sync"
+    ],
+    "mustBudget": [
+      "cameraOperator",
+      "cameraKit"
+    ],
+    "recommend": [
+      "assistantCameraIfComplex"
+    ],
+    "safetyReview": [
+      "multicamItems"
+    ],
+    "riskFlags": [
+      "Flag if camera operator is assigned incompatible simultaneous tasks."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "D005",
+    "category": "Production Crew & On-Set Roles",
+    "trigger": "cameraSetup == Two cameras",
+    "mustAsk": [
+      "operators",
+      "lockedOffVsOperated",
+      "syncMethod",
+      "storageNeeds"
+    ],
+    "mustBudget": [
+      "secondCamera",
+      "extraMedia",
+      "syncing"
+    ],
+    "recommend": [
+      "multicamEditor"
+    ],
+    "safetyReview": [
+      "visionMixer"
+    ],
+    "riskFlags": [
+      "Flag if no sync plan."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "D006",
+    "category": "Production Crew & On-Set Roles",
+    "trigger": "cameraSetup == Three or more cameras",
+    "mustAsk": [
+      "cameraCount",
+      "operators",
+      "monitoring",
+      "sync",
+      "dataWorkflow"
+    ],
+    "mustBudget": [
+      "multipleCameras",
+      "operators",
+      "media",
+      "dataBackup"
+    ],
+    "recommend": [
+      "visionMixer",
+      "dataWrangler"
+    ],
+    "safetyReview": [
+      "extraStorage"
+    ],
+    "riskFlags": [
+      "Flag if no data workflow."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "D007",
+    "category": "Production Crew & On-Set Roles",
+    "trigger": "cameraSetup == Live-switched multicam",
+    "mustAsk": [
+      "feedCount",
+      "switcher",
+      "operator",
+      "recordingMethod",
+      "backupCapture"
+    ],
+    "mustBudget": [
+      "visionMixer",
+      "switcher",
+      "monitors",
+      "cables",
+      "operator"
+    ],
+    "recommend": [
+      "backupISORecording"
+    ],
+    "safetyReview": [
+      "multicamEdit"
+    ],
+    "riskFlags": [
+      "Flag if no backup recording planned."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "D008",
+    "category": "Production Crew & On-Set Roles",
+    "trigger": "audioSetup in [Multiple microphones, Radio/lavalier microphones, Boom microphone, Live mixed audio]",
+    "mustAsk": [
+      "micCount",
+      "mixer",
+      "monitoring",
+      "sync",
+      "recorder"
+    ],
+    "mustBudget": [
+      "soundRecordist",
+      "micKit",
+      "recorder"
+    ],
+    "recommend": [
+      "boomOpOrAudioAssistant"
+    ],
+    "safetyReview": [
+      "postAudioCleanup"
+    ],
+    "riskFlags": [
+      "Flag if no one monitors audio live."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "D009",
+    "category": "Production Crew & On-Set Roles",
+    "trigger": "audioSetup == Camera audio only",
+    "mustAsk": [
+      "whyAcceptable",
+      "environment",
+      "backup"
+    ],
+    "mustBudget": [
+      "audioRiskPlaceholder"
+    ],
+    "recommend": [
+      "externalMic"
+    ],
+    "safetyReview": [
+      "soundRecordist"
+    ],
+    "riskFlags": [
+      "Warn that camera audio may be unsuitable for professional/public content."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "D010",
+    "category": "Production Crew & On-Set Roles",
+    "trigger": "lightingSetup == Basic fixed lighting",
+    "mustAsk": [
+      "whoSetsLights",
+      "whoOperatesLights",
+      "setupTime",
+      "power",
+      "otherDuties"
+    ],
+    "mustBudget": [
+      "basicLightingKitIfNotOwned"
+    ],
+    "recommend": [
+      "roleOverloadCheck"
+    ],
+    "safetyReview": [
+      "lightingOperator",
+      "gaffer"
+    ],
+    "riskFlags": [
+      "Flag if same person handles too many live duties."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "D011",
+    "category": "Production Crew & On-Set Roles",
+    "trigger": "lightingSetup in [Controlled lighting setup, Studio lighting setup]",
+    "mustAsk": [
+      "lightingPlan",
+      "kit",
+      "rigging",
+      "operator",
+      "power"
+    ],
+    "mustBudget": [
+      "gafferOrLightingTech",
+      "lights",
+      "stands",
+      "power"
+    ],
+    "recommend": [
+      "sparkOrAssistant"
+    ],
+    "safetyReview": [
+      "basicLighting"
+    ],
+    "riskFlags": [
+      "Flag if controlled/studio lighting has no lighting specialist."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "D012",
+    "category": "Production Crew & On-Set Roles",
+    "trigger": "externalCrewExpected in [yes, unsure]",
+    "mustAsk": [
+      "specialistType",
+      "dayRate",
+      "supplierContact",
+      "availability"
+    ],
+    "mustBudget": [
+      "specialistFee"
+    ],
+    "recommend": [
+      "adminSupplierMatch"
+    ],
+    "safetyReview": [
+      "internalAlternative"
+    ],
+    "riskFlags": [
+      "Admin review required."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "D013",
+    "category": "Production Crew & On-Set Roles",
+    "trigger": "dataBackupNeeded == true or cameraSetup in [Two cameras, Three or more cameras, Live-switched multicam]",
+    "mustAsk": [
+      "whoHandlesBackup",
+      "whenBackupsOccur",
+      "mediaCount"
+    ],
+    "mustBudget": [
+      "dataWranglerTime",
+      "drives"
+    ],
+    "recommend": [
+      "checksumSoftware"
+    ],
+    "safetyReview": [
+      "none"
+    ],
+    "riskFlags": [
+      "Flag if no backup plan for paid or large-footage shoot."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "D014",
+    "category": "Production Crew & On-Set Roles",
+    "trigger": "livestreamRequired == true",
+    "mustAsk": [
+      "platform",
+      "internet",
+      "encoder",
+      "operator",
+      "backup"
+    ],
+    "mustBudget": [
+      "livestreamTech",
+      "streamingKit",
+      "internetBackup"
+    ],
+    "recommend": [
+      "backupConnection"
+    ],
+    "safetyReview": [
+      "eventRecordingOnly"
+    ],
+    "riskFlags": [
+      "Flag if livestream depends on venue Wi-Fi only."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "E001",
+    "category": "Role Overload Validation",
+    "trigger": "roleAssignment contains camera + sound",
+    "mustAsk": [
+      "conflictingRoles",
+      "personResponsible",
+      "acceptOrRevise"
+    ],
+    "mustBudget": [
+      "budgetImpactIfFixSelected"
+    ],
+    "recommend": [
+      "Add sound recordist",
+      "Simplify audio",
+      "Use fixed camera"
+    ],
+    "safetyReview": [
+      "roleOverloadReview"
+    ],
+    "riskFlags": [
+      "This person may not be able to monitor picture and audio properly at the same time."
+    ],
+    "adminCheck": [
+      "crew",
+      "equipment"
+    ]
+  },
+  {
+    "id": "E002",
+    "category": "Role Overload Validation",
+    "trigger": "roleAssignment contains camera + lighting adjustments",
+    "mustAsk": [
+      "conflictingRoles",
+      "personResponsible",
+      "acceptOrRevise"
+    ],
+    "mustBudget": [
+      "budgetImpactIfFixSelected"
+    ],
+    "recommend": [
+      "Use fixed lighting",
+      "Add lighting operator",
+      "Pre-light scene"
+    ],
+    "safetyReview": [
+      "roleOverloadReview"
+    ],
+    "riskFlags": [
+      "Lighting changes may interrupt camera operation."
+    ],
+    "adminCheck": [
+      "crew",
+      "prep time"
+    ]
+  },
+  {
+    "id": "E003",
+    "category": "Role Overload Validation",
+    "trigger": "roleAssignment contains vision mixing + audio monitoring",
+    "mustAsk": [
+      "conflictingRoles",
+      "personResponsible",
+      "acceptOrRevise"
+    ],
+    "mustBudget": [
+      "budgetImpactIfFixSelected"
+    ],
+    "recommend": [
+      "Add audio operator",
+      "Record ISO feeds",
+      "Simplify setup"
+    ],
+    "safetyReview": [
+      "roleOverloadReview"
+    ],
+    "riskFlags": [
+      "Live switching and audio monitoring are both active technical roles."
+    ],
+    "adminCheck": [
+      "crew",
+      "backup equipment"
+    ]
+  },
+  {
+    "id": "E004",
+    "category": "Role Overload Validation",
+    "trigger": "roleAssignment contains producer + directing + technical operation + logistics",
+    "mustAsk": [
+      "conflictingRoles",
+      "personResponsible",
+      "acceptOrRevise"
+    ],
+    "mustBudget": [
+      "budgetImpactIfFixSelected"
+    ],
+    "recommend": [
+      "Add runner/production assistant",
+      "Split directing/producing",
+      "Reduce technical complexity"
+    ],
+    "safetyReview": [
+      "roleOverloadReview"
+    ],
+    "riskFlags": [
+      "The production lead may be overloaded."
+    ],
+    "adminCheck": [
+      "crew/support"
+    ]
+  },
+  {
+    "id": "E005",
+    "category": "Role Overload Validation",
+    "trigger": "roleAssignment contains editor + graphics + sound mix + captions + thumbnails",
+    "mustAsk": [
+      "conflictingRoles",
+      "personResponsible",
+      "acceptOrRevise"
+    ],
+    "mustBudget": [
+      "budgetImpactIfFixSelected"
+    ],
+    "recommend": [
+      "Add separate graphics/sound/caption lines",
+      "Increase edit days"
+    ],
+    "safetyReview": [
+      "roleOverloadReview"
+    ],
+    "riskFlags": [
+      "Post-production workload may be underestimated."
+    ],
+    "adminCheck": [
+      "post budget"
+    ]
+  },
+  {
+    "id": "E006",
+    "category": "Role Overload Validation",
+    "trigger": "roleAssignment contains cast member + technical role while appearing on camera",
+    "mustAsk": [
+      "conflictingRoles",
+      "personResponsible",
+      "acceptOrRevise"
+    ],
+    "mustBudget": [
+      "budgetImpactIfFixSelected"
+    ],
+    "recommend": [
+      "Reassign technical role",
+      "Add crew",
+      "Reduce complexity"
+    ],
+    "safetyReview": [
+      "roleOverloadReview"
+    ],
+    "riskFlags": [
+      "On-camera role may conflict with technical duties."
+    ],
+    "adminCheck": [
+      "crew/equipment"
+    ]
+  },
+  {
+    "id": "E007",
+    "category": "Role Overload Validation",
+    "trigger": "roleAssignment contains no assigned data backup owner",
+    "mustAsk": [
+      "conflictingRoles",
+      "personResponsible",
+      "acceptOrRevise"
+    ],
+    "mustBudget": [
+      "budgetImpactIfFixSelected"
+    ],
+    "recommend": [
+      "Assign data wrangler",
+      "Assign producer backup task"
+    ],
+    "safetyReview": [
+      "roleOverloadReview"
+    ],
+    "riskFlags": [
+      "No responsible person has been assigned for footage security."
+    ],
+    "adminCheck": [
+      "drives/time"
+    ]
+  },
+  {
+    "id": "E008",
+    "category": "Role Overload Validation",
+    "trigger": "roleAssignment contains no assigned release/permission owner",
+    "mustAsk": [
+      "conflictingRoles",
+      "personResponsible",
+      "acceptOrRevise"
+    ],
+    "mustBudget": [
+      "budgetImpactIfFixSelected"
+    ],
+    "recommend": [
+      "Assign production manager/coordinator"
+    ],
+    "safetyReview": [
+      "roleOverloadReview"
+    ],
+    "riskFlags": [
+      "Contributor/location paperwork may be missed."
+    ],
+    "adminCheck": [
+      "admin/prep time"
+    ]
+  },
+  {
+    "id": "F001",
+    "category": "Equipment Requirement & Admin Reconciliation",
+    "trigger": "involvesFilming in [yes, unsure]",
+    "mustAsk": [
+      "requiredCameraSoundLightingStorageList"
+    ],
+    "mustBudget": [
+      "fullEquipmentRequirementAsIfNothingOwned"
+    ],
+    "recommend": [
+      "ownedByPlanuf",
+      "hire",
+      "purchase",
+      "contributorSupplied"
+    ],
+    "safetyReview": [
+      "equipmentNotRequested"
+    ],
+    "riskFlags": [
+      "Flag if filming has no camera/audio/storage."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "F002",
+    "category": "Equipment Requirement & Admin Reconciliation",
+    "trigger": "cameraSetup != No camera / audio-only",
+    "mustAsk": [
+      "cameraBodies",
+      "lenses",
+      "supports",
+      "batteries",
+      "media"
+    ],
+    "mustBudget": [
+      "purchaseOrHireValueForEachCameraSetup"
+    ],
+    "recommend": [
+      "ownedBodiesLenses",
+      "hireRemaining",
+      "purchaseUpgrade"
+    ],
+    "safetyReview": [
+      "extraCameraAccessories"
+    ],
+    "riskFlags": [
+      "Flag if camera bodies listed without lenses/media."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "F003",
+    "category": "Equipment Requirement & Admin Reconciliation",
+    "trigger": "GH5LevelCameraRequired == true",
+    "mustAsk": [
+      "quantity",
+      "lensNeeds",
+      "rigSupport",
+      "media"
+    ],
+    "mustBudget": [
+      "GH5LevelBodyDefault",
+      "lensMediaPlaceholders"
+    ],
+    "recommend": [
+      "updatePrice",
+      "mapToOwnedGH5OrEquivalent"
+    ],
+    "safetyReview": [
+      "cameraAlternative"
+    ],
+    "riskFlags": [
+      "Admin price date check."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "F004",
+    "category": "Equipment Requirement & Admin Reconciliation",
+    "trigger": "radioMicsRequired == true",
+    "mustAsk": [
+      "quantity",
+      "sparePacks",
+      "batteries",
+      "receiverRecorder"
+    ],
+    "mustBudget": [
+      "radioMicKits",
+      "batteries",
+      "recorder"
+    ],
+    "recommend": [
+      "ownedKits",
+      "hireExtra"
+    ],
+    "safetyReview": [
+      "boomMicAlternative"
+    ],
+    "riskFlags": [
+      "Flag if mic count is lower than speaking people."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "F005",
+    "category": "Equipment Requirement & Admin Reconciliation",
+    "trigger": "boomMicRequired == true",
+    "mustAsk": [
+      "operator",
+      "boomPole",
+      "recorder"
+    ],
+    "mustBudget": [
+      "boomKit",
+      "boomOperator"
+    ],
+    "recommend": [
+      "ownedBoomKit"
+    ],
+    "safetyReview": [
+      "radioMicAlternative"
+    ],
+    "riskFlags": [
+      "Flag if no operator assigned."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "F006",
+    "category": "Equipment Requirement & Admin Reconciliation",
+    "trigger": "lightingKitRequired == true",
+    "mustAsk": [
+      "type",
+      "numberOfLights",
+      "stands",
+      "power"
+    ],
+    "mustBudget": [
+      "lights",
+      "stands",
+      "diffusion",
+      "cables"
+    ],
+    "recommend": [
+      "ownedLighting",
+      "hire",
+      "purchase"
+    ],
+    "safetyReview": [
+      "gafferLightingOperator"
+    ],
+    "riskFlags": [
+      "Flag if lights selected without power/stands."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "F007",
+    "category": "Equipment Requirement & Admin Reconciliation",
+    "trigger": "visionMixerRequired == true or cameraSetup == Live-switched multicam",
+    "mustAsk": [
+      "inputs",
+      "outputs",
+      "recording",
+      "operator"
+    ],
+    "mustBudget": [
+      "mixerHardware",
+      "monitor",
+      "cables",
+      "operator"
+    ],
+    "recommend": [
+      "ownedMixer",
+      "hire",
+      "purchase"
+    ],
+    "safetyReview": [
+      "multicamEditAlternative"
+    ],
+    "riskFlags": [
+      "Flag if live switch selected without operator."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "F008",
+    "category": "Equipment Requirement & Admin Reconciliation",
+    "trigger": "storageMediaRequired == true or cameraSetup in [Two cameras, Three or more cameras, Live-switched multicam]",
+    "mustAsk": [
+      "expectedFootageVolume",
+      "fileFormat",
+      "backupCount"
+    ],
+    "mustBudget": [
+      "cards",
+      "SSDs",
+      "hardDrives",
+      "NASArchive"
+    ],
+    "recommend": [
+      "ownedStorage",
+      "buyDrives"
+    ],
+    "safetyReview": [
+      "cloudBackup"
+    ],
+    "riskFlags": [
+      "Flag if multi-camera shoot lacks storage budget."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "F009",
+    "category": "Equipment Requirement & Admin Reconciliation",
+    "trigger": "droneRequired == true",
+    "mustAsk": [
+      "operator",
+      "permissions",
+      "insurance"
+    ],
+    "mustBudget": [
+      "droneHireOrOperator",
+      "permits"
+    ],
+    "recommend": [
+      "approvedSupplierOnly"
+    ],
+    "safetyReview": [
+      "alternativeAerialFootage"
+    ],
+    "riskFlags": [
+      "Compliance/risk flag."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "F010",
+    "category": "Equipment Requirement & Admin Reconciliation",
+    "trigger": "teleprompterRequired == true",
+    "mustAsk": [
+      "script",
+      "operator",
+      "device"
+    ],
+    "mustBudget": [
+      "autocueKit",
+      "operator"
+    ],
+    "recommend": [
+      "ownedTabletRig"
+    ],
+    "safetyReview": [
+      "printedScript"
+    ],
+    "riskFlags": [
+      "Flag if presenter is script-heavy and no prompt method."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "F011",
+    "category": "Equipment Requirement & Admin Reconciliation",
+    "trigger": "streamingEquipmentRequired == true",
+    "mustAsk": [
+      "encoder",
+      "internet",
+      "backup",
+      "capture"
+    ],
+    "mustBudget": [
+      "encoder",
+      "captureCards",
+      "cables",
+      "streamingTech"
+    ],
+    "recommend": [
+      "ownedHirePurchase"
+    ],
+    "safetyReview": [
+      "recordOnlyAlternative"
+    ],
+    "riskFlags": [
+      "Flag if no internet backup."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "F012",
+    "category": "Equipment Requirement & Admin Reconciliation",
+    "trigger": "equipmentReconciliationStatus changed",
+    "mustAsk": [
+      "adminReconciliationStatus",
+      "reason",
+      "replacementItemIfAlternative"
+    ],
+    "mustBudget": [
+      "recalculateEquipmentTotals"
+    ],
+    "recommend": [
+      "companyInvestmentDecision"
+    ],
+    "safetyReview": [
+      "manualReview"
+    ],
+    "riskFlags": [
+      "Admin approval required for moving equipment between production and company budget."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "G001",
+    "category": "Locations, Studios & Practical Logistics",
+    "trigger": "External location required",
+    "mustAsk": [
+      "External location required details",
+      "External location required quantity/scope",
+      "External location required owner/responsible person"
+    ],
+    "mustBudget": [
+      "External location required budget line(s)"
+    ],
+    "recommend": [
+      "External location required recommended support"
+    ],
+    "safetyReview": [
+      "External location required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if external location required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "G002",
+    "category": "Locations, Studios & Practical Logistics",
+    "trigger": "Studio required",
+    "mustAsk": [
+      "Studio required details",
+      "Studio required quantity/scope",
+      "Studio required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Studio required budget line(s)"
+    ],
+    "recommend": [
+      "Studio required recommended support"
+    ],
+    "safetyReview": [
+      "Studio required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if studio required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "G003",
+    "category": "Locations, Studios & Practical Logistics",
+    "trigger": "Multiple locations",
+    "mustAsk": [
+      "Multiple locations details",
+      "Multiple locations quantity/scope",
+      "Multiple locations owner/responsible person"
+    ],
+    "mustBudget": [
+      "Multiple locations budget line(s)"
+    ],
+    "recommend": [
+      "Multiple locations recommended support"
+    ],
+    "safetyReview": [
+      "Multiple locations fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if multiple locations is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "G004",
+    "category": "Locations, Studios & Practical Logistics",
+    "trigger": "Public location",
+    "mustAsk": [
+      "Public location details",
+      "Public location quantity/scope",
+      "Public location owner/responsible person"
+    ],
+    "mustBudget": [
+      "Public location budget line(s)"
+    ],
+    "recommend": [
+      "Public location recommended support"
+    ],
+    "safetyReview": [
+      "Public location fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if public location is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "G005",
+    "category": "Locations, Studios & Practical Logistics",
+    "trigger": "No reliable power",
+    "mustAsk": [
+      "No reliable power details",
+      "No reliable power quantity/scope",
+      "No reliable power owner/responsible person"
+    ],
+    "mustBudget": [
+      "No reliable power budget line(s)"
+    ],
+    "recommend": [
+      "No reliable power recommended support"
+    ],
+    "safetyReview": [
+      "No reliable power fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if no reliable power is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "G006",
+    "category": "Locations, Studios & Practical Logistics",
+    "trigger": "No reliable internet",
+    "mustAsk": [
+      "No reliable internet details",
+      "No reliable internet quantity/scope",
+      "No reliable internet owner/responsible person"
+    ],
+    "mustBudget": [
+      "No reliable internet budget line(s)"
+    ],
+    "recommend": [
+      "No reliable internet recommended support"
+    ],
+    "safetyReview": [
+      "No reliable internet fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if no reliable internet is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "G007",
+    "category": "Locations, Studios & Practical Logistics",
+    "trigger": "Dressing/green room needed",
+    "mustAsk": [
+      "Dressing/green room needed details",
+      "Dressing/green room needed quantity/scope",
+      "Dressing/green room needed owner/responsible person"
+    ],
+    "mustBudget": [
+      "Dressing/green room needed budget line(s)"
+    ],
+    "recommend": [
+      "Dressing/green room needed recommended support"
+    ],
+    "safetyReview": [
+      "Dressing/green room needed fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if dressing/green room needed is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "G008",
+    "category": "Locations, Studios & Practical Logistics",
+    "trigger": "Toilets/welfare not available",
+    "mustAsk": [
+      "Toilets/welfare not available details",
+      "Toilets/welfare not available quantity/scope",
+      "Toilets/welfare not available owner/responsible person"
+    ],
+    "mustBudget": [
+      "Toilets/welfare not available budget line(s)"
+    ],
+    "recommend": [
+      "Toilets/welfare not available recommended support"
+    ],
+    "safetyReview": [
+      "Toilets/welfare not available fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if toilets/welfare not available is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "G009",
+    "category": "Locations, Studios & Practical Logistics",
+    "trigger": "Overnight travel required",
+    "mustAsk": [
+      "Overnight travel required details",
+      "Overnight travel required quantity/scope",
+      "Overnight travel required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Overnight travel required budget line(s)"
+    ],
+    "recommend": [
+      "Overnight travel required recommended support"
+    ],
+    "safetyReview": [
+      "Overnight travel required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if overnight travel required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "H001",
+    "category": "Art Department, Props & Set Dressing",
+    "trigger": "Props required",
+    "mustAsk": [
+      "Props required details",
+      "Props required quantity/scope",
+      "Props required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Props required budget line(s)"
+    ],
+    "recommend": [
+      "Props required recommended support"
+    ],
+    "safetyReview": [
+      "Props required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if props required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "H002",
+    "category": "Art Department, Props & Set Dressing",
+    "trigger": "Hero props required",
+    "mustAsk": [
+      "Hero props required details",
+      "Hero props required quantity/scope",
+      "Hero props required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Hero props required budget line(s)"
+    ],
+    "recommend": [
+      "Hero props required recommended support"
+    ],
+    "safetyReview": [
+      "Hero props required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if hero props required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "H003",
+    "category": "Art Department, Props & Set Dressing",
+    "trigger": "Consumable props required",
+    "mustAsk": [
+      "Consumable props required details",
+      "Consumable props required quantity/scope",
+      "Consumable props required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Consumable props required budget line(s)"
+    ],
+    "recommend": [
+      "Consumable props required recommended support"
+    ],
+    "safetyReview": [
+      "Consumable props required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if consumable props required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "H004",
+    "category": "Art Department, Props & Set Dressing",
+    "trigger": "Printed/in-world materials required",
+    "mustAsk": [
+      "Printed/in-world materials required details",
+      "Printed/in-world materials required quantity/scope",
+      "Printed/in-world materials required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Printed/in-world materials required budget line(s)"
+    ],
+    "recommend": [
+      "Printed/in-world materials required recommended support"
+    ],
+    "safetyReview": [
+      "Printed/in-world materials required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if printed/in-world materials required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "H005",
+    "category": "Art Department, Props & Set Dressing",
+    "trigger": "Set dressing required",
+    "mustAsk": [
+      "Set dressing required details",
+      "Set dressing required quantity/scope",
+      "Set dressing required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Set dressing required budget line(s)"
+    ],
+    "recommend": [
+      "Set dressing required recommended support"
+    ],
+    "safetyReview": [
+      "Set dressing required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if set dressing required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "H006",
+    "category": "Art Department, Props & Set Dressing",
+    "trigger": "Construction/build required",
+    "mustAsk": [
+      "Construction/build required details",
+      "Construction/build required quantity/scope",
+      "Construction/build required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Construction/build required budget line(s)"
+    ],
+    "recommend": [
+      "Construction/build required recommended support"
+    ],
+    "safetyReview": [
+      "Construction/build required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if construction/build required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "H007",
+    "category": "Art Department, Props & Set Dressing",
+    "trigger": "Breakaway/special props",
+    "mustAsk": [
+      "Breakaway/special props details",
+      "Breakaway/special props quantity/scope",
+      "Breakaway/special props owner/responsible person"
+    ],
+    "mustBudget": [
+      "Breakaway/special props budget line(s)"
+    ],
+    "recommend": [
+      "Breakaway/special props recommended support"
+    ],
+    "safetyReview": [
+      "Breakaway/special props fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if breakaway/special props is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "H008",
+    "category": "Art Department, Props & Set Dressing",
+    "trigger": "Prop weapons/weapons-like items",
+    "mustAsk": [
+      "Prop weapons/weapons-like items details",
+      "Prop weapons/weapons-like items quantity/scope",
+      "Prop weapons/weapons-like items owner/responsible person"
+    ],
+    "mustBudget": [
+      "Prop weapons/weapons-like items budget line(s)"
+    ],
+    "recommend": [
+      "Prop weapons/weapons-like items recommended support"
+    ],
+    "safetyReview": [
+      "Prop weapons/weapons-like items fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if prop weapons/weapons-like items is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "I001",
+    "category": "Costume, Wardrobe, Hair & Makeup",
+    "trigger": "Characters/performers = yes",
+    "mustAsk": [
+      "Characters/performers = yes details",
+      "Characters/performers = yes quantity/scope",
+      "Characters/performers = yes owner/responsible person"
+    ],
+    "mustBudget": [
+      "Characters/performers = yes budget line(s)"
+    ],
+    "recommend": [
+      "Characters/performers = yes recommended support"
+    ],
+    "safetyReview": [
+      "Characters/performers = yes fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if characters/performers = yes is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "I002",
+    "category": "Costume, Wardrobe, Hair & Makeup",
+    "trigger": "Period/fantasy/stylised look",
+    "mustAsk": [
+      "Period/fantasy/stylised look details",
+      "Period/fantasy/stylised look quantity/scope",
+      "Period/fantasy/stylised look owner/responsible person"
+    ],
+    "mustBudget": [
+      "Period/fantasy/stylised look budget line(s)"
+    ],
+    "recommend": [
+      "Period/fantasy/stylised look recommended support"
+    ],
+    "safetyReview": [
+      "Period/fantasy/stylised look fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if period/fantasy/stylised look is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "I003",
+    "category": "Costume, Wardrobe, Hair & Makeup",
+    "trigger": "Multiple shoot days",
+    "mustAsk": [
+      "Multiple shoot days details",
+      "Multiple shoot days quantity/scope",
+      "Multiple shoot days owner/responsible person"
+    ],
+    "mustBudget": [
+      "Multiple shoot days budget line(s)"
+    ],
+    "recommend": [
+      "Multiple shoot days recommended support"
+    ],
+    "safetyReview": [
+      "Multiple shoot days fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if multiple shoot days is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "I004",
+    "category": "Costume, Wardrobe, Hair & Makeup",
+    "trigger": "Makeup required",
+    "mustAsk": [
+      "Makeup required details",
+      "Makeup required quantity/scope",
+      "Makeup required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Makeup required budget line(s)"
+    ],
+    "recommend": [
+      "Makeup required recommended support"
+    ],
+    "safetyReview": [
+      "Makeup required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if makeup required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "I005",
+    "category": "Costume, Wardrobe, Hair & Makeup",
+    "trigger": "SFX makeup/prosthetics",
+    "mustAsk": [
+      "SFX makeup/prosthetics details",
+      "SFX makeup/prosthetics quantity/scope",
+      "SFX makeup/prosthetics owner/responsible person"
+    ],
+    "mustBudget": [
+      "SFX makeup/prosthetics budget line(s)"
+    ],
+    "recommend": [
+      "SFX makeup/prosthetics recommended support"
+    ],
+    "safetyReview": [
+      "SFX makeup/prosthetics fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if sfx makeup/prosthetics is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "I006",
+    "category": "Costume, Wardrobe, Hair & Makeup",
+    "trigger": "Wigs/facial hair required",
+    "mustAsk": [
+      "Wigs/facial hair required details",
+      "Wigs/facial hair required quantity/scope",
+      "Wigs/facial hair required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Wigs/facial hair required budget line(s)"
+    ],
+    "recommend": [
+      "Wigs/facial hair required recommended support"
+    ],
+    "safetyReview": [
+      "Wigs/facial hair required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if wigs/facial hair required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "I007",
+    "category": "Costume, Wardrobe, Hair & Makeup",
+    "trigger": "Costume changes required",
+    "mustAsk": [
+      "Costume changes required details",
+      "Costume changes required quantity/scope",
+      "Costume changes required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Costume changes required budget line(s)"
+    ],
+    "recommend": [
+      "Costume changes required recommended support"
+    ],
+    "safetyReview": [
+      "Costume changes required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if costume changes required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "J001",
+    "category": "Stunts, Action, Safety & Special Physical Effects",
+    "trigger": "Stunts/action required",
+    "mustAsk": [
+      "Stunts/action required details",
+      "Stunts/action required quantity/scope",
+      "Stunts/action required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Stunts/action required budget line(s)"
+    ],
+    "recommend": [
+      "Stunts/action required recommended support"
+    ],
+    "safetyReview": [
+      "Stunts/action required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if stunts/action required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "J002",
+    "category": "Stunts, Action, Safety & Special Physical Effects",
+    "trigger": "Fight choreography required",
+    "mustAsk": [
+      "Fight choreography required details",
+      "Fight choreography required quantity/scope",
+      "Fight choreography required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Fight choreography required budget line(s)"
+    ],
+    "recommend": [
+      "Fight choreography required recommended support"
+    ],
+    "safetyReview": [
+      "Fight choreography required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if fight choreography required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "J003",
+    "category": "Stunts, Action, Safety & Special Physical Effects",
+    "trigger": "Intimacy/sensitive performance",
+    "mustAsk": [
+      "Intimacy/sensitive performance details",
+      "Intimacy/sensitive performance quantity/scope",
+      "Intimacy/sensitive performance owner/responsible person"
+    ],
+    "mustBudget": [
+      "Intimacy/sensitive performance budget line(s)"
+    ],
+    "recommend": [
+      "Intimacy/sensitive performance recommended support"
+    ],
+    "safetyReview": [
+      "Intimacy/sensitive performance fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if intimacy/sensitive performance is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "J004",
+    "category": "Stunts, Action, Safety & Special Physical Effects",
+    "trigger": "Fire/smoke/haze required",
+    "mustAsk": [
+      "Fire/smoke/haze required details",
+      "Fire/smoke/haze required quantity/scope",
+      "Fire/smoke/haze required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Fire/smoke/haze required budget line(s)"
+    ],
+    "recommend": [
+      "Fire/smoke/haze required recommended support"
+    ],
+    "safetyReview": [
+      "Fire/smoke/haze required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if fire/smoke/haze required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "J005",
+    "category": "Stunts, Action, Safety & Special Physical Effects",
+    "trigger": "Rain/wind/dust practical FX",
+    "mustAsk": [
+      "Rain/wind/dust practical FX details",
+      "Rain/wind/dust practical FX quantity/scope",
+      "Rain/wind/dust practical FX owner/responsible person"
+    ],
+    "mustBudget": [
+      "Rain/wind/dust practical FX budget line(s)"
+    ],
+    "recommend": [
+      "Rain/wind/dust practical FX recommended support"
+    ],
+    "safetyReview": [
+      "Rain/wind/dust practical FX fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if rain/wind/dust practical fx is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "J006",
+    "category": "Stunts, Action, Safety & Special Physical Effects",
+    "trigger": "Explosions/sparks/pyro",
+    "mustAsk": [
+      "Explosions/sparks/pyro details",
+      "Explosions/sparks/pyro quantity/scope",
+      "Explosions/sparks/pyro owner/responsible person"
+    ],
+    "mustBudget": [
+      "Explosions/sparks/pyro budget line(s)"
+    ],
+    "recommend": [
+      "Explosions/sparks/pyro recommended support"
+    ],
+    "safetyReview": [
+      "Explosions/sparks/pyro fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if explosions/sparks/pyro is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "J007",
+    "category": "Stunts, Action, Safety & Special Physical Effects",
+    "trigger": "Animal/vehicle action",
+    "mustAsk": [
+      "Animal/vehicle action details",
+      "Animal/vehicle action quantity/scope",
+      "Animal/vehicle action owner/responsible person"
+    ],
+    "mustBudget": [
+      "Animal/vehicle action budget line(s)"
+    ],
+    "recommend": [
+      "Animal/vehicle action recommended support"
+    ],
+    "safetyReview": [
+      "Animal/vehicle action fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if animal/vehicle action is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "J008",
+    "category": "Stunts, Action, Safety & Special Physical Effects",
+    "trigger": "Medical support needed",
+    "mustAsk": [
+      "Medical support needed details",
+      "Medical support needed quantity/scope",
+      "Medical support needed owner/responsible person"
+    ],
+    "mustBudget": [
+      "Medical support needed budget line(s)"
+    ],
+    "recommend": [
+      "Medical support needed recommended support"
+    ],
+    "safetyReview": [
+      "Medical support needed fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if medical support needed is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "K001",
+    "category": "Travel, Accommodation, Catering & Unit Logistics",
+    "trigger": "Travel required",
+    "mustAsk": [
+      "Travel required details",
+      "Travel required quantity/scope",
+      "Travel required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Travel required budget line(s)"
+    ],
+    "recommend": [
+      "Travel required recommended support"
+    ],
+    "safetyReview": [
+      "Travel required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if travel required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "K002",
+    "category": "Travel, Accommodation, Catering & Unit Logistics",
+    "trigger": "Mileage required",
+    "mustAsk": [
+      "Mileage required details",
+      "Mileage required quantity/scope",
+      "Mileage required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Mileage required budget line(s)"
+    ],
+    "recommend": [
+      "Mileage required recommended support"
+    ],
+    "safetyReview": [
+      "Mileage required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if mileage required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "K003",
+    "category": "Travel, Accommodation, Catering & Unit Logistics",
+    "trigger": "Equipment transport required",
+    "mustAsk": [
+      "Equipment transport required details",
+      "Equipment transport required quantity/scope",
+      "Equipment transport required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Equipment transport required budget line(s)"
+    ],
+    "recommend": [
+      "Equipment transport required recommended support"
+    ],
+    "safetyReview": [
+      "Equipment transport required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if equipment transport required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "K004",
+    "category": "Travel, Accommodation, Catering & Unit Logistics",
+    "trigger": "Accommodation required",
+    "mustAsk": [
+      "Accommodation required details",
+      "Accommodation required quantity/scope",
+      "Accommodation required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Accommodation required budget line(s)"
+    ],
+    "recommend": [
+      "Accommodation required recommended support"
+    ],
+    "safetyReview": [
+      "Accommodation required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if accommodation required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "K005",
+    "category": "Travel, Accommodation, Catering & Unit Logistics",
+    "trigger": "Catering required",
+    "mustAsk": [
+      "Catering required details",
+      "Catering required quantity/scope",
+      "Catering required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Catering required budget line(s)"
+    ],
+    "recommend": [
+      "Catering required recommended support"
+    ],
+    "safetyReview": [
+      "Catering required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if catering required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "K006",
+    "category": "Travel, Accommodation, Catering & Unit Logistics",
+    "trigger": "Dietary requirements",
+    "mustAsk": [
+      "Dietary requirements details",
+      "Dietary requirements quantity/scope",
+      "Dietary requirements owner/responsible person"
+    ],
+    "mustBudget": [
+      "Dietary requirements budget line(s)"
+    ],
+    "recommend": [
+      "Dietary requirements recommended support"
+    ],
+    "safetyReview": [
+      "Dietary requirements fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if dietary requirements is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "K007",
+    "category": "Travel, Accommodation, Catering & Unit Logistics",
+    "trigger": "Long filming day",
+    "mustAsk": [
+      "Long filming day details",
+      "Long filming day quantity/scope",
+      "Long filming day owner/responsible person"
+    ],
+    "mustBudget": [
+      "Long filming day budget line(s)"
+    ],
+    "recommend": [
+      "Long filming day recommended support"
+    ],
+    "safetyReview": [
+      "Long filming day fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if long filming day is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "K008",
+    "category": "Travel, Accommodation, Catering & Unit Logistics",
+    "trigger": "Multiple days",
+    "mustAsk": [
+      "Multiple days details",
+      "Multiple days quantity/scope",
+      "Multiple days owner/responsible person"
+    ],
+    "mustBudget": [
+      "Multiple days budget line(s)"
+    ],
+    "recommend": [
+      "Multiple days recommended support"
+    ],
+    "safetyReview": [
+      "Multiple days fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if multiple days is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "K009",
+    "category": "Travel, Accommodation, Catering & Unit Logistics",
+    "trigger": "Courier/postage needed",
+    "mustAsk": [
+      "Courier/postage needed details",
+      "Courier/postage needed quantity/scope",
+      "Courier/postage needed owner/responsible person"
+    ],
+    "mustBudget": [
+      "Courier/postage needed budget line(s)"
+    ],
+    "recommend": [
+      "Courier/postage needed recommended support"
+    ],
+    "safetyReview": [
+      "Courier/postage needed fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if courier/postage needed is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "L001",
+    "category": "Production-Specific Legal, Permissions & Compliance",
+    "trigger": "Public or paid release",
+    "mustAsk": [
+      "Public or paid release details",
+      "Public or paid release quantity/scope",
+      "Public or paid release owner/responsible person"
+    ],
+    "mustBudget": [
+      "Public or paid release budget line(s)"
+    ],
+    "recommend": [
+      "Public or paid release recommended support"
+    ],
+    "safetyReview": [
+      "Public or paid release fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if public or paid release is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "L002",
+    "category": "Production-Specific Legal, Permissions & Compliance",
+    "trigger": "Location filming",
+    "mustAsk": [
+      "Location filming details",
+      "Location filming quantity/scope",
+      "Location filming owner/responsible person"
+    ],
+    "mustBudget": [
+      "Location filming budget line(s)"
+    ],
+    "recommend": [
+      "Location filming recommended support"
+    ],
+    "safetyReview": [
+      "Location filming fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if location filming is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "L003",
+    "category": "Production-Specific Legal, Permissions & Compliance",
+    "trigger": "Brand/logo/trademark visible",
+    "mustAsk": [
+      "Brand/logo/trademark visible details",
+      "Brand/logo/trademark visible quantity/scope",
+      "Brand/logo/trademark visible owner/responsible person"
+    ],
+    "mustBudget": [
+      "Brand/logo/trademark visible budget line(s)"
+    ],
+    "recommend": [
+      "Brand/logo/trademark visible recommended support"
+    ],
+    "safetyReview": [
+      "Brand/logo/trademark visible fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if brand/logo/trademark visible is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "L004",
+    "category": "Production-Specific Legal, Permissions & Compliance",
+    "trigger": "Music used",
+    "mustAsk": [
+      "Music used details",
+      "Music used quantity/scope",
+      "Music used owner/responsible person"
+    ],
+    "mustBudget": [
+      "Music used budget line(s)"
+    ],
+    "recommend": [
+      "Music used recommended support"
+    ],
+    "safetyReview": [
+      "Music used fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if music used is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "L005",
+    "category": "Production-Specific Legal, Permissions & Compliance",
+    "trigger": "Archive footage/images used",
+    "mustAsk": [
+      "Archive footage/images used details",
+      "Archive footage/images used quantity/scope",
+      "Archive footage/images used owner/responsible person"
+    ],
+    "mustBudget": [
+      "Archive footage/images used budget line(s)"
+    ],
+    "recommend": [
+      "Archive footage/images used recommended support"
+    ],
+    "safetyReview": [
+      "Archive footage/images used fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if archive footage/images used is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "L006",
+    "category": "Production-Specific Legal, Permissions & Compliance",
+    "trigger": "Minors involved",
+    "mustAsk": [
+      "Minors involved details",
+      "Minors involved quantity/scope",
+      "Minors involved owner/responsible person"
+    ],
+    "mustBudget": [
+      "Minors involved budget line(s)"
+    ],
+    "recommend": [
+      "Minors involved recommended support"
+    ],
+    "safetyReview": [
+      "Minors involved fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if minors involved is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "L007",
+    "category": "Production-Specific Legal, Permissions & Compliance",
+    "trigger": "Drone/public/stunts/SFX",
+    "mustAsk": [
+      "Drone/public/stunts/SFX details",
+      "Drone/public/stunts/SFX quantity/scope",
+      "Drone/public/stunts/SFX owner/responsible person"
+    ],
+    "mustBudget": [
+      "Drone/public/stunts/SFX budget line(s)"
+    ],
+    "recommend": [
+      "Drone/public/stunts/SFX recommended support"
+    ],
+    "safetyReview": [
+      "Drone/public/stunts/SFX fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if drone/public/stunts/sfx is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "L008",
+    "category": "Production-Specific Legal, Permissions & Compliance",
+    "trigger": "Sponsor/client requirements",
+    "mustAsk": [
+      "Sponsor/client requirements details",
+      "Sponsor/client requirements quantity/scope",
+      "Sponsor/client requirements owner/responsible person"
+    ],
+    "mustBudget": [
+      "Sponsor/client requirements budget line(s)"
+    ],
+    "recommend": [
+      "Sponsor/client requirements recommended support"
+    ],
+    "safetyReview": [
+      "Sponsor/client requirements fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if sponsor/client requirements is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "L009",
+    "category": "Production-Specific Legal, Permissions & Compliance",
+    "trigger": "GDPR/personal data captured",
+    "mustAsk": [
+      "GDPR/personal data captured details",
+      "GDPR/personal data captured quantity/scope",
+      "GDPR/personal data captured owner/responsible person"
+    ],
+    "mustBudget": [
+      "GDPR/personal data captured budget line(s)"
+    ],
+    "recommend": [
+      "GDPR/personal data captured recommended support"
+    ],
+    "safetyReview": [
+      "GDPR/personal data captured fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if gdpr/personal data captured is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "L010",
+    "category": "Production-Specific Legal, Permissions & Compliance",
+    "trigger": "E&O likely required",
+    "mustAsk": [
+      "E&O likely required details",
+      "E&O likely required quantity/scope",
+      "E&O likely required owner/responsible person"
+    ],
+    "mustBudget": [
+      "E&O likely required budget line(s)"
+    ],
+    "recommend": [
+      "E&O likely required recommended support"
+    ],
+    "safetyReview": [
+      "E&O likely required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if e&o likely required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "M001",
+    "category": "Media Management & Data Workflow",
+    "trigger": "Filming/recording produces media",
+    "mustAsk": [
+      "Filming/recording produces media details",
+      "Filming/recording produces media quantity/scope",
+      "Filming/recording produces media owner/responsible person"
+    ],
+    "mustBudget": [
+      "Filming/recording produces media budget line(s)"
+    ],
+    "recommend": [
+      "Filming/recording produces media recommended support"
+    ],
+    "safetyReview": [
+      "Filming/recording produces media fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if filming/recording produces media is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "M002",
+    "category": "Media Management & Data Workflow",
+    "trigger": "Multiple cameras",
+    "mustAsk": [
+      "Multiple cameras details",
+      "Multiple cameras quantity/scope",
+      "Multiple cameras owner/responsible person"
+    ],
+    "mustBudget": [
+      "Multiple cameras budget line(s)"
+    ],
+    "recommend": [
+      "Multiple cameras recommended support"
+    ],
+    "safetyReview": [
+      "Multiple cameras fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if multiple cameras is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "M003",
+    "category": "Media Management & Data Workflow",
+    "trigger": "Long runtime/high resolution",
+    "mustAsk": [
+      "Long runtime/high resolution details",
+      "Long runtime/high resolution quantity/scope",
+      "Long runtime/high resolution owner/responsible person"
+    ],
+    "mustBudget": [
+      "Long runtime/high resolution budget line(s)"
+    ],
+    "recommend": [
+      "Long runtime/high resolution recommended support"
+    ],
+    "safetyReview": [
+      "Long runtime/high resolution fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if long runtime/high resolution is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "M004",
+    "category": "Media Management & Data Workflow",
+    "trigger": "External audio",
+    "mustAsk": [
+      "External audio details",
+      "External audio quantity/scope",
+      "External audio owner/responsible person"
+    ],
+    "mustBudget": [
+      "External audio budget line(s)"
+    ],
+    "recommend": [
+      "External audio recommended support"
+    ],
+    "safetyReview": [
+      "External audio fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if external audio is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "M005",
+    "category": "Media Management & Data Workflow",
+    "trigger": "Remote editor",
+    "mustAsk": [
+      "Remote editor details",
+      "Remote editor quantity/scope",
+      "Remote editor owner/responsible person"
+    ],
+    "mustBudget": [
+      "Remote editor budget line(s)"
+    ],
+    "recommend": [
+      "Remote editor recommended support"
+    ],
+    "safetyReview": [
+      "Remote editor fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if remote editor is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "M006",
+    "category": "Media Management & Data Workflow",
+    "trigger": "Archive required",
+    "mustAsk": [
+      "Archive required details",
+      "Archive required quantity/scope",
+      "Archive required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Archive required budget line(s)"
+    ],
+    "recommend": [
+      "Archive required recommended support"
+    ],
+    "safetyReview": [
+      "Archive required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if archive required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "M007",
+    "category": "Media Management & Data Workflow",
+    "trigger": "Sensitive/client footage",
+    "mustAsk": [
+      "Sensitive/client footage details",
+      "Sensitive/client footage quantity/scope",
+      "Sensitive/client footage owner/responsible person"
+    ],
+    "mustBudget": [
+      "Sensitive/client footage budget line(s)"
+    ],
+    "recommend": [
+      "Sensitive/client footage recommended support"
+    ],
+    "safetyReview": [
+      "Sensitive/client footage fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if sensitive/client footage is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "N001",
+    "category": "Editing & Editorial Post-Production",
+    "trigger": "Editing required",
+    "mustAsk": [
+      "Editing required details",
+      "Editing required quantity/scope",
+      "Editing required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Editing required budget line(s)"
+    ],
+    "recommend": [
+      "Editing required recommended support"
+    ],
+    "safetyReview": [
+      "Editing required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if editing required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "N002",
+    "category": "Editing & Editorial Post-Production",
+    "trigger": "Simple assembly edit",
+    "mustAsk": [
+      "Simple assembly edit details",
+      "Simple assembly edit quantity/scope",
+      "Simple assembly edit owner/responsible person"
+    ],
+    "mustBudget": [
+      "Simple assembly edit budget line(s)"
+    ],
+    "recommend": [
+      "Simple assembly edit recommended support"
+    ],
+    "safetyReview": [
+      "Simple assembly edit fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if simple assembly edit is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "N003",
+    "category": "Editing & Editorial Post-Production",
+    "trigger": "Standard edit",
+    "mustAsk": [
+      "Standard edit details",
+      "Standard edit quantity/scope",
+      "Standard edit owner/responsible person"
+    ],
+    "mustBudget": [
+      "Standard edit budget line(s)"
+    ],
+    "recommend": [
+      "Standard edit recommended support"
+    ],
+    "safetyReview": [
+      "Standard edit fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if standard edit is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "N004",
+    "category": "Editing & Editorial Post-Production",
+    "trigger": "Multicam edit",
+    "mustAsk": [
+      "Multicam edit details",
+      "Multicam edit quantity/scope",
+      "Multicam edit owner/responsible person"
+    ],
+    "mustBudget": [
+      "Multicam edit budget line(s)"
+    ],
+    "recommend": [
+      "Multicam edit recommended support"
+    ],
+    "safetyReview": [
+      "Multicam edit fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if multicam edit is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "N005",
+    "category": "Editing & Editorial Post-Production",
+    "trigger": "High-polish creative edit",
+    "mustAsk": [
+      "High-polish creative edit details",
+      "High-polish creative edit quantity/scope",
+      "High-polish creative edit owner/responsible person"
+    ],
+    "mustBudget": [
+      "High-polish creative edit budget line(s)"
+    ],
+    "recommend": [
+      "High-polish creative edit recommended support"
+    ],
+    "safetyReview": [
+      "High-polish creative edit fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if high-polish creative edit is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "N006",
+    "category": "Editing & Editorial Post-Production",
+    "trigger": "Revision rounds required",
+    "mustAsk": [
+      "Revision rounds required details",
+      "Revision rounds required quantity/scope",
+      "Revision rounds required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Revision rounds required budget line(s)"
+    ],
+    "recommend": [
+      "Revision rounds required recommended support"
+    ],
+    "safetyReview": [
+      "Revision rounds required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if revision rounds required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "N007",
+    "category": "Editing & Editorial Post-Production",
+    "trigger": "Trailer required",
+    "mustAsk": [
+      "Trailer required details",
+      "Trailer required quantity/scope",
+      "Trailer required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Trailer required budget line(s)"
+    ],
+    "recommend": [
+      "Trailer required recommended support"
+    ],
+    "safetyReview": [
+      "Trailer required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if trailer required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "N008",
+    "category": "Editing & Editorial Post-Production",
+    "trigger": "Social cutdowns required",
+    "mustAsk": [
+      "Social cutdowns required details",
+      "Social cutdowns required quantity/scope",
+      "Social cutdowns required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Social cutdowns required budget line(s)"
+    ],
+    "recommend": [
+      "Social cutdowns required recommended support"
+    ],
+    "safetyReview": [
+      "Social cutdowns required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if social cutdowns required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "N009",
+    "category": "Editing & Editorial Post-Production",
+    "trigger": "BTS edit required",
+    "mustAsk": [
+      "BTS edit required details",
+      "BTS edit required quantity/scope",
+      "BTS edit required owner/responsible person"
+    ],
+    "mustBudget": [
+      "BTS edit required budget line(s)"
+    ],
+    "recommend": [
+      "BTS edit required recommended support"
+    ],
+    "safetyReview": [
+      "BTS edit required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if bts edit required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "N010",
+    "category": "Editing & Editorial Post-Production",
+    "trigger": "Recap/previously-on required",
+    "mustAsk": [
+      "Recap/previously-on required details",
+      "Recap/previously-on required quantity/scope",
+      "Recap/previously-on required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Recap/previously-on required budget line(s)"
+    ],
+    "recommend": [
+      "Recap/previously-on required recommended support"
+    ],
+    "safetyReview": [
+      "Recap/previously-on required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if recap/previously-on required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "N011",
+    "category": "Editing & Editorial Post-Production",
+    "trigger": "Edit producer needed",
+    "mustAsk": [
+      "Edit producer needed details",
+      "Edit producer needed quantity/scope",
+      "Edit producer needed owner/responsible person"
+    ],
+    "mustBudget": [
+      "Edit producer needed budget line(s)"
+    ],
+    "recommend": [
+      "Edit producer needed recommended support"
+    ],
+    "safetyReview": [
+      "Edit producer needed fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if edit producer needed is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "O001",
+    "category": "Picture Finishing, Colour, Graphics & VFX",
+    "trigger": "Colour correction/grading required",
+    "mustAsk": [
+      "Colour correction/grading required details",
+      "Colour correction/grading required quantity/scope",
+      "Colour correction/grading required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Colour correction/grading required budget line(s)"
+    ],
+    "recommend": [
+      "Colour correction/grading required recommended support"
+    ],
+    "safetyReview": [
+      "Colour correction/grading required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if colour correction/grading required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "O002",
+    "category": "Picture Finishing, Colour, Graphics & VFX",
+    "trigger": "Multiple cameras",
+    "mustAsk": [
+      "Multiple cameras details",
+      "Multiple cameras quantity/scope",
+      "Multiple cameras owner/responsible person"
+    ],
+    "mustBudget": [
+      "Multiple cameras budget line(s)"
+    ],
+    "recommend": [
+      "Multiple cameras recommended support"
+    ],
+    "safetyReview": [
+      "Multiple cameras fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if multiple cameras is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "O003",
+    "category": "Picture Finishing, Colour, Graphics & VFX",
+    "trigger": "Public/polished release",
+    "mustAsk": [
+      "Public/polished release details",
+      "Public/polished release quantity/scope",
+      "Public/polished release owner/responsible person"
+    ],
+    "mustBudget": [
+      "Public/polished release budget line(s)"
+    ],
+    "recommend": [
+      "Public/polished release recommended support"
+    ],
+    "safetyReview": [
+      "Public/polished release fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if public/polished release is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "O004",
+    "category": "Picture Finishing, Colour, Graphics & VFX",
+    "trigger": "Stabilisation/noise cleanup likely",
+    "mustAsk": [
+      "Stabilisation/noise cleanup likely details",
+      "Stabilisation/noise cleanup likely quantity/scope",
+      "Stabilisation/noise cleanup likely owner/responsible person"
+    ],
+    "mustBudget": [
+      "Stabilisation/noise cleanup likely budget line(s)"
+    ],
+    "recommend": [
+      "Stabilisation/noise cleanup likely recommended support"
+    ],
+    "safetyReview": [
+      "Stabilisation/noise cleanup likely fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if stabilisation/noise cleanup likely is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "O005",
+    "category": "Picture Finishing, Colour, Graphics & VFX",
+    "trigger": "Original graphics selected",
+    "mustAsk": [
+      "Original graphics selected details",
+      "Original graphics selected quantity/scope",
+      "Original graphics selected owner/responsible person"
+    ],
+    "mustBudget": [
+      "Original graphics selected budget line(s)"
+    ],
+    "recommend": [
+      "Original graphics selected recommended support"
+    ],
+    "safetyReview": [
+      "Original graphics selected fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if original graphics selected is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "O006",
+    "category": "Picture Finishing, Colour, Graphics & VFX",
+    "trigger": "Lower thirds/name cards needed",
+    "mustAsk": [
+      "Lower thirds/name cards needed details",
+      "Lower thirds/name cards needed quantity/scope",
+      "Lower thirds/name cards needed owner/responsible person"
+    ],
+    "mustBudget": [
+      "Lower thirds/name cards needed budget line(s)"
+    ],
+    "recommend": [
+      "Lower thirds/name cards needed recommended support"
+    ],
+    "safetyReview": [
+      "Lower thirds/name cards needed fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if lower thirds/name cards needed is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "O007",
+    "category": "Picture Finishing, Colour, Graphics & VFX",
+    "trigger": "Maps/diagrams needed",
+    "mustAsk": [
+      "Maps/diagrams needed details",
+      "Maps/diagrams needed quantity/scope",
+      "Maps/diagrams needed owner/responsible person"
+    ],
+    "mustBudget": [
+      "Maps/diagrams needed budget line(s)"
+    ],
+    "recommend": [
+      "Maps/diagrams needed recommended support"
+    ],
+    "safetyReview": [
+      "Maps/diagrams needed fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if maps/diagrams needed is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "O008",
+    "category": "Picture Finishing, Colour, Graphics & VFX",
+    "trigger": "Motion graphics required",
+    "mustAsk": [
+      "Motion graphics required details",
+      "Motion graphics required quantity/scope",
+      "Motion graphics required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Motion graphics required budget line(s)"
+    ],
+    "recommend": [
+      "Motion graphics required recommended support"
+    ],
+    "safetyReview": [
+      "Motion graphics required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if motion graphics required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "O009",
+    "category": "Picture Finishing, Colour, Graphics & VFX",
+    "trigger": "VFX required",
+    "mustAsk": [
+      "VFX required details",
+      "VFX required quantity/scope",
+      "VFX required owner/responsible person"
+    ],
+    "mustBudget": [
+      "VFX required budget line(s)"
+    ],
+    "recommend": [
+      "VFX required recommended support"
+    ],
+    "safetyReview": [
+      "VFX required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if vfx required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "O010",
+    "category": "Picture Finishing, Colour, Graphics & VFX",
+    "trigger": "Green screen/keying required",
+    "mustAsk": [
+      "Green screen/keying required details",
+      "Green screen/keying required quantity/scope",
+      "Green screen/keying required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Green screen/keying required budget line(s)"
+    ],
+    "recommend": [
+      "Green screen/keying required recommended support"
+    ],
+    "safetyReview": [
+      "Green screen/keying required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if green screen/keying required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "O011",
+    "category": "Picture Finishing, Colour, Graphics & VFX",
+    "trigger": "Object/logo removal required",
+    "mustAsk": [
+      "Object/logo removal required details",
+      "Object/logo removal required quantity/scope",
+      "Object/logo removal required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Object/logo removal required budget line(s)"
+    ],
+    "recommend": [
+      "Object/logo removal required recommended support"
+    ],
+    "safetyReview": [
+      "Object/logo removal required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if object/logo removal required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "O012",
+    "category": "Picture Finishing, Colour, Graphics & VFX",
+    "trigger": "Screen replacement required",
+    "mustAsk": [
+      "Screen replacement required details",
+      "Screen replacement required quantity/scope",
+      "Screen replacement required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Screen replacement required budget line(s)"
+    ],
+    "recommend": [
+      "Screen replacement required recommended support"
+    ],
+    "safetyReview": [
+      "Screen replacement required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if screen replacement required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "O013",
+    "category": "Picture Finishing, Colour, Graphics & VFX",
+    "trigger": "Title sequence required",
+    "mustAsk": [
+      "Title sequence required details",
+      "Title sequence required quantity/scope",
+      "Title sequence required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Title sequence required budget line(s)"
+    ],
+    "recommend": [
+      "Title sequence required recommended support"
+    ],
+    "safetyReview": [
+      "Title sequence required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if title sequence required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "O014",
+    "category": "Picture Finishing, Colour, Graphics & VFX",
+    "trigger": "End credits required",
+    "mustAsk": [
+      "End credits required details",
+      "End credits required quantity/scope",
+      "End credits required owner/responsible person"
+    ],
+    "mustBudget": [
+      "End credits required budget line(s)"
+    ],
+    "recommend": [
+      "End credits required recommended support"
+    ],
+    "safetyReview": [
+      "End credits required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if end credits required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "O015",
+    "category": "Picture Finishing, Colour, Graphics & VFX",
+    "trigger": "Thumbnail/poster required",
+    "mustAsk": [
+      "Thumbnail/poster required details",
+      "Thumbnail/poster required quantity/scope",
+      "Thumbnail/poster required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Thumbnail/poster required budget line(s)"
+    ],
+    "recommend": [
+      "Thumbnail/poster required recommended support"
+    ],
+    "safetyReview": [
+      "Thumbnail/poster required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if thumbnail/poster required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "P001",
+    "category": "Sound Post-Production, Music, Voiceover & Mixing",
+    "trigger": "Any dialogue recorded",
+    "mustAsk": [
+      "Any dialogue recorded details",
+      "Any dialogue recorded quantity/scope",
+      "Any dialogue recorded owner/responsible person"
+    ],
+    "mustBudget": [
+      "Any dialogue recorded budget line(s)"
+    ],
+    "recommend": [
+      "Any dialogue recorded recommended support"
+    ],
+    "safetyReview": [
+      "Any dialogue recorded fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if any dialogue recorded is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "P002",
+    "category": "Sound Post-Production, Music, Voiceover & Mixing",
+    "trigger": "Multiple mics",
+    "mustAsk": [
+      "Multiple mics details",
+      "Multiple mics quantity/scope",
+      "Multiple mics owner/responsible person"
+    ],
+    "mustBudget": [
+      "Multiple mics budget line(s)"
+    ],
+    "recommend": [
+      "Multiple mics recommended support"
+    ],
+    "safetyReview": [
+      "Multiple mics fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if multiple mics is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "P003",
+    "category": "Sound Post-Production, Music, Voiceover & Mixing",
+    "trigger": "Noisy location",
+    "mustAsk": [
+      "Noisy location details",
+      "Noisy location quantity/scope",
+      "Noisy location owner/responsible person"
+    ],
+    "mustBudget": [
+      "Noisy location budget line(s)"
+    ],
+    "recommend": [
+      "Noisy location recommended support"
+    ],
+    "safetyReview": [
+      "Noisy location fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if noisy location is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "P004",
+    "category": "Sound Post-Production, Music, Voiceover & Mixing",
+    "trigger": "Sound design selected",
+    "mustAsk": [
+      "Sound design selected details",
+      "Sound design selected quantity/scope",
+      "Sound design selected owner/responsible person"
+    ],
+    "mustBudget": [
+      "Sound design selected budget line(s)"
+    ],
+    "recommend": [
+      "Sound design selected recommended support"
+    ],
+    "safetyReview": [
+      "Sound design selected fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if sound design selected is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "P005",
+    "category": "Sound Post-Production, Music, Voiceover & Mixing",
+    "trigger": "Foley required",
+    "mustAsk": [
+      "Foley required details",
+      "Foley required quantity/scope",
+      "Foley required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Foley required budget line(s)"
+    ],
+    "recommend": [
+      "Foley required recommended support"
+    ],
+    "safetyReview": [
+      "Foley required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if foley required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "P006",
+    "category": "Sound Post-Production, Music, Voiceover & Mixing",
+    "trigger": "Music required",
+    "mustAsk": [
+      "Music required details",
+      "Music required quantity/scope",
+      "Music required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Music required budget line(s)"
+    ],
+    "recommend": [
+      "Music required recommended support"
+    ],
+    "safetyReview": [
+      "Music required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if music required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "P007",
+    "category": "Sound Post-Production, Music, Voiceover & Mixing",
+    "trigger": "Theme music required",
+    "mustAsk": [
+      "Theme music required details",
+      "Theme music required quantity/scope",
+      "Theme music required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Theme music required budget line(s)"
+    ],
+    "recommend": [
+      "Theme music required recommended support"
+    ],
+    "safetyReview": [
+      "Theme music required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if theme music required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "P008",
+    "category": "Sound Post-Production, Music, Voiceover & Mixing",
+    "trigger": "Trailer music required",
+    "mustAsk": [
+      "Trailer music required details",
+      "Trailer music required quantity/scope",
+      "Trailer music required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Trailer music required budget line(s)"
+    ],
+    "recommend": [
+      "Trailer music required recommended support"
+    ],
+    "safetyReview": [
+      "Trailer music required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if trailer music required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "P009",
+    "category": "Sound Post-Production, Music, Voiceover & Mixing",
+    "trigger": "Voiceover/narration required",
+    "mustAsk": [
+      "Voiceover/narration required details",
+      "Voiceover/narration required quantity/scope",
+      "Voiceover/narration required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Voiceover/narration required budget line(s)"
+    ],
+    "recommend": [
+      "Voiceover/narration required recommended support"
+    ],
+    "safetyReview": [
+      "Voiceover/narration required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if voiceover/narration required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "P010",
+    "category": "Sound Post-Production, Music, Voiceover & Mixing",
+    "trigger": "ADR/pickups required",
+    "mustAsk": [
+      "ADR/pickups required details",
+      "ADR/pickups required quantity/scope",
+      "ADR/pickups required owner/responsible person"
+    ],
+    "mustBudget": [
+      "ADR/pickups required budget line(s)"
+    ],
+    "recommend": [
+      "ADR/pickups required recommended support"
+    ],
+    "safetyReview": [
+      "ADR/pickups required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if adr/pickups required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "P011",
+    "category": "Sound Post-Production, Music, Voiceover & Mixing",
+    "trigger": "Final mix required",
+    "mustAsk": [
+      "Final mix required details",
+      "Final mix required quantity/scope",
+      "Final mix required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Final mix required budget line(s)"
+    ],
+    "recommend": [
+      "Final mix required recommended support"
+    ],
+    "safetyReview": [
+      "Final mix required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if final mix required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "P012",
+    "category": "Sound Post-Production, Music, Voiceover & Mixing",
+    "trigger": "Audio stems required",
+    "mustAsk": [
+      "Audio stems required details",
+      "Audio stems required quantity/scope",
+      "Audio stems required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Audio stems required budget line(s)"
+    ],
+    "recommend": [
+      "Audio stems required recommended support"
+    ],
+    "safetyReview": [
+      "Audio stems required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if audio stems required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "P013",
+    "category": "Sound Post-Production, Music, Voiceover & Mixing",
+    "trigger": "Loudness compliance required",
+    "mustAsk": [
+      "Loudness compliance required details",
+      "Loudness compliance required quantity/scope",
+      "Loudness compliance required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Loudness compliance required budget line(s)"
+    ],
+    "recommend": [
+      "Loudness compliance required recommended support"
+    ],
+    "safetyReview": [
+      "Loudness compliance required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if loudness compliance required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "Q001",
+    "category": "Captions, Accessibility, QC & Deliverables",
+    "trigger": "Public release",
+    "mustAsk": [
+      "Public release details",
+      "Public release quantity/scope",
+      "Public release owner/responsible person"
+    ],
+    "mustBudget": [
+      "Public release budget line(s)"
+    ],
+    "recommend": [
+      "Public release recommended support"
+    ],
+    "safetyReview": [
+      "Public release fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if public release is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "Q002",
+    "category": "Captions, Accessibility, QC & Deliverables",
+    "trigger": "Captions selected",
+    "mustAsk": [
+      "Captions selected details",
+      "Captions selected quantity/scope",
+      "Captions selected owner/responsible person"
+    ],
+    "mustBudget": [
+      "Captions selected budget line(s)"
+    ],
+    "recommend": [
+      "Captions selected recommended support"
+    ],
+    "safetyReview": [
+      "Captions selected fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if captions selected is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "Q003",
+    "category": "Captions, Accessibility, QC & Deliverables",
+    "trigger": "Subtitles/translation required",
+    "mustAsk": [
+      "Subtitles/translation required details",
+      "Subtitles/translation required quantity/scope",
+      "Subtitles/translation required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Subtitles/translation required budget line(s)"
+    ],
+    "recommend": [
+      "Subtitles/translation required recommended support"
+    ],
+    "safetyReview": [
+      "Subtitles/translation required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if subtitles/translation required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "Q004",
+    "category": "Captions, Accessibility, QC & Deliverables",
+    "trigger": "Transcript required",
+    "mustAsk": [
+      "Transcript required details",
+      "Transcript required quantity/scope",
+      "Transcript required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Transcript required budget line(s)"
+    ],
+    "recommend": [
+      "Transcript required recommended support"
+    ],
+    "safetyReview": [
+      "Transcript required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if transcript required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "Q005",
+    "category": "Captions, Accessibility, QC & Deliverables",
+    "trigger": "Audio description required",
+    "mustAsk": [
+      "Audio description required details",
+      "Audio description required quantity/scope",
+      "Audio description required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Audio description required budget line(s)"
+    ],
+    "recommend": [
+      "Audio description required recommended support"
+    ],
+    "safetyReview": [
+      "Audio description required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if audio description required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "Q006",
+    "category": "Captions, Accessibility, QC & Deliverables",
+    "trigger": "QC required/public/broadcast",
+    "mustAsk": [
+      "QC required/public/broadcast details",
+      "QC required/public/broadcast quantity/scope",
+      "QC required/public/broadcast owner/responsible person"
+    ],
+    "mustBudget": [
+      "QC required/public/broadcast budget line(s)"
+    ],
+    "recommend": [
+      "QC required/public/broadcast recommended support"
+    ],
+    "safetyReview": [
+      "QC required/public/broadcast fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if qc required/public/broadcast is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "Q007",
+    "category": "Captions, Accessibility, QC & Deliverables",
+    "trigger": "Flashing image risk",
+    "mustAsk": [
+      "Flashing image risk details",
+      "Flashing image risk quantity/scope",
+      "Flashing image risk owner/responsible person"
+    ],
+    "mustBudget": [
+      "Flashing image risk budget line(s)"
+    ],
+    "recommend": [
+      "Flashing image risk recommended support"
+    ],
+    "safetyReview": [
+      "Flashing image risk fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if flashing image risk is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "Q008",
+    "category": "Captions, Accessibility, QC & Deliverables",
+    "trigger": "Master export required",
+    "mustAsk": [
+      "Master export required details",
+      "Master export required quantity/scope",
+      "Master export required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Master export required budget line(s)"
+    ],
+    "recommend": [
+      "Master export required recommended support"
+    ],
+    "safetyReview": [
+      "Master export required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if master export required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "Q009",
+    "category": "Captions, Accessibility, QC & Deliverables",
+    "trigger": "Multiple platform versions",
+    "mustAsk": [
+      "Multiple platform versions details",
+      "Multiple platform versions quantity/scope",
+      "Multiple platform versions owner/responsible person"
+    ],
+    "mustBudget": [
+      "Multiple platform versions budget line(s)"
+    ],
+    "recommend": [
+      "Multiple platform versions recommended support"
+    ],
+    "safetyReview": [
+      "Multiple platform versions fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if multiple platform versions is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "Q010",
+    "category": "Captions, Accessibility, QC & Deliverables",
+    "trigger": "Audio-only version required",
+    "mustAsk": [
+      "Audio-only version required details",
+      "Audio-only version required quantity/scope",
+      "Audio-only version required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Audio-only version required budget line(s)"
+    ],
+    "recommend": [
+      "Audio-only version required recommended support"
+    ],
+    "safetyReview": [
+      "Audio-only version required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if audio-only version required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "Q011",
+    "category": "Captions, Accessibility, QC & Deliverables",
+    "trigger": "Patreon paid version + public version",
+    "mustAsk": [
+      "Patreon paid version + public version details",
+      "Patreon paid version + public version quantity/scope",
+      "Patreon paid version + public version owner/responsible person"
+    ],
+    "mustBudget": [
+      "Patreon paid version + public version budget line(s)"
+    ],
+    "recommend": [
+      "Patreon paid version + public version recommended support"
+    ],
+    "safetyReview": [
+      "Patreon paid version + public version fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if patreon paid version + public version is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "Q012",
+    "category": "Captions, Accessibility, QC & Deliverables",
+    "trigger": "Archive copy required",
+    "mustAsk": [
+      "Archive copy required details",
+      "Archive copy required quantity/scope",
+      "Archive copy required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Archive copy required budget line(s)"
+    ],
+    "recommend": [
+      "Archive copy required recommended support"
+    ],
+    "safetyReview": [
+      "Archive copy required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if archive copy required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "Q013",
+    "category": "Captions, Accessibility, QC & Deliverables",
+    "trigger": "Backup copy required",
+    "mustAsk": [
+      "Backup copy required details",
+      "Backup copy required quantity/scope",
+      "Backup copy required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Backup copy required budget line(s)"
+    ],
+    "recommend": [
+      "Backup copy required recommended support"
+    ],
+    "safetyReview": [
+      "Backup copy required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if backup copy required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "Q014",
+    "category": "Captions, Accessibility, QC & Deliverables",
+    "trigger": "Metadata/descriptions required",
+    "mustAsk": [
+      "Metadata/descriptions required details",
+      "Metadata/descriptions required quantity/scope",
+      "Metadata/descriptions required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Metadata/descriptions required budget line(s)"
+    ],
+    "recommend": [
+      "Metadata/descriptions required recommended support"
+    ],
+    "safetyReview": [
+      "Metadata/descriptions required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if metadata/descriptions required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "R001",
+    "category": "Marketing, Publicity & Distribution Outputs",
+    "trigger": "Trailer requested",
+    "mustAsk": [
+      "Trailer requested details",
+      "Trailer requested quantity/scope",
+      "Trailer requested owner/responsible person"
+    ],
+    "mustBudget": [
+      "Trailer requested budget line(s)"
+    ],
+    "recommend": [
+      "Trailer requested recommended support"
+    ],
+    "safetyReview": [
+      "Trailer requested fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if trailer requested is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "R002",
+    "category": "Marketing, Publicity & Distribution Outputs",
+    "trigger": "Teaser requested",
+    "mustAsk": [
+      "Teaser requested details",
+      "Teaser requested quantity/scope",
+      "Teaser requested owner/responsible person"
+    ],
+    "mustBudget": [
+      "Teaser requested budget line(s)"
+    ],
+    "recommend": [
+      "Teaser requested recommended support"
+    ],
+    "safetyReview": [
+      "Teaser requested fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if teaser requested is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "R003",
+    "category": "Marketing, Publicity & Distribution Outputs",
+    "trigger": "Social clips requested",
+    "mustAsk": [
+      "Social clips requested details",
+      "Social clips requested quantity/scope",
+      "Social clips requested owner/responsible person"
+    ],
+    "mustBudget": [
+      "Social clips requested budget line(s)"
+    ],
+    "recommend": [
+      "Social clips requested recommended support"
+    ],
+    "safetyReview": [
+      "Social clips requested fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if social clips requested is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "R004",
+    "category": "Marketing, Publicity & Distribution Outputs",
+    "trigger": "Growth strategy",
+    "mustAsk": [
+      "Growth strategy details",
+      "Growth strategy quantity/scope",
+      "Growth strategy owner/responsible person"
+    ],
+    "mustBudget": [
+      "Growth strategy budget line(s)"
+    ],
+    "recommend": [
+      "Growth strategy recommended support"
+    ],
+    "safetyReview": [
+      "Growth strategy fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if growth strategy is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "R005",
+    "category": "Marketing, Publicity & Distribution Outputs",
+    "trigger": "Monetisation strategy",
+    "mustAsk": [
+      "Monetisation strategy details",
+      "Monetisation strategy quantity/scope",
+      "Monetisation strategy owner/responsible person"
+    ],
+    "mustBudget": [
+      "Monetisation strategy budget line(s)"
+    ],
+    "recommend": [
+      "Monetisation strategy recommended support"
+    ],
+    "safetyReview": [
+      "Monetisation strategy fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if monetisation strategy is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "R006",
+    "category": "Marketing, Publicity & Distribution Outputs",
+    "trigger": "Press stills/poster required",
+    "mustAsk": [
+      "Press stills/poster required details",
+      "Press stills/poster required quantity/scope",
+      "Press stills/poster required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Press stills/poster required budget line(s)"
+    ],
+    "recommend": [
+      "Press stills/poster required recommended support"
+    ],
+    "safetyReview": [
+      "Press stills/poster required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if press stills/poster required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "R007",
+    "category": "Marketing, Publicity & Distribution Outputs",
+    "trigger": "Launch campaign required",
+    "mustAsk": [
+      "Launch campaign required details",
+      "Launch campaign required quantity/scope",
+      "Launch campaign required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Launch campaign required budget line(s)"
+    ],
+    "recommend": [
+      "Launch campaign required recommended support"
+    ],
+    "safetyReview": [
+      "Launch campaign required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if launch campaign required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "R008",
+    "category": "Marketing, Publicity & Distribution Outputs",
+    "trigger": "Website upload/landing page required",
+    "mustAsk": [
+      "Website upload/landing page required details",
+      "Website upload/landing page required quantity/scope",
+      "Website upload/landing page required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Website upload/landing page required budget line(s)"
+    ],
+    "recommend": [
+      "Website upload/landing page required recommended support"
+    ],
+    "safetyReview": [
+      "Website upload/landing page required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if website upload/landing page required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "R009",
+    "category": "Marketing, Publicity & Distribution Outputs",
+    "trigger": "Festival/submission required",
+    "mustAsk": [
+      "Festival/submission required details",
+      "Festival/submission required quantity/scope",
+      "Festival/submission required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Festival/submission required budget line(s)"
+    ],
+    "recommend": [
+      "Festival/submission required recommended support"
+    ],
+    "safetyReview": [
+      "Festival/submission required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if festival/submission required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "R010",
+    "category": "Marketing, Publicity & Distribution Outputs",
+    "trigger": "Distributor/platform delivery required",
+    "mustAsk": [
+      "Distributor/platform delivery required details",
+      "Distributor/platform delivery required quantity/scope",
+      "Distributor/platform delivery required owner/responsible person"
+    ],
+    "mustBudget": [
+      "Distributor/platform delivery required budget line(s)"
+    ],
+    "recommend": [
+      "Distributor/platform delivery required recommended support"
+    ],
+    "safetyReview": [
+      "Distributor/platform delivery required fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if distributor/platform delivery required is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "R011",
+    "category": "Marketing, Publicity & Distribution Outputs",
+    "trigger": "Merchandise/promotional tie-in",
+    "mustAsk": [
+      "Merchandise/promotional tie-in details",
+      "Merchandise/promotional tie-in quantity/scope",
+      "Merchandise/promotional tie-in owner/responsible person"
+    ],
+    "mustBudget": [
+      "Merchandise/promotional tie-in budget line(s)"
+    ],
+    "recommend": [
+      "Merchandise/promotional tie-in recommended support"
+    ],
+    "safetyReview": [
+      "Merchandise/promotional tie-in fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if merchandise/promotional tie-in is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "S001",
+    "category": "Insurance, Safety & Risk Costs",
+    "trigger": "External location/public shoot",
+    "mustAsk": [
+      "External location/public shoot details",
+      "External location/public shoot quantity/scope",
+      "External location/public shoot owner/responsible person"
+    ],
+    "mustBudget": [
+      "External location/public shoot budget line(s)"
+    ],
+    "recommend": [
+      "External location/public shoot recommended support"
+    ],
+    "safetyReview": [
+      "External location/public shoot fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if external location/public shoot is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "S002",
+    "category": "Insurance, Safety & Risk Costs",
+    "trigger": "Hired equipment",
+    "mustAsk": [
+      "Hired equipment details",
+      "Hired equipment quantity/scope",
+      "Hired equipment owner/responsible person"
+    ],
+    "mustBudget": [
+      "Hired equipment budget line(s)"
+    ],
+    "recommend": [
+      "Hired equipment recommended support"
+    ],
+    "safetyReview": [
+      "Hired equipment fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if hired equipment is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "S003",
+    "category": "Insurance, Safety & Risk Costs",
+    "trigger": "Vehicles/picture vehicles",
+    "mustAsk": [
+      "Vehicles/picture vehicles details",
+      "Vehicles/picture vehicles quantity/scope",
+      "Vehicles/picture vehicles owner/responsible person"
+    ],
+    "mustBudget": [
+      "Vehicles/picture vehicles budget line(s)"
+    ],
+    "recommend": [
+      "Vehicles/picture vehicles recommended support"
+    ],
+    "safetyReview": [
+      "Vehicles/picture vehicles fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if vehicles/picture vehicles is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "S004",
+    "category": "Insurance, Safety & Risk Costs",
+    "trigger": "Stunts/SFX/animals/minors",
+    "mustAsk": [
+      "Stunts/SFX/animals/minors details",
+      "Stunts/SFX/animals/minors quantity/scope",
+      "Stunts/SFX/animals/minors owner/responsible person"
+    ],
+    "mustBudget": [
+      "Stunts/SFX/animals/minors budget line(s)"
+    ],
+    "recommend": [
+      "Stunts/SFX/animals/minors recommended support"
+    ],
+    "safetyReview": [
+      "Stunts/SFX/animals/minors fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if stunts/sfx/animals/minors is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "S005",
+    "category": "Insurance, Safety & Risk Costs",
+    "trigger": "Weather-dependent shoot",
+    "mustAsk": [
+      "Weather-dependent shoot details",
+      "Weather-dependent shoot quantity/scope",
+      "Weather-dependent shoot owner/responsible person"
+    ],
+    "mustBudget": [
+      "Weather-dependent shoot budget line(s)"
+    ],
+    "recommend": [
+      "Weather-dependent shoot recommended support"
+    ],
+    "safetyReview": [
+      "Weather-dependent shoot fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if weather-dependent shoot is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "S006",
+    "category": "Insurance, Safety & Risk Costs",
+    "trigger": "Expensive production day",
+    "mustAsk": [
+      "Expensive production day details",
+      "Expensive production day quantity/scope",
+      "Expensive production day owner/responsible person"
+    ],
+    "mustBudget": [
+      "Expensive production day budget line(s)"
+    ],
+    "recommend": [
+      "Expensive production day recommended support"
+    ],
+    "safetyReview": [
+      "Expensive production day fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if expensive production day is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "T001",
+    "category": "Finance Logic, VAT, Contingency & Budget Totals",
+    "trigger": "Any paid supplier",
+    "mustAsk": [
+      "Any paid supplier details",
+      "Any paid supplier quantity/scope",
+      "Any paid supplier owner/responsible person"
+    ],
+    "mustBudget": [
+      "Any paid supplier budget line(s)"
+    ],
+    "recommend": [
+      "Any paid supplier recommended support"
+    ],
+    "safetyReview": [
+      "Any paid supplier fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if any paid supplier is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "T002",
+    "category": "Finance Logic, VAT, Contingency & Budget Totals",
+    "trigger": "Day-rate role",
+    "mustAsk": [
+      "Day-rate role details",
+      "Day-rate role quantity/scope",
+      "Day-rate role owner/responsible person"
+    ],
+    "mustBudget": [
+      "Day-rate role budget line(s)"
+    ],
+    "recommend": [
+      "Day-rate role recommended support"
+    ],
+    "safetyReview": [
+      "Day-rate role fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if day-rate role is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "T003",
+    "category": "Finance Logic, VAT, Contingency & Budget Totals",
+    "trigger": "Hourly-rate role",
+    "mustAsk": [
+      "Hourly-rate role details",
+      "Hourly-rate role quantity/scope",
+      "Hourly-rate role owner/responsible person"
+    ],
+    "mustBudget": [
+      "Hourly-rate role budget line(s)"
+    ],
+    "recommend": [
+      "Hourly-rate role recommended support"
+    ],
+    "safetyReview": [
+      "Hourly-rate role fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if hourly-rate role is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "T004",
+    "category": "Finance Logic, VAT, Contingency & Budget Totals",
+    "trigger": "Per-episode item",
+    "mustAsk": [
+      "Per-episode item details",
+      "Per-episode item quantity/scope",
+      "Per-episode item owner/responsible person"
+    ],
+    "mustBudget": [
+      "Per-episode item budget line(s)"
+    ],
+    "recommend": [
+      "Per-episode item recommended support"
+    ],
+    "safetyReview": [
+      "Per-episode item fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if per-episode item is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "T005",
+    "category": "Finance Logic, VAT, Contingency & Budget Totals",
+    "trigger": "Per-deliverable item",
+    "mustAsk": [
+      "Per-deliverable item details",
+      "Per-deliverable item quantity/scope",
+      "Per-deliverable item owner/responsible person"
+    ],
+    "mustBudget": [
+      "Per-deliverable item budget line(s)"
+    ],
+    "recommend": [
+      "Per-deliverable item recommended support"
+    ],
+    "safetyReview": [
+      "Per-deliverable item fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if per-deliverable item is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "T006",
+    "category": "Finance Logic, VAT, Contingency & Budget Totals",
+    "trigger": "Mileage",
+    "mustAsk": [
+      "Mileage details",
+      "Mileage quantity/scope",
+      "Mileage owner/responsible person"
+    ],
+    "mustBudget": [
+      "Mileage budget line(s)"
+    ],
+    "recommend": [
+      "Mileage recommended support"
+    ],
+    "safetyReview": [
+      "Mileage fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if mileage is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "T007",
+    "category": "Finance Logic, VAT, Contingency & Budget Totals",
+    "trigger": "Contingency",
+    "mustAsk": [
+      "Contingency details",
+      "Contingency quantity/scope",
+      "Contingency owner/responsible person"
+    ],
+    "mustBudget": [
+      "Contingency budget line(s)"
+    ],
+    "recommend": [
+      "Contingency recommended support"
+    ],
+    "safetyReview": [
+      "Contingency fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if contingency is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "T008",
+    "category": "Finance Logic, VAT, Contingency & Budget Totals",
+    "trigger": "Admin price update",
+    "mustAsk": [
+      "Admin price update details",
+      "Admin price update quantity/scope",
+      "Admin price update owner/responsible person"
+    ],
+    "mustBudget": [
+      "Admin price update budget line(s)"
+    ],
+    "recommend": [
+      "Admin price update recommended support"
+    ],
+    "safetyReview": [
+      "Admin price update fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if admin price update is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "T009",
+    "category": "Finance Logic, VAT, Contingency & Budget Totals",
+    "trigger": "Production approved",
+    "mustAsk": [
+      "Production approved details",
+      "Production approved quantity/scope",
+      "Production approved owner/responsible person"
+    ],
+    "mustBudget": [
+      "Production approved budget line(s)"
+    ],
+    "recommend": [
+      "Production approved recommended support"
+    ],
+    "safetyReview": [
+      "Production approved fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if production approved is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  },
+  {
+    "id": "T010",
+    "category": "Finance Logic, VAT, Contingency & Budget Totals",
+    "trigger": "Production actuals later added",
+    "mustAsk": [
+      "Production actuals later added details",
+      "Production actuals later added quantity/scope",
+      "Production actuals later added owner/responsible person"
+    ],
+    "mustBudget": [
+      "Production actuals later added budget line(s)"
+    ],
+    "recommend": [
+      "Production actuals later added recommended support"
+    ],
+    "safetyReview": [
+      "Production actuals later added fallback review item"
+    ],
+    "riskFlags": [
+      "Flag if production actuals later added is relevant but not budgeted or resolved."
+    ],
+    "adminCheck": []
+  }
+]

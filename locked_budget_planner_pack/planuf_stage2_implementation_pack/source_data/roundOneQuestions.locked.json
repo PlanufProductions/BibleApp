@@ -1,0 +1,372 @@
+[
+  {
+    "id": "R1-S1",
+    "title": "Production Identity",
+    "purpose": "Establish what the production is. This section is fixed and mandatory.",
+    "continueButton": "Continue to Format, Release & Marketing",
+    "questions": [
+      {
+        "id": "productionTitle",
+        "label": "Production Title",
+        "type": "text",
+        "required": true,
+        "help": "The working or final title used on the project record, pitch sheet and exports."
+      },
+      {
+        "id": "productionFormat",
+        "label": "Production Format",
+        "type": "dropdown",
+        "required": true,
+        "options": [
+          "Studio video episode",
+          "Sketch/comedy video",
+          "Documentary/interview",
+          "Live event recording",
+          "Promotional video",
+          "Trailer/teaser",
+          "Social campaign",
+          "Audio-first production with video assets",
+          "Other / unsure"
+        ],
+        "forbiddenOptions": [
+          "Full series",
+          "Short series",
+          "Mini-series",
+          "Limited series",
+          "YouTube episode",
+          "Patreon episode",
+          "Paid-content episode"
+        ],
+        "help": "The type of content being made, not where it will be published."
+      },
+      {
+        "id": "productionSummary",
+        "label": "Production Summary",
+        "type": "textarea",
+        "required": true,
+        "help": "A clear description of the production concept."
+      },
+      {
+        "id": "episodeCount",
+        "label": "Number of Episodes / Installments",
+        "type": "number",
+        "required": true,
+        "min": 1,
+        "help": "Drives per-episode costs, recurring assets and deliverables."
+      },
+      {
+        "id": "runtimeMinutes",
+        "label": "Estimated Runtime per Episode / Item",
+        "type": "number",
+        "required": true,
+        "min": 1,
+        "help": "Drives editing, captions, storage and music estimates."
+      }
+    ],
+    "derivedRules": [
+      {
+        "id": "DERIVE-SCALE-001",
+        "logic": "episodeCount == 1",
+        "derivedScaleLabel": "single production / standalone / pilot-style item"
+      },
+      {
+        "id": "DERIVE-SCALE-002",
+        "logic": "episodeCount >= 2 && episodeCount <= 4",
+        "derivedScaleLabel": "short run"
+      },
+      {
+        "id": "DERIVE-SCALE-003",
+        "logic": "episodeCount >= 5",
+        "derivedScaleLabel": "larger series-style production"
+      }
+    ]
+  },
+  {
+    "id": "R1-S2",
+    "title": "Format, Release & Marketing Plan",
+    "purpose": "Establish where the content will go, what outputs are expected, and whether social clips support YouTube growth or Patreon conversion.",
+    "continueButton": "Continue to Creative Requirements",
+    "questions": [
+      {
+        "id": "mainReleaseChannel",
+        "label": "Main Release Channel",
+        "type": "dropdown",
+        "required": true,
+        "options": [
+          "YouTube — free public release",
+          "Patreon — paid/exclusive release",
+          "Both YouTube and Patreon",
+          "Social-only release",
+          "Other / unsure"
+        ],
+        "help": "Where the main finished content will be released."
+      },
+      {
+        "id": "secondaryReleaseChannels",
+        "label": "Secondary Release Channels",
+        "type": "multi-select",
+        "required": true,
+        "options": [
+          "TikTok",
+          "Instagram Reels",
+          "YouTube Shorts",
+          "Website",
+          "Email/newsletter",
+          "Live event screen",
+          "Internal/company use",
+          "Other"
+        ],
+        "help": "Additional places where clips or versions may appear."
+      },
+      {
+        "id": "marketingClipStrategy",
+        "label": "Marketing Clip Strategy",
+        "type": "dropdown",
+        "required": true,
+        "options": [
+          "Growth strategy — use clips from free YouTube content to drive viewers/subscribers",
+          "Monetisation strategy — use teaser clips from paid Patreon content to convert people to Patreon",
+          "Mixed strategy — use both free and paid-content clips",
+          "No social clip strategy required",
+          "Unsure / decide later"
+        ],
+        "help": "How short-form clips will be used."
+      },
+      {
+        "id": "requiredOutputVersions",
+        "label": "Required Output Versions",
+        "type": "multi-select",
+        "required": true,
+        "options": [
+          "Full master",
+          "YouTube version",
+          "Patreon version",
+          "Trailer",
+          "Teaser",
+          "Social clips",
+          "Thumbnail",
+          "Caption file",
+          "Audio-only version",
+          "Archive copy"
+        ],
+        "help": "The final items to be created."
+      },
+      {
+        "id": "targetDeliveryDate",
+        "label": "Target Delivery Date",
+        "type": "date-or-unsure",
+        "required": true,
+        "help": "Completion or release-ready date."
+      }
+    ],
+    "lockedDistributionModel": {
+      "youtube": "Free public content.",
+      "patreon": "Paid/exclusive content behind a paywall.",
+      "shorts": "TikTok/Instagram/YouTube Shorts are marketing clips cut from larger episodes.",
+      "growth": "Clips from free YouTube content drive viewers/subscribers.",
+      "monetisation": "Teaser clips from Patreon content drive Patreon sign-ups.",
+      "mixed": "Uses both strategies."
+    }
+  },
+  {
+    "id": "R1-S3",
+    "title": "Creative Requirements",
+    "purpose": "Identify planning, writing, creative assets, rights and editorial needs.",
+    "continueButton": "Continue to Filming Requirements",
+    "questions": [
+      {
+        "id": "needsScriptOrOutline",
+        "label": "Does this production require a script, outline, or structured format?",
+        "type": "yes-no-unsure",
+        "required": true
+      },
+      {
+        "id": "hasOnCameraPeople",
+        "label": "Does this involve characters, presenters, guests, actors, or contributors?",
+        "type": "yes-no-unsure",
+        "required": true
+      },
+      {
+        "id": "needsOriginalVisualAssets",
+        "label": "Does this require original graphics, artwork, title cards, maps, overlays, or visual assets?",
+        "type": "yes-no-unsure",
+        "required": true
+      },
+      {
+        "id": "needsMusicVoiceoverSound",
+        "label": "Does this require music, voiceover, narration, or sound design?",
+        "type": "yes-no-unsure",
+        "required": true
+      },
+      {
+        "id": "needsResearchRightsFactCheck",
+        "label": "Does this require research, archive material, rights clearance, or factual checking?",
+        "type": "yes-no-unsure",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "R1-S4",
+    "title": "Filming Requirements",
+    "purpose": "Identify production complexity.",
+    "continueButton": "Continue to People & Responsibilities",
+    "questions": [
+      {
+        "id": "involvesFilming",
+        "label": "Will this production involve filming?",
+        "type": "yes-no-unsure",
+        "required": true
+      },
+      {
+        "id": "filmingDays",
+        "label": "Estimated Filming Days",
+        "type": "number-or-unsure",
+        "requiredIf": "involvesFilming in [yes, unsure]"
+      },
+      {
+        "id": "cameraSetup",
+        "label": "Camera Setup",
+        "type": "dropdown",
+        "requiredIf": "involvesFilming in [yes, unsure]",
+        "options": [
+          "No camera / audio-only",
+          "Single camera",
+          "Two cameras",
+          "Three or more cameras",
+          "Live-switched multicam",
+          "Unsure"
+        ]
+      },
+      {
+        "id": "audioSetup",
+        "label": "Audio Setup",
+        "type": "dropdown",
+        "requiredIf": "involvesFilming in [yes, unsure]",
+        "options": [
+          "Camera audio only",
+          "Single microphone",
+          "Multiple microphones",
+          "Radio/lavalier microphones",
+          "Boom microphone",
+          "Live mixed audio",
+          "Unsure"
+        ]
+      },
+      {
+        "id": "lightingSetup",
+        "label": "Lighting Setup",
+        "type": "dropdown",
+        "requiredIf": "involvesFilming in [yes, unsure]",
+        "options": [
+          "No planned lighting",
+          "Natural light only",
+          "Basic fixed lighting",
+          "Controlled lighting setup",
+          "Studio lighting setup",
+          "Unsure"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R1-S5",
+    "title": "People & Responsibilities",
+    "purpose": "Identify who is involved and whether responsibilities are overloaded.",
+    "continueButton": "Continue to Post-Production & Delivery",
+    "questions": [
+      {
+        "id": "onCameraPeopleList",
+        "label": "Who will appear on camera or contribute?",
+        "type": "people-list-or-unsure",
+        "required": true
+      },
+      {
+        "id": "projectLead",
+        "label": "Who will lead or produce the project?",
+        "type": "people-list-or-unsure",
+        "required": true
+      },
+      {
+        "id": "technicalOperators",
+        "label": "Who will operate technical systems during filming?",
+        "type": "people-roles-list",
+        "requiredIf": "involvesFilming in [yes, unsure]"
+      },
+      {
+        "id": "externalCrewExpected",
+        "label": "Are external crew or specialists expected?",
+        "type": "yes-no-unsure",
+        "required": true
+      },
+      {
+        "id": "unknownResponsibilities",
+        "label": "Are any key responsibilities currently unknown?",
+        "type": "yes-no",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "R1-S6",
+    "title": "Post-Production & Delivery",
+    "purpose": "Identify what must happen after filming or recording.",
+    "continueButton": "Build Detailed Budget Plan",
+    "questions": [
+      {
+        "id": "editingLevel",
+        "label": "What level of editing is required?",
+        "type": "dropdown",
+        "required": true,
+        "options": [
+          "Simple assembly edit",
+          "Standard edit",
+          "Multicam edit",
+          "High-polish creative edit",
+          "Trailer/social-first edit",
+          "Unsure"
+        ]
+      },
+      {
+        "id": "needsAudioPost",
+        "label": "Is audio cleanup, sound design, or final mixing required?",
+        "type": "yes-no-unsure",
+        "required": true
+      },
+      {
+        "id": "needsColourFinish",
+        "label": "Is colour correction, grading, or visual finishing required?",
+        "type": "yes-no-unsure",
+        "required": true
+      },
+      {
+        "id": "needsGraphicsVfxMotion",
+        "label": "Are graphics, VFX, or motion graphics required?",
+        "type": "yes-no-unsure",
+        "required": true
+      },
+      {
+        "id": "finalDeliverables",
+        "label": "What final deliverables are required?",
+        "type": "multi-select",
+        "required": true,
+        "options": [
+          "Full master export",
+          "YouTube upload version",
+          "Patreon upload version",
+          "Trailer",
+          "Teaser",
+          "TikTok clips",
+          "Instagram Reels",
+          "YouTube Shorts",
+          "Thumbnail",
+          "Caption file",
+          "Audio-only version",
+          "Archive copy",
+          "Backup copy",
+          "Metadata/descriptions"
+        ]
+      }
+    ]
+  }
+]

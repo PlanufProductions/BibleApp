@@ -1,0 +1,73 @@
+{
+  "principle": "The production request initially assumes nothing is owned. Admin later reconciles requirements against Planuf resources, contributor-supplied items, hire, purchase, or company investment.",
+  "totals": [
+    {
+      "id": "fullProductionRequirementValue",
+      "meaning": "What the production would cost if everything had to be sourced from scratch."
+    },
+    {
+      "id": "planufSuppliedValue",
+      "meaning": "Value of equipment/resources Planuf can supply without charging the production."
+    },
+    {
+      "id": "companyInvestmentRequest",
+      "meaning": "Items Planuf may choose to purchase centrally for future reuse."
+    },
+    {
+      "id": "productionBudgetRequest",
+      "meaning": "Actual amount requested from this specific production after admin reconciliation."
+    },
+    {
+      "id": "contingency",
+      "meaning": "Safety margin applied to selected categories or whole budget."
+    },
+    {
+      "id": "finalRequestedBudget",
+      "meaning": "Final production funding request presented to directors."
+    }
+  ],
+  "statuses": {
+    "owned_by_planuf": {
+      "cashBudgetEffect": "remove from production budget",
+      "valueEffect": "add to Planuf Supplied Value"
+    },
+    "supplied_by_contributor": {
+      "cashBudgetEffect": "remove or reduce cost",
+      "valueEffect": "track as contributor supplied"
+    },
+    "hire_required": {
+      "cashBudgetEffect": "include hire cost in production budget",
+      "valueEffect": "do not add purchase cost"
+    },
+    "purchase_required": {
+      "cashBudgetEffect": "include purchase cost unless moved to company investment",
+      "valueEffect": "add to full requirement value"
+    },
+    "company_investment_request": {
+      "cashBudgetEffect": "exclude from production request but flag for company approval",
+      "valueEffect": "add to Company Investment Request"
+    },
+    "production_budget_required": {
+      "cashBudgetEffect": "include in production budget",
+      "valueEffect": "add to Production Budget Request"
+    },
+    "not_approved": {
+      "cashBudgetEffect": "remove from plan",
+      "valueEffect": "track removed item"
+    },
+    "alternative_supplied": {
+      "cashBudgetEffect": "replace with alternative item cost",
+      "valueEffect": "record substitution"
+    }
+  },
+  "priceLocking": {
+    "draft": "may update when admin rate card changes",
+    "in_review": "may update or show updated-rate prompt",
+    "approved": "must preserve locked budget snapshot unless admin manually refreshes",
+    "greenlit": "must preserve locked budget snapshot unless admin manually refreshes",
+    "in_production": "must preserve locked budget snapshot unless admin manually refreshes",
+    "in_post": "must preserve locked budget snapshot unless admin manually refreshes",
+    "completed": "never auto-update historical budget",
+    "archived": "never auto-update historical budget"
+  }
+}
