@@ -21,5 +21,6 @@
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "tsx": "^4.20.6"
-  }
+  },
+  "homepage": "https://planufproductions.github.io/BibleApp/"
 }

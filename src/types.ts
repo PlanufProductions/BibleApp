@@ -83,6 +83,8 @@ export interface User {
   id: string;
   profileId: string;
   username: string;
+  /** Hidden Firebase Auth email generated from the username, e.g. username@planuf.org. */
+  authEmail?: string;
   displayName: string;
   role: UserRole;
   active: boolean;
@@ -109,15 +111,31 @@ export interface StaffProfile {
   email?: string;
   phone?: string;
   address?: string;
+  addressLine1?: string;
+  postcode?: string;
+  country?: string;
   dateOfBirth?: string;
   dayRate?: number;
   allergies?: string;
+  allergyTags?: string[];
+  allergyNotes?: string;
   dietaryRequirements?: string;
+  dietaryTags?: string[];
+  dietaryNotes?: string;
   medicalDetails?: string;
+  medicalTags?: string[];
+  medicalNotes?: string;
   emergencyContactName?: string;
   emergencyContactPhone?: string;
   emergencyContactRelationship?: string;
   notes: string;
+  profileImageName?: string;
+  profileImageMimeType?: string;
+  profileImageSizeBytes?: number;
+  /** Local fallback preview if Firebase Storage upload fails. */
+  profileImageDataUrl?: string;
+  profileImageStoragePath?: string;
+  profileImageDownloadUrl?: string;
   canHaveLogin: boolean;
   linkedUserId?: string;
   active: boolean;
@@ -143,7 +161,12 @@ export interface IdeaImageAttachment {
   name: string;
   mimeType: string;
   sizeBytes: number;
-  dataUrl: string;
+  /** Local fallback preview. Firebase Storage media should use downloadUrl. */
+  dataUrl?: string;
+  /** Firebase Storage path, for example ideaMedia/{ideaId}/file.png. */
+  storagePath?: string;
+  /** Public signed Firebase Storage download URL used by the app UI. */
+  downloadUrl?: string;
   note?: string;
   createdAt: string;
 }
@@ -314,6 +337,15 @@ export interface ScheduleItem {
 }
 
 
+export interface MarketingContentPiece {
+  id: string;
+  pieceNumber: number;
+  title?: string;
+  description: string;
+  attachments?: IdeaImageAttachment[];
+  updatedAt?: string;
+}
+
 export interface MarketingPlan {
   id: string;
   title: string;
@@ -328,6 +360,7 @@ export interface MarketingPlan {
   postsPerDay: number;
   scheduleColor: string;
   status: "Draft" | "Ready to schedule" | "Scheduled" | "Archived";
+  contentPieces?: MarketingContentPiece[];
   notes: string;
   createdAt: string;
   updatedAt: string;

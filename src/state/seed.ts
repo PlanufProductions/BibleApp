@@ -168,7 +168,7 @@ export const seedSchedule: ScheduleItem[] = [
     calculatedDates: { warnings: [] },
     unknownDataWarnings: [],
     notes: "Seed release item using Ollie profile.",
-    scheduleColor: "#7c3aed"
+    scheduleColor: "#EE6352"
   }
 ];
 
@@ -185,7 +185,7 @@ export const seedMarketingPlans: MarketingPlan[] = [
     runDays: 14,
     frequency: "Every other day",
     postsPerDay: 1,
-    scheduleColor: "#14b8a6",
+    scheduleColor: "#59CD90",
     status: "Scheduled",
     notes: "Demo marketing overlay item." ,
     createdAt: now,
@@ -350,6 +350,7 @@ export const seedState: AppState = {
       id: "user-chip",
       profileId: "profile-chip",
       username: "chip",
+      authEmail: "chip@planuf.org",
       displayName: "Chip",
       role: "Admin",
       active: true,
@@ -361,6 +362,7 @@ export const seedState: AppState = {
       id: "user-alex",
       profileId: "profile-alex",
       username: "alex",
+      authEmail: "alex@planuf.org",
       displayName: "Alex",
       role: "Admin",
       active: true,
@@ -415,6 +417,7 @@ export const seedState: AppState = {
   adminRates: Object.fromEntries(Object.entries(defaultRates).map(([key, value]) => [key, value.unitCost])),
   adminRateMetadata: defaultRateMetadata,
   firebaseSync: {
-    enabled: false
+    enabled: true,
+    projectId: "planufproductions-d1484"
   }
 };

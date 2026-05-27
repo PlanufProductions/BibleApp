@@ -40,7 +40,7 @@ function migrateScheduleItem(item: AppState["scheduleItems"][number]): AppState[
       item.releaseCadence ?? (Number.isFinite(episodeCount) && episodeCount > 1 ? "Weekly release" : "One-off / special"),
     releaseIntervalDays:
       item.releaseIntervalDays ?? (Number.isFinite(episodeCount) && episodeCount > 1 ? 7 : 0),
-    scheduleColor: item.scheduleColor ?? "#7c3aed"
+    scheduleColor: item.scheduleColor ?? "#EE6352"
   };
 }
 
@@ -51,7 +51,7 @@ function migrateMarketingPlan(item: AppState["marketingPlans"][number]): AppStat
     runDays: Math.max(1, Number(item.runDays ?? 14) || 14),
     frequency: item.frequency ?? "Every other day",
     postsPerDay: Math.max(1, Number(item.postsPerDay ?? 1) || 1),
-    scheduleColor: item.scheduleColor ?? "#14b8a6",
+    scheduleColor: item.scheduleColor ?? "#59CD90",
     status: item.status ?? (item.startDate ? "Scheduled" : "Ready to schedule"),
     notes: item.notes ?? ""
   };

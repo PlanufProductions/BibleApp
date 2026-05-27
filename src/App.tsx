@@ -30,6 +30,14 @@ import {
   validateExport
 } from "./engine/validationEngine";
 import { useAppState } from "./state/useAppState";
+import {
+  buildPlanufAuthEmail,
+  createPlanufAuthUser,
+  updatePlanufPassword,
+  uploadIdeaMedia,
+  uploadMarketingMedia,
+  uploadProfileMedia
+} from "./engine/firebaseBackend";
 import type {
   AdaptiveState,
   AnswerMap,
@@ -41,6 +49,7 @@ import type {
   Idea,
   IdeaStatus,
   MarketingPlan,
+  MarketingContentPiece,
   Message,
   RateCostBasis,
   ReconciliationStatus,
@@ -57,7 +66,14 @@ import type {
 function getCurrentPath(): string {
   if (window.location.hash.startsWith("#/")) return window.location.hash.slice(1);
   const pathname = window.location.pathname;
-  if (window.location.protocol === "file:" || window.location.protocol === "about:" || window.location.protocol === "blob:" || pathname.endsWith(".html")) {
+  if (
+    window.location.protocol === "file:" ||
+    window.location.protocol === "about:" ||
+    window.location.protocol === "blob:" ||
+    pathname.endsWith(".html") ||
+    pathname === "/BibleApp" ||
+    pathname === "/BibleApp/"
+  ) {
     return "/";
   }
   return pathname || "/";
@@ -68,7 +84,8 @@ function shouldUseHashRouting(): boolean {
     window.location.protocol === "file:" ||
     window.location.protocol === "about:" ||
     window.location.protocol === "blob:" ||
-    window.location.pathname.endsWith(".html")
+    window.location.pathname.endsWith(".html") ||
+    window.location.pathname.startsWith("/BibleApp")
   );
 }
 
@@ -143,6 +160,60 @@ function getThreadDisplayTitle(thread: ChatThread, state: AppState): string {
 }
 
 const pronounOptions = ["He/him", "She/her", "They/them", "He/they", "She/they", "Use name only", "Other"];
+const profileTypeOptions: Array<{ value: StaffProfileType; label: string }> = [
+  { value: "staff", label: "Staff" },
+  { value: "contractor", label: "Contractor" },
+  { value: "supplier", label: "Supplier" },
+  { value: "editor", label: "Editor" },
+  { value: "crew", label: "Crew" }
+];
+const keyAllergenOptions = [
+  "Celery",
+  "Cereals Containing Gluten",
+  "Crustaceans",
+  "Eggs",
+  "Fish",
+  "Lupin",
+  "Milk",
+  "Molluscs",
+  "Mustard",
+  "Peanuts",
+  "Sesame",
+  "Soya",
+  "Sulphur Dioxide/Sulphites",
+  "Tree Nuts"
+];
+const dietaryRequirementOptions = [
+  "Vegetarian",
+  "Vegan",
+  "Gluten-Free",
+  "Lactose Intolerant",
+  "Dairy-Free",
+  "Nut-Free",
+  "Halal",
+  "Kosher",
+  "Pescatarian",
+  "No Pork",
+  "No Beef",
+  "Low Sugar"
+];
+const medicalDetailOptions = [
+  "Epilepsy/Seizures",
+  "Narcolepsy",
+  "Migraine/Severe Headaches",
+  "Asthma/Breathing Issues",
+  "Diabetes/Blood Sugar",
+  "Heart/Circulation Condition",
+  "Mobility Support Needed",
+  "Chronic Pain",
+  "Anxiety/Panic",
+  "Stress Sensitivity",
+  "Depression/Low Mood",
+  "Sensory Sensitivity",
+  "Medication Timing",
+  "Fatigue/Rest Breaks"
+];
+
 const reconciliationStatusLabels: Record<ReconciliationStatus, string> = {
   owned_by_planuf: "Owned By Planuf",
   supplied_by_contributor: "Supplied By Contractor",
@@ -170,8 +241,8 @@ const socialFrequencyOptions = ["Daily", "Every other day", "Weekly", "Fortnight
 const scheduleOverlayOptions = ["Both", "Productions", "Marketing"] as const;
 const rateCostBasisOptions: RateCostBasis[] = ["Per day", "Total hire", "Purchase"];
 const addCategoryOption = "Add new category...";
-const defaultProductionColor = "#7c3aed";
-const defaultMarketingColor = "#14b8a6";
+const defaultProductionColor = "#EE6352";
+const defaultMarketingColor = "#59CD90";
 const weekdayInitials = ["S", "M", "T", "W", "T", "F", "S"];
 const monthNames = Array.from({ length: 12 }, (_, monthIndex) =>
   new Intl.DateTimeFormat("en-GB", { month: "long" }).format(new Date(2026, monthIndex, 1))
@@ -191,7 +262,6 @@ function getProfileDisplayName(profile: ProfileNameFields): string {
   const legalName = [profile.legalFirstName, profile.legalLastName].filter(Boolean).join(" ").trim();
   return (
     profile.nickname?.trim() ||
-    profile.preferredName?.trim() ||
     legalName ||
     profile.displayName?.trim() ||
     ""
@@ -219,6 +289,17 @@ function getReleaseIntervalDays(schedule: Partial<ScheduleItem>): number {
   if (schedule.releaseCadence === "Monthly release") return 28;
   if (schedule.releaseCadence === "Custom interval") return Math.max(1, Number(schedule.releaseIntervalDays) || 7);
   return Math.max(1, Number(schedule.releaseIntervalDays) || 7);
+}
+
+function getReleasePatternLabel(schedule: Partial<ScheduleItem>): string {
+  const episodeCount = Math.max(1, Number(schedule.episodeCount) || 1);
+  const cadence = schedule.releaseCadence ?? (episodeCount > 1 ? "Weekly release" : "One-off / special");
+  const intervalDays = getReleaseIntervalDays(schedule);
+  if (cadence === "Custom interval") {
+    const intervalText = intervalDays === 1 ? "every 1 day" : `every ${intervalDays} days`;
+    return episodeCount > 1 ? `${episodeCount} episodes / Custom interval - ${intervalText}` : `Custom interval - ${intervalText}`;
+  }
+  return episodeCount > 1 ? `${episodeCount} episodes / ${cadence}` : cadence;
 }
 
 function addDaysToDate(value: string, days: number): string {
@@ -292,6 +373,21 @@ function getMarketingPlacementCount(plan: MarketingPlan): number {
   return getMarketingContentPieceCount(plan) * Math.max(1, plan.platforms.length || 1);
 }
 
+function getMarketingContentPieces(plan: MarketingPlan): MarketingContentPiece[] {
+  const requiredCount = getMarketingContentPieceCount(plan);
+  const existing = plan.contentPieces ?? [];
+  return Array.from({ length: requiredCount }, (_, index) => {
+    const pieceNumber = index + 1;
+    return existing.find((piece) => piece.pieceNumber === pieceNumber) ?? {
+      id: makeId("content-piece"),
+      pieceNumber,
+      title: `Content Piece ${pieceNumber}`,
+      description: "",
+      attachments: []
+    };
+  });
+}
+
 function getDateForMonthDay(year: number, monthIndex: number, day: number): string | null {
   const date = new Date(year, monthIndex, day, 12);
   if (date.getMonth() !== monthIndex) return null;
@@ -315,6 +411,17 @@ function getYearPlannerCells(year: number, monthIndex: number): Array<{ id: stri
       day
     };
   });
+}
+
+function getPortraitYearSlots(year: number): Array<{ slotIndex: number; weekday: string; monthCells: Array<{ monthIndex: number; cell: { id: string; date?: string; day?: number } }> }> {
+  return Array.from({ length: 37 }, (_, slotIndex) => ({
+    slotIndex,
+    weekday: getYearPlannerHeaderLabel(slotIndex),
+    monthCells: monthNames.map((_, monthIndex) => ({
+      monthIndex,
+      cell: getYearPlannerCells(year, monthIndex)[slotIndex] ?? { id: `blank-${monthIndex}-${slotIndex}` }
+    }))
+  }));
 }
 
 function getIdeaAutoStatus(idea: Idea, state: AppState): IdeaStatus {
@@ -468,6 +575,23 @@ function readFileAsDataUrl(file: File): Promise<string> {
   });
 }
 
+function getAttachmentSource(attachment: { downloadUrl?: string; dataUrl?: string }): string {
+  return attachment.downloadUrl ?? attachment.dataUrl ?? "";
+}
+
+function getDisplayInitials(displayName: string): string {
+  return displayName
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}
+
+function getProfileImageSource(profile?: StaffProfile): string {
+  return profile?.profileImageDownloadUrl ?? profile?.profileImageDataUrl ?? "";
+}
+
 type CalendarDay = { id: string; day: number; date: string };
 type CalendarBlank = { id: string; blank: true };
 
@@ -589,7 +713,7 @@ function EmptyState({ title, body }: { title: string; body: string }) {
 }
 
 function App() {
-  const { state, setState, currentUser, saveStatus } = useAppState();
+  const { state, setState, currentUser, saveStatus, authReady, authUser, login, logout } = useAppState();
   const [path, setPath] = usePath();
   const [dismissedNotificationIds, setDismissedNotificationIds] = useState<string[]>([]);
   const currentProfile = useMemo(
@@ -604,6 +728,13 @@ function App() {
     [currentUser.id, state.messages]
   );
   const latestUnread = unreadMessages.find((message) => !dismissedNotificationIds.includes(message.id));
+
+  useEffect(() => {
+    const orientation = window.screen?.orientation as (ScreenOrientation & { lock?: (orientation: string) => Promise<void> }) | undefined;
+    if (orientation?.lock) {
+      void orientation.lock("portrait").catch(() => undefined);
+    }
+  }, []);
 
   function navigate(nextPath: string) {
     if (shouldUseHashRouting()) {
@@ -717,7 +848,8 @@ function App() {
     }));
   }
 
-  function changeCurrentPassword(_password: string) {
+  async function changeCurrentPassword(password: string) {
+    await updatePlanufPassword(password);
     setState((current) => ({
       ...current,
       users: current.users.map((user) =>
@@ -730,6 +862,31 @@ function App() {
           : user
       )
     }));
+  }
+
+  async function uploadCurrentProfileImage(files: FileList | null) {
+    const file = files?.[0];
+    if (!file) return;
+    const attachmentId = makeId("profile-media");
+    let storagePath: string | undefined;
+    let downloadUrl: string | undefined;
+    let dataUrl: string | undefined;
+    try {
+      const uploaded = await uploadProfileMedia(currentUser.id, attachmentId, file);
+      storagePath = uploaded.storagePath;
+      downloadUrl = uploaded.downloadUrl;
+    } catch (error) {
+      console.error("Profile image Firebase upload failed; keeping local fallback preview.", error);
+      dataUrl = await readFileAsDataUrl(file);
+    }
+    updateCurrentProfile({
+      profileImageName: file.name,
+      profileImageMimeType: file.type,
+      profileImageSizeBytes: file.size,
+      profileImageStoragePath: storagePath,
+      profileImageDownloadUrl: downloadUrl,
+      profileImageDataUrl: dataUrl
+    });
   }
 
   function markMessageRead(messageId: string) {
@@ -763,9 +920,14 @@ function App() {
       users={state.users}
       unreadCount={unreadMessages.length}
       saveStatus={saveStatus}
+      authReady={authReady}
+      authUser={authUser}
+      onLogin={login}
+      onLogout={logout}
       onNavigate={navigate}
       onSwitchUser={switchUser}
       onUpdateProfile={updateCurrentProfile}
+      onUploadOwnProfileImage={uploadCurrentProfileImage}
       onChangePassword={changeCurrentPassword}
     >
       {latestUnread ? (
@@ -875,9 +1037,6 @@ function HomePage({ state, currentUser, setState, navigate }: PageContext) {
   const [draft, setDraft] = useState<IdeaDraft>(() => makeBlankIdeaDraft());
   const conceptReady = draft.conceptDescription.trim().length >= 10;
   const suggestedTitle = draft.title.trim() ? "" : suggestIdeaTitle(draft.conceptDescription);
-  const unread = state.messages.filter(
-    (message) => isMessageTargetedTo(message, currentUser.id) && message.status !== "read"
-  ).length;
   const scheduledReleases = state.scheduleItems
     .flatMap((item) => getScheduleOccurrences(item))
     .filter((occurrence) => occurrence.date)
@@ -915,10 +1074,6 @@ function HomePage({ state, currentUser, setState, navigate }: PageContext) {
           <button type="button" onClick={() => navigate("/")}>
             <strong>{upcoming.length}</strong>
             Upcoming releases
-          </button>
-          <button type="button" onClick={() => navigate("/messages")}>
-            <strong>{unread}</strong>
-            Unread messages
           </button>
         </div>
       </div>
@@ -1084,17 +1239,23 @@ function IdeasPage({ state, currentUser, setState, navigate }: PageContext) {
   }
 
   return (
-    <section className="page-stack">
+    <section className="page-stack ideas-page">
       <PageHeader title="Ideas Board" body="Capture production ideas and move them into budgeting and scheduling." />
       <div className="action-row">
         <button className="primary" type="button" onClick={() => setCreating(true)}>
           Create New Idea
         </button>
       </div>
-      <Panel title="Ideas">
-        <div className="record-list">
-          {state.ideas.map((idea) => (
-            <button key={idea.id} className="record-row" type="button" onClick={() => navigate(`/ideas/${idea.id}`)}>
+      <Panel title="Ideas Wall">
+        <div className="ideas-wall">
+          {state.ideas.map((idea, index) => (
+            <button
+              key={idea.id}
+              className="sticky-note-card"
+              type="button"
+              style={{ rotate: `${index % 2 === 0 ? -1.2 : 1.1}deg` }}
+              onClick={() => navigate(`/ideas/${idea.id}`)}
+            >
               <strong>{idea.title}</strong>
               <span>{idea.shortPitch || idea.conceptDescription || "No pitch yet"}</span>
               <small>{getIdeaAutoStatus(idea, state)}</small>
@@ -1251,18 +1412,35 @@ function IdeaDetailPage({
 
   async function uploadIdeaImages(files: FileList | null) {
     if (!files?.length) return;
-    const imageFiles = Array.from(files).filter((file) => file.type.startsWith("image/"));
-    if (imageFiles.length === 0) return;
+    const mediaFiles = Array.from(files).filter((file) => file.type.startsWith("image/") || file.type.startsWith("video/"));
+    if (mediaFiles.length === 0) return;
     const now = new Date().toISOString();
     const attachments = await Promise.all(
-      imageFiles.map(async (file) => ({
-        id: makeId("idea-image"),
-        name: file.name,
-        mimeType: file.type,
-        sizeBytes: file.size,
-        dataUrl: await readFileAsDataUrl(file),
-        createdAt: now
-      }))
+      mediaFiles.map(async (file) => {
+        const id = makeId("idea-media");
+        try {
+          const uploaded = await uploadIdeaMedia(ideaRecord.id, id, file);
+          return {
+            id,
+            name: file.name,
+            mimeType: file.type,
+            sizeBytes: file.size,
+            storagePath: uploaded.storagePath,
+            downloadUrl: uploaded.downloadUrl,
+            createdAt: now
+          };
+        } catch (error) {
+          console.error("Idea media Firebase upload failed; keeping local fallback preview.", error);
+          return {
+            id,
+            name: file.name,
+            mimeType: file.type,
+            sizeBytes: file.size,
+            dataUrl: await readFileAsDataUrl(file),
+            createdAt: now
+          };
+        }
+      })
     );
     setState((current) => ({
       ...current,
@@ -1340,7 +1518,7 @@ function IdeaDetailPage({
       <PageHeader title={ideaRecord.title} body={ideaRecord.shortPitch || "Production idea detail"} />
       <div className="action-row">
         <button className="primary" type="button" disabled={!conceptReady} onClick={saveIdea}>
-          Save Idea
+          Update Idea
         </button>
         <button className="primary" type="button" onClick={() => startBudgetForIdea(ideaRecord.id)}>
           {linkedBudget ? "Open budget" : "Plan budget for this idea"}
@@ -1354,7 +1532,7 @@ function IdeaDetailPage({
           Add linked message
         </button>
         <span className="inline-hint">
-          {conceptReady ? `Status: ${derivedStatus}${savedAt ? ` - saved ${savedAt}` : ""}` : "Concept description needs at least 10 characters before saving."}
+          {conceptReady ? `Status: ${derivedStatus}${savedAt ? ` - updated ${savedAt}` : ""}` : "Concept description needs at least 10 characters before saving."}
         </span>
       </div>
       <div className="two-column">
@@ -1410,21 +1588,25 @@ function IdeaDetailPage({
             <label className="image-upload-drop">
               <input
                 type="file"
-                accept="image/*"
+                accept="image/*,video/*"
                 multiple
                 onChange={(event) => {
                   void uploadIdeaImages(event.target.files);
                   event.currentTarget.value = "";
                 }}
               />
-              <strong>Upload Images</strong>
-              <span>Add reference images, supporting visuals, sketches, screenshots, moodboard items, or production notes images.</span>
+              <strong>Upload Photos Or Videos</strong>
+              <span>Add reference images, source clips, supporting visuals, sketches, screenshots, moodboard items, or production notes media.</span>
             </label>
             {(ideaRecord.attachments ?? []).length > 0 ? (
               <div className="idea-image-grid">
                 {(ideaRecord.attachments ?? []).map((attachment) => (
                   <figure key={attachment.id} className="idea-image-card">
-                    <img src={attachment.dataUrl} alt={attachment.name} />
+                    {attachment.mimeType.startsWith("video/") ? (
+                      <video src={getAttachmentSource(attachment)} controls />
+                    ) : (
+                      <img src={getAttachmentSource(attachment)} alt={attachment.name} />
+                    )}
                     <figcaption>
                       <strong>{attachment.name}</strong>
                       <small>{Math.ceil(attachment.sizeBytes / 1024)} KB</small>
@@ -1436,7 +1618,7 @@ function IdeaDetailPage({
                 ))}
               </div>
             ) : (
-              <EmptyState title="No images attached yet" body="Upload reference images or supporting material for this idea." />
+              <EmptyState title="No media attached yet" body="Upload photos, videos or supporting material for this idea." />
             )}
           </div>
         </Panel>
@@ -1852,7 +2034,7 @@ function BudgetIntakePage({ state, updateBudget, navigate, sectionId }: PageCont
           <ButtonLink to={`/budget/summary/${budgetRecord.id}`} onNavigate={navigate}>
             View Summary
           </ButtonLink>
-          {savedAt ? <span className="inline-hint">Progress saved {savedAt}.</span> : null}
+          {savedAt ? <span className="inline-hint">Progress updated {savedAt}.</span> : null}
         </div>
       </Panel>
     </section>
@@ -1965,7 +2147,7 @@ function BudgetAdaptivePage({ state, updateBudget, navigate, setId }: PageContex
             <button className="primary" type="button" onClick={continueAdaptive}>
               {next ? `Continue to ${next.title}` : "Continue to Safety Review"}
             </button>
-            {savedAt ? <span className="inline-hint">Progress saved {savedAt}.</span> : null}
+            {savedAt ? <span className="inline-hint">Progress updated {savedAt}.</span> : null}
           </div>
         </Panel>
       </div>
@@ -2060,7 +2242,7 @@ function BudgetSafetyPage({ state, updateBudget, navigate }: PageContext) {
           <button className="primary" type="button" onClick={continueSummary}>
             Continue to Production Summary
           </button>
-          {savedAt ? <span className="inline-hint">Progress saved {savedAt}.</span> : null}
+          {savedAt ? <span className="inline-hint">Progress updated {savedAt}.</span> : null}
         </div>
       </Panel>
     </section>
@@ -2349,7 +2531,7 @@ function createMarketingRecordFromDraft(draft: MarketingDraft): MarketingPlan | 
   if (draft.description.trim().length < 10) return null;
   const now = new Date().toISOString();
   const title = draft.title.trim() || suggestIdeaTitle(draft.description);
-  return {
+  const plan: MarketingPlan = {
     id: makeId("marketing"),
     title,
     description: draft.description.trim(),
@@ -2366,6 +2548,7 @@ function createMarketingRecordFromDraft(draft: MarketingDraft): MarketingPlan | 
     createdAt: now,
     updatedAt: now
   };
+  return { ...plan, contentPieces: getMarketingContentPieces(plan) };
 }
 
 function MarketingPage({ state, setState, navigate }: PageContext) {
@@ -2542,30 +2725,87 @@ function MarketingDetailPage({ state, setState, marketingId, navigate }: PageCon
   function savePlan() {
     setState((current) => ({
       ...current,
-      marketingPlans: current.marketingPlans.map((item) =>
-        item.id === planRecord.id
-          ? {
-              ...item,
-              ...draft,
-              title: draft.title.trim() || suggestIdeaTitle(draft.description),
-              description: draft.description.trim(),
-              startDate: draft.startDate || undefined,
-              runDays: Math.max(1, Number(draft.runDays) || 1),
-              postsPerDay: Math.max(1, Number(draft.postsPerDay) || 1),
-              status: draft.startDate ? "Scheduled" : "Ready to schedule",
-              updatedAt: new Date().toISOString()
-            }
-          : item
-      )
+      marketingPlans: current.marketingPlans.map((item) => {
+        if (item.id !== planRecord.id) return item;
+        const nextPlan: MarketingPlan = {
+          ...item,
+          ...draft,
+          title: draft.title.trim() || suggestIdeaTitle(draft.description),
+          description: draft.description.trim(),
+          startDate: draft.startDate || undefined,
+          runDays: Math.max(1, Number(draft.runDays) || 1),
+          postsPerDay: Math.max(1, Number(draft.postsPerDay) || 1),
+          status: draft.startDate ? "Scheduled" : "Ready to schedule",
+          updatedAt: new Date().toISOString()
+        };
+        return { ...nextPlan, contentPieces: getMarketingContentPieces(nextPlan) };
+      })
     }));
   }
+
+  function updateContentPiece(pieceNumber: number, updates: Partial<MarketingContentPiece>) {
+    setState((current) => ({
+      ...current,
+      marketingPlans: current.marketingPlans.map((item) => {
+        if (item.id !== planRecord.id) return item;
+        const pieces = getMarketingContentPieces(item).map((piece) =>
+          piece.pieceNumber === pieceNumber ? { ...piece, ...updates, updatedAt: new Date().toISOString() } : piece
+        );
+        return { ...item, contentPieces: pieces, updatedAt: new Date().toISOString() };
+      })
+    }));
+  }
+
+  async function uploadContentPieceFiles(pieceNumber: number, files: FileList | null) {
+    if (!files?.length) return;
+    const acceptedFiles = Array.from(files).filter((file) => file.type.startsWith("image/") || file.type.startsWith("video/"));
+    if (acceptedFiles.length === 0) return;
+    const now = new Date().toISOString();
+    const currentPiece = getMarketingContentPieces(planRecord).find((piece) => piece.pieceNumber === pieceNumber);
+    const pieceId = currentPiece?.id ?? `piece-${pieceNumber}`;
+    const attachments = await Promise.all(acceptedFiles.map(async (file) => {
+      const id = makeId("content-media");
+      try {
+        const uploaded = await uploadMarketingMedia(planRecord.id, pieceId, id, file);
+        return {
+          id,
+          name: file.name,
+          mimeType: file.type,
+          sizeBytes: file.size,
+          storagePath: uploaded.storagePath,
+          downloadUrl: uploaded.downloadUrl,
+          createdAt: now
+        };
+      } catch (error) {
+        console.error("Marketing media Firebase upload failed; keeping local fallback preview.", error);
+        return {
+          id,
+          name: file.name,
+          mimeType: file.type,
+          sizeBytes: file.size,
+          dataUrl: await readFileAsDataUrl(file),
+          createdAt: now
+        };
+      }
+    }));
+    updateContentPiece(pieceNumber, { attachments: [...(currentPiece?.attachments ?? []), ...attachments] });
+  }
+
+  function removeContentPieceAttachment(pieceNumber: number, attachmentId: string) {
+    const currentPiece = getMarketingContentPieces(planRecord).find((piece) => piece.pieceNumber === pieceNumber);
+    updateContentPiece(pieceNumber, {
+      attachments: (currentPiece?.attachments ?? []).filter((attachment) => attachment.id !== attachmentId)
+    });
+  }
+
+  const contentPieces = getMarketingContentPieces(draftAsPlan as MarketingPlan);
 
   return (
     <section className="page-stack">
       <PageHeader title={planRecord.title} body="Social media plan detail and schedule settings." />
       <div className="action-row">
         <button className="secondary" type="button" onClick={() => navigate("/marketing")}>Back to Marketing</button>
-        <button className="primary" type="button" onClick={savePlan}>Save Social Plan</button>
+        <button className="primary" type="button" onClick={savePlan}>Update Social Plan</button>
         {draft.needsBudget ? <button className="secondary" type="button" onClick={() => navigate("/budget/social-new")}>Create Social Budget</button> : null}
       </div>
       <div className="two-column">
@@ -2582,6 +2822,58 @@ function MarketingDetailPage({ state, setState, marketingId, navigate }: PageCon
           </div>
         </Panel>
       </div>
+      <Panel title="Content pieces">
+        <div className="content-piece-list">
+          {contentPieces.map((piece) => (
+            <article className="content-piece-card" key={piece.id}>
+              <div className="content-piece-header">
+                <strong>Content Piece {piece.pieceNumber}</strong>
+                <span>{piece.description.trim() ? "Detailed" : "Needs description"}</span>
+              </div>
+              <Field
+                label={`Description For Content Piece ${piece.pieceNumber}`}
+                type="textarea"
+                value={piece.description}
+                onChange={(value) => updateContentPiece(piece.pieceNumber, { description: String(value) })}
+                help="Describe the hook, shot idea, edit idea, caption angle or reference for this specific piece of content."
+              />
+              <label className="image-upload-drop compact-media-upload">
+                <input
+                  type="file"
+                  accept="image/*,video/*"
+                  multiple
+                  onChange={(event) => {
+                    void uploadContentPieceFiles(piece.pieceNumber, event.target.files);
+                    event.currentTarget.value = "";
+                  }}
+                />
+                <strong>Upload Image Or Video</strong>
+                <span>Add a reference, sketch, screenshot, draft clip or source media for this content piece.</span>
+              </label>
+              {(piece.attachments ?? []).length > 0 ? (
+                <div className="idea-image-grid content-media-grid">
+                  {(piece.attachments ?? []).map((attachment) => (
+                    <figure key={attachment.id} className="idea-image-card content-media-card">
+                      {attachment.mimeType.startsWith("video/") ? (
+                        <video src={getAttachmentSource(attachment)} controls />
+                      ) : (
+                        <img src={getAttachmentSource(attachment)} alt={attachment.name} />
+                      )}
+                      <figcaption>
+                        <strong>{attachment.name}</strong>
+                        <small>{Math.ceil(attachment.sizeBytes / 1024)} KB</small>
+                      </figcaption>
+                      <button className="ghost" type="button" onClick={() => removeContentPieceAttachment(piece.pieceNumber, attachment.id)}>
+                        Remove
+                      </button>
+                    </figure>
+                  ))}
+                </div>
+              ) : null}
+            </article>
+          ))}
+        </div>
+      </Panel>
     </section>
   );
 }
@@ -2600,7 +2892,6 @@ function ScheduleWorkspace({
     Number(state.scheduleItems.find((item) => item.releaseDate)?.releaseDate?.slice(0, 4)) ||
     new Date().getFullYear();
   const [calendarYear, setCalendarYear] = useState(initialYear);
-  const [selectedMonthIndex, setSelectedMonthIndex] = useState<number | null>(null);
   const [selectedScheduleId, setSelectedScheduleId] = useState(state.scheduleItems[0]?.id ?? "");
   const [previewOccurrenceId, setPreviewOccurrenceId] = useState("");
   const [scheduleOverlay, setScheduleOverlay] = useState<(typeof scheduleOverlayOptions)[number]>("Both");
@@ -2825,17 +3116,9 @@ function ScheduleWorkspace({
       {showHeader ? (
         <PageHeader
           title="Production Schedule"
-          body="A year-view production calendar. Drag budgeted projects onto a release date, or move scheduled projects between days."
+          body="Year-view production and marketing planner."
         />
-      ) : (
-        <div className="section-heading compact-section-heading">
-          <div>
-            <p className="eyeless-label">Production schedule</p>
-            <h3>Year-to-view release map</h3>
-          </div>
-          <span>Drag budgeted ideas onto a release date, or tap a scheduled item to edit its timeline.</span>
-        </div>
-      )}
+      ) : null}
       <div className="schedule-toolbar schedule-toolbar-stacked">
         <div className="schedule-year-controls">
           <button className="secondary" type="button" onClick={() => setCalendarYear((year) => year - 1)}>
@@ -2870,79 +3153,51 @@ function ScheduleWorkspace({
         </label>
       </div>
       <Panel title="Year view">
-        <div className="year-planner" aria-label={`${calendarYear} year planner`}>
-          <div className="year-planner-row year-planner-head">
-            <span>Month</span>
-            {Array.from({ length: 37 }, (_, index) => (
-              <span key={index + 1}>{getYearPlannerHeaderLabel(index)}</span>
+        <div className="rotated-year-planner" aria-label={`${calendarYear} year planner with months across the top and weekdays down the side`}>
+          <div className="rotated-year-grid">
+            <span className="rotated-corner" aria-hidden="true">Day</span>
+            {monthShortNames.map((monthName) => (
+              <span className="rotated-month-head" key={monthName}>{monthName}</span>
             ))}
-          </div>
-          {monthShortNames.map((monthName, monthIndex) => (
-            <div className="year-planner-row" key={monthName}>
-              <button className="month-label" type="button" onClick={() => setSelectedMonthIndex(monthIndex)}>
-                {monthName}
-              </button>
-              {getYearPlannerCells(calendarYear, monthIndex).map((cell) => {
-                if (!cell.date || !cell.day) return <span className="year-day invalid" key={cell.id} />;
-                return (
-                  <div
-                    className={`year-day ${cell.date === todayDate ? "today" : ""}`}
-                    key={cell.date}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`${monthNames[monthIndex]} ${cell.day}`}
-                    onDragOver={(event) => event.preventDefault()}
-                    onDrop={(event) => handleDrop(event, cell.date ?? "")}
-                  >
-                    <span>{cell.day}</span>
-                    {showProductions ? (scheduledByDate.get(cell.date) ?? []).map(renderProductionOccurrence) : null}
-                    {showMarketing ? (marketingByDate.get(cell.date) ?? []).map(renderMarketingOccurrence) : null}
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      </Panel>
-      {selectedMonthIndex !== null ? (
-        <div className="modal-backdrop" role="presentation">
-          <section className="modal-window month-modal" role="dialog" aria-modal="true" aria-labelledby="month-view-title">
-            <div className="modal-header">
-              <h3 id="month-view-title">
-                {monthNames[selectedMonthIndex]} {calendarYear}
-              </h3>
-              <CloseIconButton onClick={() => setSelectedMonthIndex(null)} />
-            </div>
-            <div className="month-view-grid">
-              <div className="weekday-row">
-                {["M", "T", "W", "T", "F", "S", "S"].map((day, index) => (
-                  <span key={`${day}-${index}`}>{day}</span>
-                ))}
-              </div>
-              <div className="month-grid">
-                {getMonthDays(calendarYear, selectedMonthIndex).map((day) =>
-                  "date" in day ? (
+            {getPortraitYearSlots(calendarYear).map((row) => (
+              <div className="rotated-year-row" key={`week-slot-${row.slotIndex}`}>
+                <span className="rotated-weekday-label">{row.weekday}</span>
+                {row.monthCells.map(({ monthIndex, cell }) => {
+                  if (!cell.date || !cell.day) {
+                    return (
+                      <div
+                        className="year-date-chip year-date-chip-empty"
+                        key={`${monthIndex}-${cell.id}`}
+                        aria-hidden="true"
+                      />
+                    );
+                  }
+                  const productionItems = scheduledByDate.get(cell.date) ?? [];
+                  const marketingItems = marketingByDate.get(cell.date) ?? [];
+                  const hasItems = (showProductions && productionItems.length > 0) || (showMarketing && marketingItems.length > 0);
+                  return (
                     <div
-                      className={`calendar-day month-view-day ${day.date === todayDate ? "today" : ""}`}
-                      key={day.id}
+                      className={`year-date-chip ${cell.date === todayDate ? "today" : ""} ${hasItems ? "has-items" : ""}`}
+                      key={`${monthIndex}-${cell.id}`}
                       role="button"
                       tabIndex={0}
+                      aria-label={`${cell.day} ${monthNames[monthIndex]} ${calendarYear}`}
                       onDragOver={(event) => event.preventDefault()}
-                      onDrop={(event) => handleDrop(event, day.date)}
+                      onDrop={(event) => handleDrop(event, cell.date!)}
                     >
-                      <span>{day.day}</span>
-                      {showProductions ? (scheduledByDate.get(day.date) ?? []).map(renderProductionOccurrence) : null}
-                      {showMarketing ? (marketingByDate.get(day.date) ?? []).map(renderMarketingOccurrence) : null}
+                      <span className="year-date-number">{cell.day}</span>
+                      <span className="year-date-events">
+                        {showProductions ? productionItems.map(renderProductionOccurrence) : null}
+                        {showMarketing ? marketingItems.map(renderMarketingOccurrence) : null}
+                      </span>
                     </div>
-                  ) : (
-                    <div className="calendar-day empty" key={day.id} />
-                  )
-                )}
+                  );
+                })}
               </div>
-            </div>
-          </section>
+            ))}
+          </div>
         </div>
-      ) : null}
+      </Panel>
       <div className="two-column">
         <Panel title="Unscheduled projects">
           <div className="unscheduled-list">
@@ -3085,9 +3340,7 @@ function SchedulePlan({
       </span>
       <span>
         <strong>Release pattern</strong>
-        {(schedule.episodeCount ?? 1) > 1
-          ? `${schedule.episodeCount} episodes / ${schedule.releaseCadence ?? "Weekly release"}`
-          : schedule.releaseCadence ?? "One-off / special"}
+        {getReleasePatternLabel(schedule)}
       </span>
       <span>
         <strong>Final delivery deadline</strong>
@@ -3230,15 +3483,9 @@ function MessagesPage({ state, currentUser, setState, threadId, navigate }: Page
   const [draftCursor, setDraftCursor] = useState(0);
   const composerTextareaRef = useRef<HTMLTextAreaElement | null>(null);
   const [newChat, setNewChat] = useState<{
-    title: string;
     participantUserIds: string[];
-    linkedEntityType: Message["linkedEntityType"];
-    linkedEntityId: string;
   }>(() => ({
-    title: "",
-    participantUserIds: defaultParticipantIds,
-    linkedEntityType: "none",
-    linkedEntityId: ""
+    participantUserIds: defaultParticipantIds
   }));
   const [ideaDraftOpen, setIdeaDraftOpen] = useState(false);
   const [ideaDraft, setIdeaDraft] = useState<IdeaDraft>(() => makeBlankIdeaDraft());
@@ -3301,7 +3548,42 @@ function MessagesPage({ state, currentUser, setState, threadId, navigate }: Page
   const selectedUnreadCount = selectedMessages.filter(
     (message) => isMessageTargetedTo(message, currentUser.id) && message.status !== "read"
   ).length;
-  const canStartChat = newChat.participantUserIds.some((id) => id !== currentUser.id);
+  const selectedOtherParticipantIds = newChat.participantUserIds.filter((id) => id !== currentUser.id);
+  const everyoneSelected = activeUsers.every((user) => newChat.participantUserIds.includes(user.id));
+  const chatGroups = useMemo(() => {
+    const profileForUser = (user: User) => state.profiles.find((profile) => profile.id === user.profileId);
+    const groups = [
+      { id: "admins", label: "Admin", userIds: activeUsers.filter((user) => user.role === "Admin").map((user) => user.id) },
+      { id: "staff", label: "Staff", userIds: activeUsers.filter((user) => profileForUser(user)?.profileType === "staff").map((user) => user.id) },
+      { id: "contractors", label: "Contractors", userIds: activeUsers.filter((user) => profileForUser(user)?.profileType === "contractor").map((user) => user.id) },
+      { id: "suppliers", label: "Suppliers", userIds: activeUsers.filter((user) => profileForUser(user)?.profileType === "supplier").map((user) => user.id) },
+      { id: "editors", label: "Editors", userIds: activeUsers.filter((user) => profileForUser(user)?.profileType === "editor").map((user) => user.id) },
+      { id: "crew", label: "Crew", userIds: activeUsers.filter((user) => profileForUser(user)?.profileType === "crew").map((user) => user.id) }
+    ];
+    return groups.filter((group) => group.userIds.some((id) => id !== currentUser.id));
+  }, [activeUsers, currentUser.id, state.profiles]);
+  const canStartChat = selectedOtherParticipantIds.length > 0;
+
+  function setEveryoneSelected(selected: boolean) {
+    setNewChat({ participantUserIds: selected ? defaultParticipantIds : [currentUser.id] });
+  }
+
+  function toggleNewChatGroup(userIds: string[]) {
+    setNewChat((draft) => {
+      const selectedIds = new Set(draft.participantUserIds);
+      const selectableIds = userIds.filter((id) => id !== currentUser.id);
+      const allSelected = selectableIds.every((id) => selectedIds.has(id));
+      selectableIds.forEach((id) => {
+        if (allSelected) {
+          selectedIds.delete(id);
+        } else {
+          selectedIds.add(id);
+        }
+      });
+      selectedIds.add(currentUser.id);
+      return { participantUserIds: Array.from(selectedIds) };
+    });
+  }
 
   function toggleNewChatParticipant(userId: string) {
     if (userId === currentUser.id) return;
@@ -3313,17 +3595,12 @@ function MessagesPage({ state, currentUser, setState, threadId, navigate }: Page
         selectedIds.add(userId);
       }
       selectedIds.add(currentUser.id);
-      return { ...draft, participantUserIds: Array.from(selectedIds) };
+      return { participantUserIds: Array.from(selectedIds) };
     });
   }
 
   function resetNewChat() {
-    setNewChat({
-      title: "",
-      participantUserIds: defaultParticipantIds,
-      linkedEntityType: "none",
-      linkedEntityId: ""
-    });
+    setNewChat({ participantUserIds: defaultParticipantIds });
   }
 
   function startChat() {
@@ -3333,10 +3610,9 @@ function MessagesPage({ state, currentUser, setState, threadId, navigate }: Page
     const otherParticipantNames = participantUserIds
       .filter((id) => id !== currentUser.id)
       .map((id) => getUserName(state.users, id));
-    const title = newChat.title.trim() || (otherParticipantNames.length === activeUsers.length - 1
-      ? "All users"
-      : otherParticipantNames.join(", "));
-    const linkedEntityType = newChat.linkedEntityType;
+    const title = otherParticipantNames.length === activeUsers.length - 1
+      ? "Everyone"
+      : otherParticipantNames.join(", ");
     const thread: ChatThread = {
       id: makeId("thread"),
       title: title || "New chat",
@@ -3344,8 +3620,7 @@ function MessagesPage({ state, currentUser, setState, threadId, navigate }: Page
       createdByUserId: currentUser.id,
       createdAt: now,
       updatedAt: now,
-      linkedEntityType,
-      linkedEntityId: linkedEntityType === "none" ? undefined : newChat.linkedEntityId.trim() || undefined
+      linkedEntityType: "none"
     };
     setState((current) => ({
       ...current,
@@ -3479,53 +3754,63 @@ function MessagesPage({ state, currentUser, setState, threadId, navigate }: Page
             </button>
           </div>
           {creating ? (
-            <div className="new-chat-panel">
-              <Field
-                label="Chat title"
-                value={newChat.title}
-                onChange={(value) => setNewChat({ ...newChat, title: String(value) })}
-              />
-              <Field
-                label="Linked entity type"
-                type="select"
-                value={newChat.linkedEntityType}
-                options={["none", "idea", "budget", "schedule"]}
-                onChange={(value) =>
-                  setNewChat({ ...newChat, linkedEntityType: String(value) as Message["linkedEntityType"] })
-                }
-              />
-              {newChat.linkedEntityType !== "none" ? (
-                <Field
-                  label="Linked entity ID"
-                  value={newChat.linkedEntityId}
-                  onChange={(value) => setNewChat({ ...newChat, linkedEntityId: String(value) })}
-                />
-              ) : null}
-              <div className="user-picker" aria-label="Chat participants">
-                {activeUsers.map((user) => {
-                  const selected = newChat.participantUserIds.includes(user.id);
-                  return (
-                    <button
-                      aria-pressed={selected}
-                      className={selected ? "user-chip selected" : "user-chip"}
-                      disabled={user.id === currentUser.id}
-                      key={user.id}
-                      type="button"
-                      onClick={() => toggleNewChatParticipant(user.id)}
-                    >
-                      {user.displayName}
-                    </button>
-                  );
-                })}
+            <div className="new-chat-panel compact-new-chat-panel">
+              <div className="modal-header compact-chat-create-header">
+                <div>
+                  <strong>New Chat</strong>
+                  <span>Select everyone, groups, or individual team members.</span>
+                </div>
+                <CloseIconButton onClick={() => { setCreating(false); resetNewChat(); }} />
               </div>
-              <div className="button-strip">
-                <button className="primary" type="button" disabled={!canStartChat} onClick={startChat}>
-                  Start Chat
-                </button>
-                <button className="ghost" type="button" onClick={() => setCreating(false)}>
-                  Cancel
-                </button>
+              <div className="chat-recipient-picker" aria-label="Chat recipients">
+                <label className="chat-check-row everyone-row">
+                  <input
+                    type="checkbox"
+                    checked={everyoneSelected}
+                    onChange={(event) => setEveryoneSelected(event.target.checked)}
+                  />
+                  <span>Everyone</span>
+                </label>
+                <div className="chat-group-section">
+                  <strong>Groups</strong>
+                  <div className="chat-checkbox-grid">
+                    {chatGroups.map((group) => {
+                      const selectableIds = group.userIds.filter((id) => id !== currentUser.id);
+                      const checked = selectableIds.length > 0 && selectableIds.every((id) => newChat.participantUserIds.includes(id));
+                      return (
+                        <label className="chat-check-row" key={group.id}>
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleNewChatGroup(group.userIds)}
+                          />
+                          <span>{group.label}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+                <div className="chat-group-section">
+                  <strong>Team Members</strong>
+                  <div className="chat-checkbox-grid">
+                    {activeUsers
+                      .filter((user) => user.id !== currentUser.id)
+                      .map((user) => (
+                        <label className="chat-check-row" key={user.id}>
+                          <input
+                            type="checkbox"
+                            checked={newChat.participantUserIds.includes(user.id)}
+                            onChange={() => toggleNewChatParticipant(user.id)}
+                          />
+                          <span>{user.displayName}</span>
+                        </label>
+                      ))}
+                  </div>
+                </div>
               </div>
+              <button className="primary" type="button" disabled={!canStartChat} onClick={startChat}>
+                Start Chat
+              </button>
             </div>
           ) : null}
           <div className="chat-list">
@@ -3567,25 +3852,21 @@ function MessagesPage({ state, currentUser, setState, threadId, navigate }: Page
         <section className="chat-detail" aria-label="Selected conversation">
           {selectedThread ? (
             <>
-              <header className="chat-header">
-                <div>
+              <header className="chat-header compact-thread-header">
+                <div className="thread-title-block">
                   <h3>{getThreadDisplayTitle(selectedThread, state)}</h3>
-                  <span>
-                    {selectedThread.linkedEntityType === "none"
-                      ? "No linked production record"
-                      : `${prettifyKey(selectedThread.linkedEntityType)}: ${selectedThread.linkedEntityId}`}
-                  </span>
+                  <span>Chat Members: {participantUsers.map((user) => user.displayName).join(", ")}</span>
                 </div>
-                <div className="participant-list">
-                  {participantUsers.map((user) => (
-                    <span key={user.id}>{user.displayName}</span>
-                  ))}
-                </div>
-                <button className="secondary" type="button" disabled={selectedMessages.length === 0} onClick={openIdeaDraftFromChat}>
-                  Create Idea From Chat
+                <button
+                  className="secondary square-chat-action"
+                  type="button"
+                  disabled={selectedMessages.length === 0}
+                  onClick={openIdeaDraftFromChat}
+                >
+                  Create Idea
                 </button>
                 {selectedUnreadCount > 0 ? (
-                  <button className="secondary" type="button" onClick={markThreadRead}>
+                  <button className="secondary square-chat-action" type="button" onClick={markThreadRead}>
                     Mark Read
                   </button>
                 ) : null}
@@ -3763,7 +4044,6 @@ function AdminPage({ navigate }: PageContext) {
 function makeBlankProfileDraft() {
   return {
     nickname: "",
-    preferredName: "",
     legalFirstName: "",
     legalMiddleNames: "",
     legalLastName: "",
@@ -3774,11 +4054,20 @@ function makeBlankProfileDraft() {
     email: "",
     phone: "",
     address: "",
+    addressLine1: "",
+    postcode: "",
+    country: "United Kingdom",
     dateOfBirth: "",
     dayRate: 0,
     allergies: "",
+    allergyTags: [] as string[],
+    allergyNotes: "",
     dietaryRequirements: "",
+    dietaryTags: [] as string[],
+    dietaryNotes: "",
     medicalDetails: "",
+    medicalTags: [] as string[],
+    medicalNotes: "",
     emergencyContactName: "",
     emergencyContactPhone: "",
     emergencyContactRelationship: "",
@@ -3788,6 +4077,169 @@ function makeBlankProfileDraft() {
     role: "Producer/User" as UserRole,
     initialPassword: ""
   };
+}
+
+
+function formatTagsWithNotes(tags?: string[], notes?: string): string {
+  const items = [...(tags ?? [])];
+  if (notes?.trim()) items.push(notes.trim());
+  return items.length ? items.join("; ") : "";
+}
+
+function ProfileTypeSelect({ value, onChange }: { value: StaffProfileType; onChange: (value: StaffProfileType) => void }) {
+  return (
+    <label className="field">
+      <span>Profile Type</span>
+      <select aria-label="Profile Type" value={value} onChange={(event) => onChange(event.target.value as StaffProfileType)}>
+        {profileTypeOptions.map((option) => (
+          <option key={option.value} value={option.value}>{option.label}</option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function DateOfBirthPicker({ value, onChange }: { value?: string; onChange: (value: string) => void }) {
+  const currentYear = new Date().getFullYear();
+  const selected = value ? new Date(`${value}T12:00:00`) : undefined;
+  const selectedDay = selected && !Number.isNaN(selected.getTime()) ? String(selected.getDate()) : "";
+  const selectedMonth = selected && !Number.isNaN(selected.getTime()) ? String(selected.getMonth() + 1) : "";
+  const selectedYear = selected && !Number.isNaN(selected.getTime()) ? String(selected.getFullYear()) : "";
+
+  function updateDate(part: "day" | "month" | "year", nextValue: string) {
+    const day = part === "day" ? nextValue : selectedDay;
+    const month = part === "month" ? nextValue : selectedMonth;
+    const year = part === "year" ? nextValue : selectedYear;
+    if (!day || !month || !year) {
+      onChange("");
+      return;
+    }
+    const date = new Date(Number(year), Number(month) - 1, Number(day), 12);
+    if (Number.isNaN(date.getTime())) return;
+    onChange(toDateInputValue(date));
+  }
+
+  return (
+    <label className="field dob-field">
+      <span>Date Of Birth</span>
+      <div className="dob-selects">
+        <select aria-label="Birth day" value={selectedDay} onChange={(event) => updateDate("day", event.target.value)}>
+          <option value="">Day</option>
+          {Array.from({ length: 31 }, (_, index) => String(index + 1)).map((day) => <option key={day} value={day}>{day}</option>)}
+        </select>
+        <select aria-label="Birth month" value={selectedMonth} onChange={(event) => updateDate("month", event.target.value)}>
+          <option value="">Month</option>
+          {monthNames.map((month, index) => <option key={month} value={String(index + 1)}>{month}</option>)}
+        </select>
+        <select aria-label="Birth year" value={selectedYear} onChange={(event) => updateDate("year", event.target.value)}>
+          <option value="">Year</option>
+          {Array.from({ length: 100 }, (_, index) => String(currentYear - index)).map((year) => <option key={year} value={year}>{year}</option>)}
+        </select>
+      </div>
+      {value ? <small className="readable-date">{formatDate(value)}</small> : null}
+    </label>
+  );
+}
+
+function AddressFields({
+  addressLine1,
+  postcode,
+  country,
+  onChange
+}: {
+  addressLine1?: string;
+  postcode?: string;
+  country?: string;
+  onChange: (updates: { addressLine1?: string; postcode?: string; country?: string; address?: string }) => void;
+}) {
+  function update(next: { addressLine1?: string; postcode?: string; country?: string }) {
+    const merged = { addressLine1: addressLine1 ?? "", postcode: postcode ?? "", country: country ?? "United Kingdom", ...next };
+    onChange({ ...merged, address: [merged.addressLine1, merged.postcode, merged.country].filter(Boolean).join(", ") });
+  }
+  return (
+    <fieldset className="field fieldset address-fieldset">
+      <legend>Address</legend>
+      <div className="address-grid">
+        <label>
+          <span>First Line Of Address</span>
+          <input value={addressLine1 ?? ""} onChange={(event) => update({ addressLine1: event.target.value })} />
+        </label>
+        <label>
+          <span>Postcode</span>
+          <input value={postcode ?? ""} onChange={(event) => update({ postcode: event.target.value })} />
+        </label>
+        <label>
+          <span>Country</span>
+          <input value={country ?? "United Kingdom"} onChange={(event) => update({ country: event.target.value })} />
+        </label>
+      </div>
+    </fieldset>
+  );
+}
+
+function ProfileChoiceModalButton({
+  title,
+  options,
+  selected,
+  notes,
+  noteLabel,
+  onUpdate
+}: {
+  title: string;
+  options: string[];
+  selected?: string[];
+  notes?: string;
+  noteLabel: string;
+  onUpdate: (selected: string[], notes: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [draftSelected, setDraftSelected] = useState<string[]>(selected ?? []);
+  const [draftNotes, setDraftNotes] = useState(notes ?? "");
+
+  useEffect(() => {
+    if (!open) return;
+    setDraftSelected(selected ?? []);
+    setDraftNotes(notes ?? "");
+  }, [open, selected, notes]);
+
+  function toggle(option: string, checked: boolean) {
+    setDraftSelected((current) => checked ? Array.from(new Set([...current, option])) : current.filter((item) => item !== option));
+  }
+
+  return (
+    <>
+      <button className="secondary profile-section-button" type="button" onClick={() => setOpen(true)}>
+        <strong>{title}</strong>
+        <span>{formatTagsWithNotes(selected, notes) || "Not set"}</span>
+      </button>
+      {open ? (
+        <div className="modal-backdrop nested-modal-backdrop" role="presentation">
+          <section className="modal-window profile-choice-modal" role="dialog" aria-modal="true" aria-label={title}>
+            <div className="modal-header">
+              <h3>{title}</h3>
+              <CloseIconButton onClick={() => setOpen(false)} />
+            </div>
+            <p className="form-help-text">Tick anything the production team should know about so work locations, schedules and duties can be planned safely and fairly.</p>
+            <div className="checkbox-grid profile-choice-grid">
+              {options.map((option) => (
+                <label key={option} className="check-row">
+                  <input type="checkbox" checked={draftSelected.includes(option)} onChange={(event) => toggle(option, event.target.checked)} />
+                  <span>{option}</span>
+                </label>
+              ))}
+            </div>
+            <Field label={noteLabel} type="textarea" value={draftNotes} onChange={(value) => setDraftNotes(String(value))} />
+            <div className="action-row">
+              <button className="primary" type="button" onClick={() => { onUpdate(draftSelected, draftNotes); setOpen(false); }}>
+                Update {title}
+              </button>
+              <button className="secondary" type="button" onClick={() => setOpen(false)}>Back</button>
+            </div>
+          </section>
+        </div>
+      ) : null}
+    </>
+  );
 }
 
 function AdminUsersPage({ state, currentUser, setState }: PageContext) {
@@ -3802,17 +4254,28 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
     return name.toLowerCase().replace(/[^a-z0-9]+/g, ".").replace(/^\.+|\.+$/g, "");
   }
 
-  function addProfile() {
+  async function addProfile() {
     const displayName = getProfileDisplayName(draft);
     if (!displayName) return;
     const now = new Date().toISOString();
     const profileId = makeId("profile");
-    const userId = draft.createLogin ? makeId("user") : undefined;
+    const username = draft.username || slugUsername(displayName);
+    let firebaseLogin: { uid: string; email: string; username: string } | undefined;
+
+    if (draft.createLogin) {
+      try {
+        firebaseLogin = await createPlanufAuthUser(username, draft.initialPassword);
+      } catch (error) {
+        window.alert(error instanceof Error ? error.message : "Could not create the Firebase login.");
+        return;
+      }
+    }
+
+    const userId = firebaseLogin ? makeId("user") : undefined;
     const profile: StaffProfile = {
       id: profileId,
       displayName,
       nickname: draft.nickname,
-      preferredName: draft.preferredName,
       legalFirstName: draft.legalFirstName,
       legalMiddleNames: draft.legalMiddleNames,
       legalLastName: draft.legalLastName,
@@ -3822,12 +4285,21 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
       roleTitle: draft.roleTitle || draft.role,
       email: draft.email,
       phone: draft.phone,
-      address: draft.address,
+      address: [draft.addressLine1, draft.postcode, draft.country].filter(Boolean).join(", "),
+      addressLine1: draft.addressLine1,
+      postcode: draft.postcode,
+      country: draft.country,
       dateOfBirth: draft.dateOfBirth,
       dayRate: Number(draft.dayRate) || 0,
       allergies: draft.allergies,
+      allergyTags: draft.allergyTags,
+      allergyNotes: draft.allergyNotes,
       dietaryRequirements: draft.dietaryRequirements,
+      dietaryTags: draft.dietaryTags,
+      dietaryNotes: draft.dietaryNotes,
       medicalDetails: draft.medicalDetails,
+      medicalTags: draft.medicalTags,
+      medicalNotes: draft.medicalNotes,
       emergencyContactName: draft.emergencyContactName,
       emergencyContactPhone: draft.emergencyContactPhone,
       emergencyContactRelationship: draft.emergencyContactRelationship,
@@ -3838,17 +4310,19 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
       createdAt: now,
       updatedAt: now
     };
-    const user: User | undefined = userId
+    const user: User | undefined = firebaseLogin && userId
       ? {
           id: userId,
           profileId,
           displayName,
-          username: draft.username || slugUsername(displayName),
+          username: firebaseLogin.username,
+          authEmail: firebaseLogin.email,
           role: draft.role,
           active: true,
           loginEnabled: true,
           passwordResetRequired: true,
-          passwordUpdatedAt: draft.initialPassword ? now : undefined
+          passwordUpdatedAt: draft.initialPassword ? now : undefined,
+          firebaseAuthUid: firebaseLogin.uid
         }
       : undefined;
     setState((current) => ({
@@ -3862,21 +4336,34 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
     setEditingProfile(false);
   }
 
-  function createLoginForProfile(profileId: string) {
+  async function createLoginForProfile(profileId: string) {
     const profile = state.profiles.find((item) => item.id === profileId);
     if (!profile || profile.linkedUserId) return;
+    const proposedUsername = slugUsername(profile.displayName);
+    const username = window.prompt("Username for this login", proposedUsername)?.trim() || proposedUsername;
+    const temporaryPassword = window.prompt("Temporary password for this user. Firebase requires at least 6 characters.") ?? "";
+    if (!temporaryPassword) return;
+    let firebaseLogin: { uid: string; email: string; username: string };
+    try {
+      firebaseLogin = await createPlanufAuthUser(username, temporaryPassword);
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : "Could not create the Firebase login.");
+      return;
+    }
     const userId = makeId("user");
     const now = new Date().toISOString();
     const user: User = {
       id: userId,
       profileId: profile.id,
       displayName: profile.displayName,
-      username: slugUsername(profile.displayName),
+      username: firebaseLogin.username,
+      authEmail: firebaseLogin.email,
       role: profile.profileType === "editor" || profile.profileType === "crew" ? "Producer/User" : "Reviewer",
       active: true,
       loginEnabled: true,
       passwordResetRequired: true,
-      passwordUpdatedAt: now
+      passwordUpdatedAt: now,
+      firebaseAuthUid: firebaseLogin.uid
     };
     setState((current) => ({
       ...current,
@@ -3893,7 +4380,6 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
     const shouldUpdateProfileName = [
       "displayName",
       "nickname",
-      "preferredName",
       "legalFirstName",
       "legalMiddleNames",
       "legalLastName"
@@ -3932,6 +4418,34 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
     });
   }
 
+  async function uploadSelectedProfileImage(files: FileList | null) {
+    if (!selectedProfile) return;
+    const file = files?.[0];
+    if (!file) return;
+    const linkedUser = state.users.find((user) => user.id === selectedProfile.linkedUserId);
+    const profileMediaOwnerId = linkedUser?.id ?? selectedProfile.id;
+    const attachmentId = makeId("profile-media");
+    let storagePath: string | undefined;
+    let downloadUrl: string | undefined;
+    let dataUrl: string | undefined;
+    try {
+      const uploaded = await uploadProfileMedia(profileMediaOwnerId, attachmentId, file);
+      storagePath = uploaded.storagePath;
+      downloadUrl = uploaded.downloadUrl;
+    } catch (error) {
+      console.error("Profile image Firebase upload failed; keeping local fallback preview.", error);
+      dataUrl = await readFileAsDataUrl(file);
+    }
+    updateSelectedProfile({
+      profileImageName: file.name,
+      profileImageMimeType: file.type,
+      profileImageSizeBytes: file.size,
+      profileImageStoragePath: storagePath,
+      profileImageDownloadUrl: downloadUrl,
+      profileImageDataUrl: dataUrl
+    });
+  }
+
   function openProfile(profileId: string) {
     setSelectedProfileId(profileId);
     setEditingProfile(false);
@@ -3967,7 +4481,7 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
               >
                 <strong>{profile.displayName}</strong>
                 <span>
-                  {profile.roleTitle} - {profile.profileType}
+                  {profile.roleTitle} - {profileTypeOptions.find((option) => option.value === profile.profileType)?.label ?? profile.profileType}
                 </span>
                 <small>
                   {linkedUser ? `Login: ${linkedUser.username} / ${linkedUser.role}` : "Profile only"}
@@ -3986,28 +4500,23 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
             </div>
             <div className="form-grid">
               <Field
-                label="Nickname / profile name"
+                label="Profile Name"
                 value={draft.nickname}
                 onChange={(value) => setDraft({ ...draft, nickname: String(value) })}
                 help="Used as the visible profile name across the app."
               />
               <Field
-                label="Preferred name"
-                value={draft.preferredName}
-                onChange={(value) => setDraft({ ...draft, preferredName: String(value) })}
-              />
-              <Field
-                label="Legal first name"
+                label="First Name"
                 value={draft.legalFirstName}
                 onChange={(value) => setDraft({ ...draft, legalFirstName: String(value) })}
               />
               <Field
-                label="Legal middle name(s)"
+                label="Middle Names"
                 value={draft.legalMiddleNames}
                 onChange={(value) => setDraft({ ...draft, legalMiddleNames: String(value) })}
               />
               <Field
-                label="Legal last name"
+                label="Last Name"
                 value={draft.legalLastName}
                 onChange={(value) => setDraft({ ...draft, legalLastName: String(value) })}
               />
@@ -4036,50 +4545,48 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
                 value={draft.roleTitle}
                 onChange={(value) => setDraft({ ...draft, roleTitle: String(value) })}
               />
-              <Field
-                label="Profile type"
-                type="select"
-                value={draft.profileType}
-                options={["staff", "contractor", "supplier", "editor", "crew"]}
-                onChange={(value) => setDraft({ ...draft, profileType: value as StaffProfileType })}
-              />
+              <ProfileTypeSelect value={draft.profileType} onChange={(value) => setDraft({ ...draft, profileType: value })} />
               <Field label="Email" value={draft.email} onChange={(value) => setDraft({ ...draft, email: String(value) })} />
               <Field label="Phone" value={draft.phone} onChange={(value) => setDraft({ ...draft, phone: String(value) })} />
-              <Field
-                label="Address"
-                value={draft.address}
-                onChange={(value) => setDraft({ ...draft, address: String(value) })}
+              <AddressFields
+                addressLine1={draft.addressLine1}
+                postcode={draft.postcode}
+                country={draft.country}
+                onChange={(updates) => setDraft({ ...draft, ...updates })}
               />
+              <DateOfBirthPicker value={draft.dateOfBirth} onChange={(value) => setDraft({ ...draft, dateOfBirth: value })} />
               <Field
-                label="Date of birth"
-                type="date"
-                value={draft.dateOfBirth}
-                onChange={(value) => setDraft({ ...draft, dateOfBirth: String(value) })}
-              />
-              <Field
-                label="Day rate / price"
+                label="Day Rate"
                 type="number"
                 value={draft.dayRate}
                 onChange={(value) => setDraft({ ...draft, dayRate: Number(value) })}
               />
-              <Field
-                label="Allergies"
-                type="textarea"
-                value={draft.allergies}
-                onChange={(value) => setDraft({ ...draft, allergies: String(value) })}
-              />
-              <Field
-                label="Dietary requirements"
-                type="textarea"
-                value={draft.dietaryRequirements}
-                onChange={(value) => setDraft({ ...draft, dietaryRequirements: String(value) })}
-              />
-              <Field
-                label="Medical details"
-                type="textarea"
-                value={draft.medicalDetails}
-                onChange={(value) => setDraft({ ...draft, medicalDetails: String(value) })}
-              />
+              <div className="profile-section-buttons">
+                <ProfileChoiceModalButton
+                  title="Allergies"
+                  options={keyAllergenOptions}
+                  selected={draft.allergyTags}
+                  notes={draft.allergyNotes}
+                  noteLabel="Additional Allergies Or Notes"
+                  onUpdate={(tags, notes) => setDraft({ ...draft, allergyTags: tags, allergyNotes: notes, allergies: formatTagsWithNotes(tags, notes) })}
+                />
+                <ProfileChoiceModalButton
+                  title="Dietary Requirements"
+                  options={dietaryRequirementOptions}
+                  selected={draft.dietaryTags}
+                  notes={draft.dietaryNotes}
+                  noteLabel="Additional Dietary Requirements Or Notes"
+                  onUpdate={(tags, notes) => setDraft({ ...draft, dietaryTags: tags, dietaryNotes: notes, dietaryRequirements: formatTagsWithNotes(tags, notes) })}
+                />
+                <ProfileChoiceModalButton
+                  title="Medical Details"
+                  options={medicalDetailOptions}
+                  selected={draft.medicalTags}
+                  notes={draft.medicalNotes}
+                  noteLabel="Additional Medical Details Or Notes"
+                  onUpdate={(tags, notes) => setDraft({ ...draft, medicalTags: tags, medicalNotes: notes, medicalDetails: formatTagsWithNotes(tags, notes) })}
+                />
+              </div>
               <Field
                 label="Emergency contact name"
                 value={draft.emergencyContactName}
@@ -4120,7 +4627,7 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
                     label="Initial temporary password"
                     value={draft.initialPassword}
                     onChange={(value) => setDraft({ ...draft, initialPassword: String(value) })}
-                    help="Prototype only. Firebase Auth can create this user later."
+                    help={`This creates a hidden Firebase Auth email: ${draft.username || slugUsername(getProfileDisplayName(draft) || "username")}@planuf.org`}
                   />
                   <Field
                     label="Role"
@@ -4133,7 +4640,7 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
               ) : null}
             </div>
             <div className="action-row">
-              <button className="primary" type="button" onClick={addProfile}>
+              <button className="primary" type="button" onClick={() => void addProfile()}>
                 Create Profile
               </button>
             </div>
@@ -4144,15 +4651,22 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
         <div className="modal-backdrop" role="presentation">
           <section className="modal-window profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-detail-title">
             <div className="modal-header profile-detail-header">
-              <div>
-                <h3 id="profile-detail-title">{selectedProfile.displayName}</h3>
-                <span>{selectedProfile.roleTitle || selectedProfile.profileType}</span>
+              <div className="profile-title-row">
+                {getProfileImageSource(selectedProfile) ? (
+                  <img className="profile-detail-photo" src={getProfileImageSource(selectedProfile)} alt={`${selectedProfile.displayName} profile`} />
+                ) : (
+                  <span className="profile-detail-photo placeholder-photo">{getDisplayInitials(selectedProfile.displayName)}</span>
+                )}
+                <div>
+                  <h3 id="profile-detail-title">{selectedProfile.displayName}</h3>
+                  <span>{selectedProfile.roleTitle || selectedProfile.profileType}</span>
+                </div>
               </div>
               <div className="profile-actions">
                 {canEditProfiles ? (
                   <>
                     <button
-                      className={`icon-button ${editingProfile ? "active" : ""}`}
+                      className={`icon-button cog-button ${editingProfile ? "active" : ""}`}
                       type="button"
                       aria-label={editingProfile ? "Profile settings open" : "Edit profile"}
                       title="Settings"
@@ -4178,28 +4692,35 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
               <div className="profile-editor">
                 <div className="form-grid">
                   <Field
-                    label="Nickname / profile name"
+                    label="Profile Name"
                     value={selectedProfile.nickname ?? ""}
                     onChange={(value) => updateSelectedProfile({ nickname: String(value) })}
                     help="Used as the visible profile name across the app."
                   />
+                  <label className="field">
+                    <span>Profile Image</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(event) => {
+                        void uploadSelectedProfileImage(event.target.files);
+                        event.currentTarget.value = "";
+                      }}
+                    />
+                    <small>Uploads to Firebase Storage under profileMedia for this user/profile.</small>
+                  </label>
                   <Field
-                    label="Preferred name"
-                    value={selectedProfile.preferredName ?? ""}
-                    onChange={(value) => updateSelectedProfile({ preferredName: String(value) })}
-                  />
-                  <Field
-                    label="Legal first name"
+                    label="First Name"
                     value={selectedProfile.legalFirstName ?? ""}
                     onChange={(value) => updateSelectedProfile({ legalFirstName: String(value) })}
                   />
                   <Field
-                    label="Legal middle name(s)"
+                    label="Middle Names"
                     value={selectedProfile.legalMiddleNames ?? ""}
                     onChange={(value) => updateSelectedProfile({ legalMiddleNames: String(value) })}
                   />
                   <Field
-                    label="Legal last name"
+                    label="Last Name"
                     value={selectedProfile.legalLastName ?? ""}
                     onChange={(value) => updateSelectedProfile({ legalLastName: String(value) })}
                   />
@@ -4227,13 +4748,7 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
                     value={selectedProfile.roleTitle}
                     onChange={(value) => updateSelectedProfile({ roleTitle: String(value) })}
                   />
-                  <Field
-                    label="Profile type"
-                    type="select"
-                    value={selectedProfile.profileType}
-                    options={["staff", "contractor", "supplier", "editor", "crew"]}
-                    onChange={(value) => updateSelectedProfile({ profileType: value as StaffProfileType })}
-                  />
+                  <ProfileTypeSelect value={selectedProfile.profileType} onChange={(value) => updateSelectedProfile({ profileType: value })} />
                   <Field
                     label="Email"
                     value={selectedProfile.email ?? ""}
@@ -4244,41 +4759,45 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
                     value={selectedProfile.phone ?? ""}
                     onChange={(value) => updateSelectedProfile({ phone: String(value) })}
                   />
-                  <Field
-                    label="Address"
-                    value={selectedProfile.address ?? ""}
-                    onChange={(value) => updateSelectedProfile({ address: String(value) })}
+                  <AddressFields
+                    addressLine1={selectedProfile.addressLine1 ?? selectedProfile.address ?? ""}
+                    postcode={selectedProfile.postcode ?? ""}
+                    country={selectedProfile.country ?? "United Kingdom"}
+                    onChange={updateSelectedProfile}
                   />
+                  <DateOfBirthPicker value={selectedProfile.dateOfBirth ?? ""} onChange={(value) => updateSelectedProfile({ dateOfBirth: value })} />
                   <Field
-                    label="Date of birth"
-                    type="date"
-                    value={selectedProfile.dateOfBirth ?? ""}
-                    onChange={(value) => updateSelectedProfile({ dateOfBirth: String(value) })}
-                  />
-                  <Field
-                    label="Day rate / price"
+                    label="Day Rate"
                     type="number"
                     value={selectedProfile.dayRate ?? 0}
                     onChange={(value) => updateSelectedProfile({ dayRate: Number(value) })}
                   />
-                  <Field
-                    label="Allergies"
-                    type="textarea"
-                    value={selectedProfile.allergies ?? ""}
-                    onChange={(value) => updateSelectedProfile({ allergies: String(value) })}
-                  />
-                  <Field
-                    label="Dietary requirements"
-                    type="textarea"
-                    value={selectedProfile.dietaryRequirements ?? ""}
-                    onChange={(value) => updateSelectedProfile({ dietaryRequirements: String(value) })}
-                  />
-                  <Field
-                    label="Medical details"
-                    type="textarea"
-                    value={selectedProfile.medicalDetails ?? ""}
-                    onChange={(value) => updateSelectedProfile({ medicalDetails: String(value) })}
-                  />
+                  <div className="profile-section-buttons">
+                    <ProfileChoiceModalButton
+                      title="Allergies"
+                      options={keyAllergenOptions}
+                      selected={selectedProfile.allergyTags ?? []}
+                      notes={selectedProfile.allergyNotes ?? selectedProfile.allergies ?? ""}
+                      noteLabel="Additional Allergies Or Notes"
+                      onUpdate={(tags, notes) => updateSelectedProfile({ allergyTags: tags, allergyNotes: notes, allergies: formatTagsWithNotes(tags, notes) })}
+                    />
+                    <ProfileChoiceModalButton
+                      title="Dietary Requirements"
+                      options={dietaryRequirementOptions}
+                      selected={selectedProfile.dietaryTags ?? []}
+                      notes={selectedProfile.dietaryNotes ?? selectedProfile.dietaryRequirements ?? ""}
+                      noteLabel="Additional Dietary Requirements Or Notes"
+                      onUpdate={(tags, notes) => updateSelectedProfile({ dietaryTags: tags, dietaryNotes: notes, dietaryRequirements: formatTagsWithNotes(tags, notes) })}
+                    />
+                    <ProfileChoiceModalButton
+                      title="Medical Details"
+                      options={medicalDetailOptions}
+                      selected={selectedProfile.medicalTags ?? []}
+                      notes={selectedProfile.medicalNotes ?? selectedProfile.medicalDetails ?? ""}
+                      noteLabel="Additional Medical Details Or Notes"
+                      onUpdate={(tags, notes) => updateSelectedProfile({ medicalTags: tags, medicalNotes: notes, medicalDetails: formatTagsWithNotes(tags, notes) })}
+                    />
+                  </div>
                   <Field
                     label="Emergency contact name"
                     value={selectedProfile.emergencyContactName ?? ""}
@@ -4307,7 +4826,7 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
                       type="checkbox"
                       checked={false}
                       onChange={(event) => {
-                        if (event.target.checked) createLoginForProfile(selectedProfile.id);
+                        if (event.target.checked) void createLoginForProfile(selectedProfile.id);
                       }}
                     />
                     <span>Create login for this profile</span>
@@ -4316,12 +4835,16 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
               </div>
             ) : (
               <div className="profile-summary-grid">
-                <span>
-                  <strong>Preferred</strong>
-                  {selectedProfile.preferredName || "Not set"}
+                <span className="profile-image-summary">
+                  <strong>Profile Image</strong>
+                  {getProfileImageSource(selectedProfile) ? <img src={getProfileImageSource(selectedProfile)} alt={`${selectedProfile.displayName} profile`} /> : "Not set"}
                 </span>
                 <span>
-                  <strong>Legal name</strong>
+                  <strong>Profile Name</strong>
+                  {selectedProfile.nickname || selectedProfile.displayName || "Not set"}
+                </span>
+                <span>
+                  <strong>Full Name</strong>
                   {getProfileLegalName(selectedProfile) || "Not set"}
                 </span>
                 <span>
@@ -4330,7 +4853,7 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
                 </span>
                 <span>
                   <strong>Date of birth</strong>
-                  {selectedProfile.dateOfBirth || "Not set"}
+                  {selectedProfile.dateOfBirth ? formatDate(selectedProfile.dateOfBirth) : "Not set"}
                 </span>
                 <span>
                   <strong>Contact</strong>
@@ -4342,15 +4865,15 @@ function AdminUsersPage({ state, currentUser, setState }: PageContext) {
                 </span>
                 <span>
                   <strong>Dietary</strong>
-                  {selectedProfile.dietaryRequirements || "Not set"}
+                  {formatTagsWithNotes(selectedProfile.dietaryTags, selectedProfile.dietaryNotes) || selectedProfile.dietaryRequirements || "Not set"}
                 </span>
                 <span>
                   <strong>Allergies</strong>
-                  {selectedProfile.allergies || "Not set"}
+                  {formatTagsWithNotes(selectedProfile.allergyTags, selectedProfile.allergyNotes) || selectedProfile.allergies || "Not set"}
                 </span>
                 <span>
                   <strong>Medical</strong>
-                  {selectedProfile.medicalDetails || "Not set"}
+                  {formatTagsWithNotes(selectedProfile.medicalTags, selectedProfile.medicalNotes) || selectedProfile.medicalDetails || "Not set"}
                 </span>
                 <span>
                   <strong>Emergency contact</strong>

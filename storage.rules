@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function emailPasswordSignedIn() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+
+    function isImageOrVideoUnder100Mb() {
+      return request.resource != null
+        && request.resource.size < 100 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*|video/.*');
+    }
+
+    function isImageUnder25Mb() {
+      return request.resource != null
+        && request.resource.size < 25 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /ideaMedia/{ideaId}/{fileName=**} {
+      allow read: if emailPasswordSignedIn();
+      allow create, update: if emailPasswordSignedIn() && isImageOrVideoUnder100Mb();
+      allow delete: if emailPasswordSignedIn();
+    }
+
+    match /marketingMedia/{marketingPlanId}/contentPieces/{pieceId}/{fileName=**} {
+      allow read: if emailPasswordSignedIn();
+      allow create, update: if emailPasswordSignedIn() && isImageOrVideoUnder100Mb();
+      allow delete: if emailPasswordSignedIn();
+    }
+
+    match /profileMedia/{userId}/{fileName=**} {
+      allow read: if emailPasswordSignedIn();
+      allow create, update: if emailPasswordSignedIn() && isImageUnder25Mb();
+      allow delete: if emailPasswordSignedIn();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

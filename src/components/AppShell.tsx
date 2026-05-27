@@ -11,11 +11,53 @@ interface AppShellProps {
   users: User[];
   unreadCount: number;
   saveStatus: SaveStatus;
+  authReady: boolean;
+  authUser: { uid: string; email: string | null } | null;
+  onLogin: (username: string, password: string) => Promise<void>;
+  onLogout: () => Promise<void>;
   onNavigate: (path: string) => void;
   onSwitchUser: (userId: string) => void;
   onUpdateProfile: (updates: Partial<StaffProfile>) => void;
-  onChangePassword: (password: string) => void;
+  onUploadOwnProfileImage: (files: FileList | null) => Promise<void>;
+  onChangePassword: (password: string) => Promise<void>;
   children: ReactNode;
+}
+
+function getInitials(displayName: string): string {
+  return displayName
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}
+
+function ProfileAvatar({ profile, displayName }: { profile?: StaffProfile; displayName: string }) {
+  const src = profile?.profileImageDownloadUrl ?? profile?.profileImageDataUrl ?? "";
+  return src ? (
+    <span className="profile-avatar has-photo">
+      <img src={src} alt={`${displayName} profile`} />
+    </span>
+  ) : (
+    <span className="profile-avatar">{getInitials(displayName)}</span>
+  );
+}
+
+function getRememberedUsername(): string {
+  try {
+    return window.localStorage.getItem("planuf-last-username") ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function rememberUsername(username: string): void {
+  try {
+    const cleaned = username.trim();
+    if (cleaned) window.localStorage.setItem("planuf-last-username", cleaned);
+  } catch {
+    // Local storage can be blocked in private browsing. Firebase persistence still handles the signed-in session.
+  }
 }
 
 export function AppShell({
@@ -24,16 +66,21 @@ export function AppShell({
   currentProfile,
   users,
   unreadCount,
+  saveStatus,
+  authReady,
+  authUser,
+  onLogin,
+  onLogout,
   onNavigate,
-  onSwitchUser,
+  onSwitchUser: _onSwitchUser,
   onUpdateProfile,
+  onUploadOwnProfileImage,
   onChangePassword,
   children
 }: AppShellProps) {
   const [profileOpen, setProfileOpen] = useState(false);
   const [updatingProfile, setUpdatingProfile] = useState(false);
-  const [loggedOut, setLoggedOut] = useState(false);
-  const [loginDraft, setLoginDraft] = useState({ username: currentUser.username, password: "" });
+  const [loginDraft, setLoginDraft] = useState(() => ({ username: getRememberedUsername(), password: "" }));
   const [loginError, setLoginError] = useState("");
   const [profileDraft, setProfileDraft] = useState({
     displayName: currentProfile?.displayName ?? currentUser.displayName,
@@ -42,6 +89,8 @@ export function AppShell({
     notes: currentProfile?.notes ?? ""
   });
   const [passwordDraft, setPasswordDraft] = useState({ next: "", confirm: "" });
+  const [profileUploadStatus, setProfileUploadStatus] = useState("");
+  const [passwordStatus, setPasswordStatus] = useState("");
 
   useEffect(() => {
     setProfileDraft({
@@ -50,15 +99,11 @@ export function AppShell({
       phone: currentProfile?.phone ?? "",
       notes: currentProfile?.notes ?? ""
     });
-    setLoginDraft((draft) => ({ ...draft, username: currentUser.username }));
+    setLoginDraft((draft) => ({ ...draft, username: draft.username || currentUser.username || "" }));
   }, [currentProfile, currentUser.displayName, currentUser.username]);
 
-  const initials = (currentProfile?.displayName ?? currentUser.displayName)
-    .split(/\s+/)
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+  const displayName = currentProfile?.displayName ?? currentUser.displayName;
+  const displayUsername = currentUser.username.charAt(0).toUpperCase() + currentUser.username.slice(1);
 
   const loginEnabledUsers = useMemo(
     () => users.filter((user) => user.active && user.loginEnabled),
@@ -76,47 +121,75 @@ export function AppShell({
     setUpdatingProfile(false);
   }
 
-  function savePassword() {
+  async function savePassword() {
     if (!passwordDraft.next || passwordDraft.next !== passwordDraft.confirm) return;
-    onChangePassword(passwordDraft.next);
-    setPasswordDraft({ next: "", confirm: "" });
+    setPasswordStatus("Updating password...");
+    try {
+      await onChangePassword(passwordDraft.next);
+      setPasswordDraft({ next: "", confirm: "" });
+      setPasswordStatus("Password updated.");
+    } catch (error) {
+      setPasswordStatus(error instanceof Error ? error.message : "Password update failed.");
+    }
   }
 
-  function logout() {
+  async function logout() {
     setProfileOpen(false);
     setUpdatingProfile(false);
-    setLoggedOut(true);
-    setLoginDraft({ username: currentUser.username, password: "" });
+    await onLogout();
   }
 
-  function login(event: React.FormEvent<HTMLFormElement>) {
+  async function login(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const matchingUser = loginEnabledUsers.find(
-      (user) => user.username.toLowerCase() === loginDraft.username.trim().toLowerCase()
-    );
-    if (!matchingUser) {
-      setLoginError("No active login found for that username.");
-      return;
-    }
-    onSwitchUser(matchingUser.id);
-    setLoggedOut(false);
     setLoginError("");
-    onNavigate("/");
+    try {
+      await onLogin(loginDraft.username, loginDraft.password);
+      rememberUsername(loginDraft.username);
+      setLoginDraft({ username: loginDraft.username, password: "" });
+      onNavigate("/");
+    } catch (error) {
+      setLoginError(error instanceof Error ? error.message : "Login failed. Check the username and password.");
+    }
   }
 
-  if (loggedOut) {
+  async function uploadOwnProfileImage(files: FileList | null) {
+    const file = files?.[0];
+    if (!file) return;
+    setProfileUploadStatus("Uploading profile image...");
+    try {
+      await onUploadOwnProfileImage(files);
+      setProfileUploadStatus("Profile image uploaded.");
+    } catch (error) {
+      setProfileUploadStatus(error instanceof Error ? error.message : "Profile image upload failed.");
+    }
+  }
+
+  if (!authReady) {
+    return (
+      <div className="login-screen">
+        <div className="login-card">
+          <span className="brand-mark" aria-hidden="true">P</span>
+          <h1>Planuf Productions</h1>
+          <p>Checking Firebase login...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!authUser) {
     return (
       <div className="login-screen">
         <form className="login-card" onSubmit={login}>
           <span className="brand-mark" aria-hidden="true">P</span>
           <h1>Planuf Productions</h1>
-          <p>Log in to continue to the production planning workspace.</p>
+          <p>Log in with the username and password created by an admin. This device will stay signed in unless you log out or clear site data.</p>
           <label>
             Username
             <input
               value={loginDraft.username}
               onChange={(event) => setLoginDraft({ ...loginDraft, username: event.target.value })}
               list="planuf-login-users"
+              autoComplete="username"
             />
           </label>
           <datalist id="planuf-login-users">
@@ -130,11 +203,14 @@ export function AppShell({
               type="password"
               value={loginDraft.password}
               onChange={(event) => setLoginDraft({ ...loginDraft, password: event.target.value })}
+              autoComplete="current-password"
             />
           </label>
           {loginError ? <span className="form-error">{loginError}</span> : null}
           <button className="primary" type="submit">Log In</button>
-          <small>Prototype login: user accounts are checked here; password validation can be wired to Firebase Auth later.</small>
+          <small>The Firebase email is generated internally from the username. Users do not need to type the hidden email address.</small>
+          <small>On iPhone, iPad and Mac, saving this login to iCloud Keychain lets Safari/Chrome use Face ID or Touch ID to fill it. The web app itself does not directly scan faces.</small>
+          <small>{saveStatus}</small>
         </form>
       </div>
     );
@@ -162,37 +238,31 @@ export function AppShell({
                 onClick={() => onNavigate(item.path)}
               >
                 <span>{item.label}</span>
-                {isMessages && unreadCount > 0 ? <strong className="nav-unread-dot">{unreadCount}</strong> : null}
+                {isMessages && unreadCount > 0 ? <strong className="nav-unread-dot" aria-label={`${unreadCount} unread messages`} /> : null}
               </button>
             );
           })}
         </nav>
         <div className="header-actions">
-          <button
-            className={`header-message-status ${unreadCount > 0 ? "has-unread" : "empty"}`}
-            type="button"
-            aria-label={unreadCount > 0 ? `${unreadCount} unread messages` : "No unread messages"}
-            onClick={() => onNavigate("/messages")}
-          >
-            {unreadCount > 0 ? unreadCount : ""}
-          </button>
+          <span className="save-pill">{saveStatus}</span>
           <div className="profile-menu-wrap">
             <button className="profile-button" type="button" onClick={() => setProfileOpen((open) => !open)}>
-              <span className="profile-avatar">{initials}</span>
-              <span>{currentProfile?.displayName ?? currentUser.displayName}</span>
+              <ProfileAvatar profile={currentProfile} displayName={displayName} />
+              <span>{displayName}</span>
             </button>
             {profileOpen ? (
               <div className="profile-popover">
                 {!updatingProfile ? (
                   <>
                     <div className="profile-popover-header">
+                      <ProfileAvatar profile={currentProfile} displayName={displayName} />
                       <div>
-                        <strong>{currentProfile?.displayName ?? currentUser.displayName}</strong>
+                        <strong>{displayName}</strong>
                         <span>{currentUser.role}</span>
                       </div>
                     </div>
                     <div className="profile-readonly-details">
-                      <span><strong>Username</strong>{currentUser.username}</span>
+                      <span><strong>Username</strong>{displayUsername}</span>
                       <span><strong>Email</strong>{currentProfile?.email || "Not added"}</span>
                       <span><strong>Phone</strong>{currentProfile?.phone || "Not added"}</span>
                     </div>
@@ -227,13 +297,26 @@ export function AppShell({
                 ) : (
                   <>
                     <div className="profile-popover-header">
+                      <ProfileAvatar profile={currentProfile} displayName={displayName} />
                       <div>
                         <strong>Update Profile</strong>
-                        <span>Edit your own contact details and password.</span>
+                        <span>Edit your own contact details, image and password.</span>
                       </div>
                     </div>
                     <label>
-                      Nickname / profile name
+                      Profile image
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(event) => {
+                          void uploadOwnProfileImage(event.target.files);
+                          event.currentTarget.value = "";
+                        }}
+                      />
+                    </label>
+                    {profileUploadStatus ? <small>{profileUploadStatus}</small> : null}
+                    <label>
+                      Profile Name
                       <div className="dictation-wrap">
                         <input
                           value={profileDraft.displayName}
@@ -308,21 +391,24 @@ export function AppShell({
                         placeholder="New password"
                         value={passwordDraft.next}
                         onChange={(event) => setPasswordDraft({ ...passwordDraft, next: event.target.value })}
+                        autoComplete="new-password"
                       />
                       <input
                         type="password"
                         placeholder="Confirm password"
                         value={passwordDraft.confirm}
                         onChange={(event) => setPasswordDraft({ ...passwordDraft, confirm: event.target.value })}
+                        autoComplete="new-password"
                       />
                       <button
                         className="secondary"
                         type="button"
                         disabled={!passwordDraft.next || passwordDraft.next !== passwordDraft.confirm}
-                        onClick={savePassword}
+                        onClick={() => void savePassword()}
                       >
                         Update Password
                       </button>
+                      {passwordStatus ? <small>{passwordStatus}</small> : null}
                     </div>
                     <div className="profile-menu-actions">
                       <button className="primary" type="button" onClick={saveProfile}>
