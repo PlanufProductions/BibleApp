@@ -1,0 +1,9 @@
+{
+  "name": "Planuf Productions",
+  "short_name": "Planuf",
+  "description": "Internal production planning app for Planuf Productions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#14091F",
+  "theme_color": "#2B124C"
+}
