@@ -1,33 +1,69 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#14091F" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <title>Planuf Productions</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script>
-      if (window.location.protocol === "file:") {
-        document.getElementById("root").innerHTML =
-          '<main style="min-height:100vh;padding:40px;background:#14091F;color:#F7F1E6;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">' +
-          '<h1 style="margin:0 0 12px;font-size:32px">Open Planuf Productions from the local app server</h1>' +
-          '<p style="max-width:680px;color:#B9AFC5;line-height:1.55">This React/Vite app will appear blank when opened as a raw file. Use the running local app URL instead.</p>' +
-          '<p><a style="display:inline-block;margin-top:12px;padding:12px 16px;border-radius:8px;background:#D6F36A;color:#2B124C;font-weight:800;text-decoration:none" href="http://127.0.0.1:5175/">Open Planuf app</a></p>' +
-          "</main>";
-      }
-      window.addEventListener("error", function (event) {
-        var root = document.getElementById("root");
-        if (root && !root.textContent) {
-          root.innerHTML =
-            '<main class="error-page"><h1>Planuf app render error</h1><p>' +
-            String(event.message || "Unknown error") +
-            "</p></main>";
-        }
-      });
-    </script>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<!-- Planuf v60 refactor-only build: CSS/JS extracted from bundled index. No Firebase data seeding/reset changes. -->
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="#9381FF" name="theme-color"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<title>Planuf Productions</title>
+<link href="planuf-style-00-inline.css" rel="stylesheet"/>
+<link data-source-id="planuf-v12-mobile-profile-fixes" href="planuf-style-01-planuf-v12-mobile-profile-fixes.css" rel="stylesheet"/>
+<link data-source-id="planuf-v18-final-profile-badge-cog-fix" href="planuf-style-02-planuf-v18-final-profile-badge-cog-fix.css" rel="stylesheet"/>
+<link data-source-id="planuf-v19-high-specificity-cog-badge-fix" href="planuf-style-03-planuf-v19-high-specificity-cog-badge-fix.css" rel="stylesheet"/>
+<link data-source-id="planuf-v20-profile-mic-final-fix" href="planuf-style-04-planuf-v20-profile-mic-final-fix.css" rel="stylesheet"/>
+<link data-source-id="planuf-v21-final-single-line-mic-centre" href="planuf-style-05-planuf-v21-final-single-line-mic-centre.css" rel="stylesheet"/>
+<link data-source-id="planuf-v22-profile-circle-purple-fill" href="planuf-style-06-planuf-v22-profile-circle-purple-fill.css" rel="stylesheet"/>
+<link data-source-id="planuf-v25-mobile-tabs-scheduler-grid-fix" href="planuf-style-07-planuf-v25-mobile-tabs-scheduler-grid-fix.css" rel="stylesheet"/>
+<script data-source-id="planuf-v25-ideas-wall-grid-fit" src="planuf-script-00-planuf-v25-ideas-wall-grid-fit.js"></script>
+<link data-source-id="planuf-v27-mobile-schedule-popover-grid-fix" href="planuf-style-08-planuf-v27-mobile-schedule-popover-grid-fix.css" rel="stylesheet"/>
+<link data-source-id="planuf-v28-popover-front-and-schedule-tap-fix" href="planuf-style-09-planuf-v28-popover-front-and-schedule-tap-fix.css" rel="stylesheet"/>
+<link data-source-id="planuf-v32-working-mobile-header-popover-buttons" href="planuf-style-10-planuf-v32-working-mobile-header-popover-buttons.css" rel="stylesheet"/>
+<link data-source-id="planuf-v33-profile-management-fixes" href="planuf-style-11-planuf-v33-profile-management-fixes.css" rel="stylesheet"/>
+<link data-source-id="planuf-v34-archive-delete-icons" href="planuf-style-12-planuf-v34-archive-delete-icons.css" rel="stylesheet"/>
+</head>
+<body>
+<div id="root"><main style="min-height:100vh;padding:32px;background:#9381FF;color:#000000;font-family:system-ui,sans-serif"><h1>Loading Planuf Productions…</h1><p>If this stays visible, refresh the page.</p></main></div>
+<script src="planuf-script-01-inline.js"></script>
+<script src="planuf-script-02-inline.mjs" type="module"></script>
+<script data-source-id="planuf-v14-social-dictation-enhancer" src="planuf-script-03-planuf-v14-social-dictation-enhancer.js"></script>
+<link data-source-id="planuf-v23-late-profile-circle-override" href="planuf-style-13-planuf-v23-late-profile-circle-override.css" rel="stylesheet"/>
+<link data-source-id="planuf-v24-profile-circle-scope-override" href="planuf-style-14-planuf-v24-profile-circle-scope-override.css" rel="stylesheet"/>
+<link data-source-id="planuf-v26-mobile-zoom-grid-fix" href="planuf-style-15-planuf-v26-mobile-zoom-grid-fix.css" rel="stylesheet"/>
+<script data-source-id="planuf-v26-first-load-scale-guard" src="planuf-script-04-planuf-v26-first-load-scale-guard.js"></script>
+<link data-source-id="planuf-v30-profile-popover-top-layer-fix" href="planuf-style-16-planuf-v30-profile-popover-top-layer-fix.css" rel="stylesheet"/>
+<script data-source-id="planuf-v31-route-scroll-fix" src="planuf-script-05-planuf-v31-route-scroll-fix.js"></script>
+<script data-source-id="planuf-v32-click-safety" src="planuf-script-06-planuf-v32-click-safety.js"></script>
+<script data-source-id="planuf-v34-firebase-admin-user-actions" src="planuf-script-07-planuf-v34-firebase-admin-user-actions.js"></script>
+<link data-source-id="planuf-v36-profile-icon-alignment-fix" href="planuf-style-17-planuf-v36-profile-icon-alignment-fix.css" rel="stylesheet"/>
+<link data-source-id="planuf-v38-profile-header-layout-fix" href="planuf-style-18-planuf-v38-profile-header-layout-fix.css" rel="stylesheet"/>
+<script data-source-id="planuf-v38-profile-header-dom-fix" src="planuf-script-08-planuf-v38-profile-header-dom-fix.js"></script>
+<link data-source-id="planuf-v39-mobile-profile-and-dictation-fix" href="planuf-style-19-planuf-v39-mobile-profile-and-dictation-fix.css" rel="stylesheet"/>
+<script data-source-id="planuf-v39-login-and-profile-dom-fix" src="planuf-script-09-planuf-v39-login-and-profile-dom-fix.js"></script>
+<link data-source-id="planuf-v46-safe-mobile-icon-layout-patch" href="planuf-style-20-planuf-v46-safe-mobile-icon-layout-patch.css" rel="stylesheet"/>
+<link data-source-id="planuf-v47-selected-button-feedback" href="planuf-style-21-planuf-v47-selected-button-feedback.css" rel="stylesheet"/>
+<script data-source-id="planuf-v47-direct-firestore-messaging-sync" src="planuf-script-10-planuf-v47-direct-firestore-messaging-sync.js"></script>
+<link data-source-id="planuf-v47-message-toast-style" href="planuf-style-22-planuf-v47-message-toast-style.css" rel="stylesheet"/>
+<script data-source-id="planuf-v48-web-push-and-message-auto-refresh" src="planuf-script-11-planuf-v48-web-push-and-message-auto-refresh.js"></script>
+<link data-source-id="planuf-v48-web-push-and-refresh-style" href="planuf-style-23-planuf-v48-web-push-and-refresh-style.css" rel="stylesheet"/>
+<link data-source-id="planuf-v49-chat-notification-and-checkbox-fix" href="planuf-style-24-planuf-v49-chat-notification-and-checkbox-fix.css" rel="stylesheet"/>
+<script data-source-id="planuf-v49-chat-notification-auto-read-fix" src="planuf-script-12-planuf-v49-chat-notification-auto-read-fix.js"></script>
+<link data-source-id="planuf-v58-mobile-nav-route-hotfix-style" href="planuf-style-25-planuf-v58-mobile-nav-route-hotfix-style.css" rel="stylesheet"/>
+<script data-source-id="planuf-v58-hash-routing-and-nav-click-hotfix" src="planuf-script-13-planuf-v58-hash-routing-and-nav-click-hotfix.js"></script>
+<link data-source-id="planuf-v59-chat-bubble-alignment-style" href="planuf-style-26-planuf-v59-chat-bubble-alignment-style.css" rel="stylesheet"/>
+<script data-source-id="planuf-v59-chat-bubble-alignment-script" src="planuf-script-14-planuf-v59-chat-bubble-alignment-script.js"></script>
+<link data-source-id="planuf-v61-mobile-messaging-repair" href="planuf-style-27-v61-mobile-messaging-repair.css" rel="stylesheet"/>
+<script data-source-id="planuf-v61-mobile-messaging-repair" src="planuf-script-15-v61-mobile-messaging-repair.js"></script>
+<link data-source-id="planuf-v61-profile-icon-alignment" href="planuf-style-28-v61-profile-icon-alignment.css" rel="stylesheet"/>
+<link data-source-id="planuf-v62-messages-ui-cleanup" href="planuf-style-29-v62-messages-ui-cleanup.css" rel="stylesheet"/>
+<script data-source-id="planuf-v62-messages-ui-cleanup" src="planuf-script-16-v62-messages-ui-cleanup.js"></script>
+<link data-source-id="planuf-v63-messages-position-nav-fix" href="planuf-style-30-v63-messages-position-nav-fix.css" rel="stylesheet"/>
+<script data-source-id="planuf-v63-sync-delete-fix" src="planuf-script-17-v63-sync-and-chat-delete-fix.js"></script>
+<link data-source-id="planuf-v64-global-top-gap-removal" href="planuf-style-31-v64-global-top-gap-removal.css" rel="stylesheet"/>
+<link data-source-id="planuf-v65-duplicate-inner-topbar-removal" href="planuf-style-32-v65-remove-duplicate-inner-topbar.css" rel="stylesheet"/>
+<link data-source-id="planuf-v66-fixed-content-viewport" href="planuf-style-33-v66-fixed-content-viewport.css" rel="stylesheet"/>
+<script data-source-id="planuf-v67-measured-header-gap-fix" src="planuf-script-18-v67-measured-header-gap-fix.js"></script>
+</body>
 </html>
